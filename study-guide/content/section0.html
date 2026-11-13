@@ -1,0 +1,196 @@
+<section id="s0-welcome" class="lesson-section" data-title="Welcome and how to use these notes" data-num="00">
+  <div class="section-label">00 / Welcome</div>
+  <h2>Welcome: what this week is for</h2>
+  <p class="question-line">Why spend a week on scoping and design, and how should you use these notes?</p>
+
+  <div class="callout green">
+    <span class="callout-title">Your team, use case and time slots</span>
+    <p>You have been placed in a team, and your team has been assigned one of the four client use cases. Find them on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#groups" target="_blank" rel="noopener">groups and timings page</a>, which asks for the password you were given. It has three tabs:</p>
+    <ul>
+      <li><strong><a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#groups" target="_blank" rel="noopener">Groups</a></strong>: your team, your mentor and your use case.</li>
+      <li><strong><a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#timings" target="_blank" rel="noopener">Project Scoping Timings</a></strong>: your team&rsquo;s 30-minute scoping meeting on Monday 16 November.</li>
+      <li><strong><a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#presentations" target="_blank" rel="noopener">Presentations</a></strong>: your team&rsquo;s 15-minute presentation on Friday 20 November, followed by 5 minutes of questions from your mentors.</li>
+    </ul>
+    <p>You don&rsquo;t choose a case, and you keep it all week. The four briefs are in <a href="#s1-usecases">Section 1, Chapter 08</a>: read your own closely and skim the others. The <strong>Groups and timings</strong> button at the top of this page opens the same page. If you can&rsquo;t open it, ask your mentor.</p>
+  </div>
+
+  <div class="callout">
+    <span class="callout-title">The aim of the week</span>
+    <p>This week is meant to get you comfortable <strong>working under ambiguity</strong>, and to train your <strong>communication</strong> and your <strong>requirements discovery</strong>.</p>
+    <ul>
+      <li><strong>Working under ambiguity.</strong> Your client&rsquo;s request is vague, the brief is incomplete and some facts will contradict each other. Make progress anyway: decide what you most need to know, ask for it, and write down what you assume.</li>
+      <li><strong>Communication.</strong> You get one scoping meeting with your client, and it stops at 30 minutes sharp, so your questions must be targeted and concise. At the end of the week you explain and defend your decisions to your mentors in 15 minutes, again with a hard stop, followed by 5 minutes of their questions.</li>
+      <li><strong>Requirements discovery.</strong> Find out what the client actually needs, which is often not what they first ask for, and turn it into requirements you can test.</li>
+    </ul>
+  </div>
+
+  <p>In your project phase you will meet a real client who wants &ldquo;some AI&rdquo; to fix a real problem. The costliest mistakes in those projects are rarely bugs. They are building an excellent system for the wrong problem, promising what the data can&rsquo;t support, or finding in week three that the data can&rsquo;t leave the building. This week practises the work that comes before and around the code.</p>
+  <div class="callout">
+    <span class="callout-title">The one idea to hold onto</span>
+    <p>Coding agents now write much of the code. The scarce skill is judgement: knowing what to build and why, and telling whether what was built is any good. That is what this week trains, and what your final presentation tests.</p>
+  </div>
+
+  <h3>How the notes are organised</h3>
+  <div class="ref-grid three">
+    <div class="ref-card"><div class="ref-num">Section 0</div><h4>Start here</h4><p>The aim of the week, objectives, the six days, deliverables, assessment, setup and common questions. Read it first and keep it as a reference.</p></div>
+    <div class="ref-card"><div class="ref-num">Section 1</div><h4>Project scoping</h4><p>Read it in the first half of Friday 13 November. From a vague ask to a scope you can build. It ends with the four client use cases, including the one your team has been assigned.</p></div>
+    <div class="ref-card"><div class="ref-num">Section 2</div><h4>LLM system design</h4><p>Read it on Monday 16 November, after your scoping meeting. From a scope to a design you can defend.</p></div>
+  </div>
+  <p>Read each section at your own pace within its slot. Most chapters follow one fictional running example, Orchid Digital, which is introduced at the start of Section 1.</p>
+
+  <h3>Using these notes</h3>
+  <ul>
+    <li>Read a chapter, try its self-check before opening the answer, then press <strong>Mark as studied</strong>. Sections 1 and 2 each include a 10-question practice quiz.</li>
+    <li>Your progress and quiz answers are saved in this browser only, so use the same browser all week.</li>
+    <li>Press <code>Ctrl</code> + <code>K</code> (<code>&#8984;</code> + <code>K</code> on a Mac), or <code>/</code>, to search the current section. Everything works offline except the outside references in the sidebar.</li>
+  </ul>
+</section>
+
+<section id="s0-objectives" class="lesson-section" data-title="Learning objectives" data-num="01">
+  <div class="section-label">01 / Objectives</div>
+  <h2>Learning objectives</h2>
+  <p class="question-line">What will you be able to do by Friday 20 November?</p>
+  <p>By the end of the week you should be able to:</p>
+  <ol class="lo-list">
+    <li><span class="lo-id">LO1</span><span class="lo-text"><strong>Explain scoping as an agreement</strong> on the problem, users, value, boundaries, evidence, constraints and next decision.</span><span class="lo-day">Section 1</span></li>
+    <li><span class="lo-id">LO2</span><span class="lo-text"><strong>Prepare and run a discovery conversation</strong> that uncovers the real workflow, each stakeholder&rsquo;s needs and the facts nobody volunteered.</span><span class="lo-day">Section 1</span></li>
+    <li><span class="lo-id">LO3</span><span class="lo-text"><strong>Turn business needs into testable requirements</strong>, prioritised, with real input and output examples, acceptance criteria and an owner.</span><span class="lo-day">Section 1</span></li>
+    <li><span class="lo-id">LO4</span><span class="lo-text"><strong>Judge feasibility</strong> from data, access, integrations, privacy and time, and recommend whether to proceed, narrow, investigate or stop.</span><span class="lo-day">Section 1</span></li>
+    <li><span class="lo-id">LO5</span><span class="lo-text"><strong>Choose the simplest approach that meets the need</strong> (plain software, a trained classifier, a single LLM call, a workflow, retrieval-augmented generation or an agent) and justify it.</span><span class="lo-day">Section 2</span></li>
+    <li><span class="lo-id">LO6</span><span class="lo-text"><strong>Design and draw the whole LLM system</strong>, including where people decide, what the system may do, security and personal data.</span><span class="lo-day">Section 2</span></li>
+    <li><span class="lo-id">LO7</span><span class="lo-text"><strong>Design an evaluation that reflects the real cost of errors</strong>, and use measured results, not impressions, to revise the scope.</span><span class="lo-day">Section 2 + build</span></li>
+    <li><span class="lo-id">LO8</span><span class="lo-text"><strong>Estimate value, build cost and running cost</strong> with explicit assumptions, and plan a staged route from proof of concept, through the project and a pilot, to full use.</span><span class="lo-day">Section 2 + build</span></li>
+    <li><span class="lo-id">LO9</span><span class="lo-text"><strong>Package your team&rsquo;s scoping process as a reusable skill</strong> (a SKILL.md a coding agent can follow) and test it on another use case&rsquo;s brief.</span><span class="lo-day">Build</span></li>
+  </ol>
+  <p>At your final presentation on Friday 20 November you show all of these together: you present, demonstrate and defend your team&rsquo;s work, and any one of you may be asked to answer questions on your own.</p>
+</section>
+
+<section id="s0-week" class="lesson-section" data-title="The six days" data-num="02">
+  <div class="section-label">02 / The week</div>
+  <h2>The six days</h2>
+  <p class="question-line">What happens each day, and what must be ready when?</p>
+  <p>The week runs over six working days, from Friday 13 to Friday 20 November.</p>
+  <ol class="week-path">
+    <li><span class="wp-day">Day 1 &middot; Friday 13 November</span><span class="wp-title">Read Section 1, then prepare with your team.</span> Spend the first half of the day reading Section 1. Spend the second half with your assigned teammates, getting ready to scope your project with your mentors on Monday. Section 1 ends with the four client use cases; your team has already been assigned one of them. Study your case&rsquo;s brief, draft your questions for it and rank them so the most important come first.</li>
+    <li><span class="wp-day">Day 2 &middot; Monday 16 November</span><span class="wp-title">Scope the project with your client, then read Section 2.</span> Your mentors play your client&rsquo;s people: the sponsor and the colleague listed in your use case. The meeting lasts 30 minutes with a hard stop: in that time, ask every question you need answered and ask for anything you need, such as documents and sample data. The time is short, so keep your questions targeted and concise. Your team&rsquo;s time slot is on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#timings" target="_blank" rel="noopener">groups and timings page</a>. After the meeting, read Section 2, LLM system design.</li>
+    <li><span class="wp-day">Days 3&ndash;5 &middot; Tuesday 17 to Thursday 19 November</span><span class="wp-title">Build your proof of concept and craft all four deliverables:</span> your scoping document, the proof of concept and its evidence, your 10-slide deck and your team&rsquo;s scoping skill.</li>
+    <li><span class="wp-day">Day 6 &middot; Friday 20 November</span><span class="wp-title">Present to your mentors for 15 minutes, then take 5 minutes of questions.</span> The presentation stops at 15 minutes sharp, so rehearse it to fit: in that time, walk your mentors through your deck and your SKILL.md and demonstrate your proof of concept. Your mentors then have 5 minutes for questions (<a href="#s0-assessment">Chapter 04</a>). Your team&rsquo;s slot is on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#presentations" target="_blank" rel="noopener">groups and timings page</a>.</li>
+  </ol>
+
+  <h3>Milestones</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Milestones for the week">
+    <table class="compare">
+      <thead><tr><th>By</th><th>Have ready</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Your scoping meeting</strong>, Monday 16 November</td><td>Your assigned use case&rsquo;s brief read by everyone, a first draft of your scope with assumptions marked, your questions ranked so the most important come first, a list of what you need from the client (documents, sample data, access) and who asks what, with everyone asking something</td><td><a href="#s1-discovery">Section 1, Chapter 02</a> and <a href="#s1-meeting">Chapter 08</a></td></tr>
+        <tr><td><strong>Before the build starts</strong> on Tuesday 17 November</td><td>Your scoping document revised with what you learned in the meeting, and your team&rsquo;s final scope agreed</td><td>It is what you build and present</td></tr>
+        <tr><td><strong>End of Tuesday 17 November</strong> (aim)</td><td>The evaluation set built and split, the simplest baseline measured, and a thin first version running end to end on the development cases</td><td><a href="#s2-delivery">Section 2, Chapter 07</a></td></tr>
+        <tr><td><strong>End of Wednesday 18 November</strong> (aim)</td><td>The first version&rsquo;s failures read, one or two improvements made, and your scoping skill drafted</td><td><a href="#s2-delivery">Section 2, Chapter 07</a></td></tr>
+        <tr><td><strong>End of Thursday 19 November</strong> (aim)</td><td>The code frozen, the held-out cases run once, the deck written and the skill tested on another brief</td><td><a href="#s2-delivery">Section 2, Chapter 07</a></td></tr>
+        <tr><td><strong>Before your presentation</strong> on Friday 20 November</td><td>All four deliverables in your team&rsquo;s shared GitLab repository, with your mentors added, and everyone able to explain every slide</td><td><a href="#s0-deliverables">Chapter 03</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Your team&rsquo;s slots are on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#groups" target="_blank" rel="noopener">groups and timings page</a>: the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#timings" target="_blank" rel="noopener">scoping meeting</a> on Monday 16 November and the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#presentations" target="_blank" rel="noopener">presentation</a> on Friday 20 November.</p>
+</section>
+
+<section id="s0-deliverables" class="lesson-section" data-title="What you hand in" data-num="03">
+  <div class="section-label">03 / Deliverables</div>
+  <h2>What your team hands in</h2>
+  <p class="question-line">What are the four deliverables, and what does good look like?</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="The four deliverables">
+    <table class="compare">
+      <thead><tr><th>Deliverable</th><th>What good looks like</th><th>Where it is taught</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 &middot; Scoping document</strong></td><td>A Word document (.docx) with answers to every scoping question, and a scope statement for the whole project, filled in from discovery. Assumptions are marked, the evidence log is attached, and the scope reflects what you learned in your scoping meeting on Monday 16 November.</td><td><a href="#s1-scope">Section 1, Chapters 01</a>&ndash;05</td></tr>
+        <tr><td><strong>2 &middot; Proof of concept and its evidence</strong></td><td>A small system that tests your riskiest assumption and runs end to end with one command. Its evaluation set is split into development and held-out cases, and results are reported as counts against your pass marks and a baseline. A README covers how to run it, its limits and its cost per item.</td><td><a href="#s2-evaluation">Section 2, Chapters 04</a>, <a href="#s2-delivery">07</a> and <a href="#s2-build">08</a></td></tr>
+        <tr><td><strong>3 &middot; 10-slide deck</strong></td><td>Title and one-line value, the problem, scope, requirements, approach, architecture, proof of concept and evidence, risks, value and cost, and your roadmap and recommendation.</td><td><a href="#s2-diagrams">Section 2, Chapters 03</a> and <a href="#s2-delivery">07</a></td></tr>
+        <tr><td><strong>4 &middot; Your team&rsquo;s scoping skill</strong></td><td>A SKILL.md package (instructions, reference files and templates) that captures how your team scopes an LLM project. Test it on another use case&rsquo;s brief, improve it, and make sure it&rsquo;s ready for your project phase.</td><td><a href="#s2-build">Section 2, Chapter 08</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>A suggested repository layout</h3>
+  <p>Keep everything in your team&rsquo;s shared GitLab repository, so your mentors can read it and run it:</p>
+<pre class="code"><code>your-team/
+├── README.md     how to run it, results, limits, cost per item
+├── scope/        scoping document (.docx) and evidence log
+├── design/       architecture diagrams: source files and exported images
+├── poc/          code, configuration and prompts
+├── eval/         development cases, evaluation script, results
+├── deck/         the 10 slides
+└── skill/
+    └── your-skill-name/    your SKILL.md package (the folder name must match the skill's name)</code></pre>
+  <ul>
+    <li>Keep the repository private to your team and your mentors.</li>
+    <li>Keep the held-out cases outside the folders your coding agent works in until the final run, so they can&rsquo;t leak into prompts or examples.</li>
+  </ul>
+</section>
+
+<section id="s0-assessment" class="lesson-section" data-title="Assessment and final day" data-num="04">
+  <div class="section-label">04 / Assessment</div>
+  <h2>How you are assessed, and how the final day runs</h2>
+  <p class="question-line">What is assessed, and what happens on Friday 20 November?</p>
+  <p>Your team&rsquo;s work is assessed, and your mentors may also question any one of you on your own. The rubric, and how individual answers count, are not shared.</p>
+
+  <h3>Friday 20 November: the final presentation</h3>
+  <p>Each team has 20 minutes with its mentors: a 15-minute presentation, then 5 minutes of questions. The presentation stops at 15 minutes sharp, so rehearse it to fit, and cover all three parts in that time:</p>
+  <ul>
+    <li><strong>Your slides:</strong> walk your mentors through your 10 slides.</li>
+    <li><strong>Live demonstration:</strong> run your proof of concept end to end on cases from the data your client shared, and explain what happens, including when it gets something wrong.</li>
+    <li><strong>Your scoping skill:</strong> walk your mentors through your SKILL.md: how it captures your team&rsquo;s scoping process, and what you changed after testing it on another use case&rsquo;s brief.</li>
+  </ul>
+  <p>Then your mentors have 5 minutes for <strong>questions</strong>. They may put a question to any one of you to answer alone, so everyone must understand every decision, including the decisions in code that a coding agent wrote.</p>
+  <div class="callout green">
+    <span class="callout-title">What good work looks like</span>
+    <p>Decisions that fit the client&rsquo;s constraints, shown next to the alternative you rejected. Honest limits. Real evidence, even when it says &ldquo;not yet&rdquo;. Complexity for complexity&rsquo;s sake is pointless.</p>
+  </div>
+</section>
+
+<section id="s0-setup" class="lesson-section" data-title="Before you start: setup" data-num="05">
+  <div class="section-label">05 / Setup</div>
+  <h2>Before you start: setup</h2>
+  <p class="question-line">What should be working early, so that the meeting and the build go smoothly?</p>
+  <p>Do this on Friday 13 November, alongside the reading and your team discussion. Agree your roles for the scoping meeting before Monday 16 November, and have everything else working before the build starts on Tuesday 17 November.</p>
+  <ul class="checklist">
+    <li><strong>Your team:</strong> confirm with your mentor who is in it, create one shared GitLab repository and add your mentors to it, and agree who asks which questions in the scoping meeting and who takes notes. Everyone asks something in the meeting: no one stays quiet.</li>
+    <li><strong>Model access:</strong> make one small test call to the approved LLM API, with the key read from an environment variable.</li>
+    <li><strong>A diagram tool:</strong> draw.io or Mermaid for the diagrams you present, and Excalidraw or paper for sketches (<a href="#s2-diagrams">Section 2, Chapter 03</a>).</li>
+    <li><strong>A document tool:</strong> Microsoft Word, or any editor that saves Word documents (.docx), for your scoping document.</li>
+    <li><strong>A slide tool:</strong> Google Slides, for your 10-slide deck.</li>
+  </ul>
+</section>
+
+<section id="s0-faq" class="lesson-section" data-title="Questions apprentices ask" data-num="06">
+  <div class="section-label">06 / Questions</div>
+  <h2>Questions apprentices ask</h2>
+  <p class="question-line">What do people usually ask before and during the week?</p>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Pace</span>We finished Section 1 early. Can we start Section 2?</summary>
+    <div class="answer"><p>Use the time to prepare for Monday&rsquo;s scoping meeting first: study your use case&rsquo;s brief, draft your scope and rank your questions with your team. Section 2 is scheduled for Monday, after the meeting.</p></div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Use case</span>Can we choose or change our use case?</summary>
+    <div class="answer"><p>No. Your team has already been assigned its use case, and you keep it all week.</p></div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Meeting</span>A mentor&rsquo;s answer contradicts the brief. Which is right?</summary>
+    <div class="answer"><p>Ask in the meeting: &ldquo;The brief says X, but you said Y. Which should we rely on?&rdquo; Then log the answer in your evidence log. Contradictions are normal in real projects, and spotting them is part of discovery.</p></div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Meeting</span>After the meeting, we realise we forgot to ask something important.</summary>
+    <div class="answer"><p>There is no second meeting. You can email your mentor or message them on Google Chat, but you may not get an answer. Welcome to the real world. If no answer comes, state your assumption, design so that it is easy to change, and say on your slides how you would check it.</p></div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Scope</span>Can we change the scope during the build?</summary>
+    <div class="answer"><p>Only if the evidence calls for it. Update the scoping document and the evidence log, and say on your slides what changed and why.</p></div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Build</span>Do we need a user interface?</summary>
+    <div class="answer"><p>Build a minimal one if it adds value for your sponsor. It doesn&rsquo;t need to be polished: a simple page is enough. Spend the time you save on evaluation.</p></div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Scope</span>How long should the scoping document be?</summary>
+    <div class="answer"><p>As short as it can be while answering every scoping question specifically. Numbers, owners and examples beat long paragraphs.</p></div>
+  </details>
+</section>

@@ -1,0 +1,252 @@
+<section id="s1-usecases" class="lesson-section" data-title="The four use cases" data-num="08">
+  <div class="section-label">08 / Your client</div>
+  <h2>The four use cases: meet your client</h2>
+  <p class="question-line">Who is your client this week, and what do you need to find out first?</p>
+
+  <p>Each use case is a fictional organisation with a sponsor, a vague request and a few shared facts; the rest you learn by asking. Each brief gives the organisation, the sponsor&rsquo;s request, a problem statement, the pain points, what you know so far, who is at the scoping meeting and a first look at the material. The briefs are deliberately incomplete: note what you know, what you are assuming and what is missing.</p>
+
+  <div class="callout">
+    <span class="callout-title">Your team has already been assigned its use case</span>
+    <p>You don&rsquo;t choose a case, and your team keeps its case all week. Read your own brief closely, and skim the other three: during the build you test your team&rsquo;s scoping skill on another case&rsquo;s brief. Your team&rsquo;s case is on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#groups" target="_blank" rel="noopener">groups and timings page</a>, which asks for the password you were given.</p>
+  </div>
+
+  <div class="case-card">
+    <h3 id="s1-uc1">1 &middot; AI Use Case Prioritisation: Summit Telecom</h3>
+    <div class="case-meta"><span>Telecommunications</span><span>Internal proposals</span><span>Funding decisions</span></div>
+    <p>Summit Telecom (fictional) provides mobile, broadband, pay-TV and enterprise ICT services in Singapore and has about 9,000 staff. Last year it set up an AI programme management office (the AI PMO): a head and three analysts who review every AI initiative a business unit proposes. They score each proposal against an Excel prioritisation template, suggest whether to build, buy or partner, and decide every quarter which proposals to fund.</p>
+    <blockquote class="ask">&ldquo;Every business unit wants AI, and no two proposals look alike. My team spends weeks chasing missing details, and we still can&rsquo;t explain to a business unit why its idea ranked below someone else&rsquo;s. We&rsquo;re the AI office, so we should lead by example: I want a multi-agent system with GraphRAG, where AI agents read every proposal, score it against our framework, explain each score in plain English and tell us which ones to fund first. Can we have it by January?&rdquo;<cite>Head of the AI PMO, Summit Telecom (fictional)</cite></blockquote>
+    <h4>Problem statement</h4>
+    <p>Summit Telecom can&rsquo;t compare AI proposals consistently or quickly. Proposals arrive as PDFs, Word documents and slide decks, with very different levels of detail. Reviews are manual, rankings look subjective to the business units, and no one can see the AI portfolio as a whole.</p>
+    <h4>Pain points</h4>
+    <ul>
+      <li>Business units submit proposals with inconsistent detail, and business-case quality varies so widely that proposals can&rsquo;t be compared on a common basis.</li>
+      <li>The AI PMO reviews every submission by hand, which scales poorly as volumes grow.</li>
+      <li>There is no shared, explainable basis for ranking one initiative above another, so business units see the outcomes as subjective.</li>
+      <li>There is no central register. The portfolio can&rsquo;t be tracked or reported as a whole, and executives can&rsquo;t see where AI money is going or why.</li>
+    </ul>
+    <h4>What you know so far</h4>
+    <ul>
+      <li>About 170 proposals arrived between January and October 2026, up from about 110 in the whole of 2025. 45 are waiting for review.</li>
+      <li>Proposals arrive by email as PDFs, Word documents or slide decks, each laid out its own way. There is no web form.</li>
+      <li>The AI PMO wants to streamline how proposals come in and make them more consistent.</li>
+      <li>The AI PMO funds 8 to 12 initiatives a quarter.</li>
+    </ul>
+    <h4>People at the scoping meeting</h4>
+    <p>Head of the AI PMO (sponsor) &middot; PMO Analyst (reviews proposals every day)</p>
+    <h4>A first look at the material</h4>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 1A &middot; Two proposals from the same week</span><span>Word document and slide deck</span></div>
+      <div class="exhibit-body">AI-2026-141 &middot; Customer Service &middot; Word document, 1 page
+Title:     GenAI agent assist for the call centre
+Problem:   Agents take too long to find answers.
+Benefit:   Big savings and better customer experience.
+Data:      Call recordings, knowledge base.
+Cost:      TBC
+Timeline:  ASAP
+
+AI-2026-147 &middot; Consumer Mobile &middot; slide deck, 14 slides
+Title:     Predicting prepaid churn in the first 90 days
+Problem:   18% of new prepaid lines churn within 90 days.
+Benefit:   S$2.1M a year in retained revenue, if 15% of
+           at-risk customers are kept.
+Data:      24 months of usage and top-up records in the data lake.
+Cost:      S$350k to build, S$60k a year to run.
+Timeline:  6 months.</div>
+    </div>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 1B &middot; The prioritisation template (extract)</span><span>Excel workbook</span></div>
+      <div class="exhibit-body">Business value (50%)          Feasibility (35%)              Risk (15%)
+  Financial impact     20%      Data readiness        15%      Regulatory and privacy  10%
+  Strategic alignment  15%      Technical complexity  10%      Reputational             5%
+  Customer experience  15%      Delivery capacity     10%
+
+Each criterion is scored 1 to 5 by a PMO analyst. The weighted total is out of 5.</div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <h3 id="s1-uc2">2 &middot; Tour Leader Claims Auditor: Wayfarer Holidays</h3>
+    <div class="case-meta"><span>Travel</span><span>PDF documents</span><span>Money paid to people</span></div>
+    <p>Wayfarer Holidays (fictional) is a Singapore travel agency that runs about 3,000 group tours a year across Asia, Europe and Australia. Each group travels with a tour leader, one of about 40 staff or 110 freelancers. After each trip the tour leader claims allowances, and three officers in Finance check every claim before it is paid.</p>
+    <blockquote class="ask">&ldquo;Our tour leaders wait a month to be paid, and my officers spend their days reading flight manifests and rooming lists. I&rsquo;ve been reading about autonomous AI and graph engineering. Can we build a team of AI agents to read the claim documents, check every claim against our rates and pay the correct ones automatically, zero-touch from end to end?&rdquo;<cite>Finance Director, Wayfarer Holidays (fictional)</cite></blockquote>
+    <h4>Problem statement</h4>
+    <p>Finance can&rsquo;t verify tour leader claims quickly. The facts that decide each entitlement are buried in flight manifests, rooming lists and boarding passes that arrive as PDFs in many layouts, and in claims that every tour leader writes differently. Officers check each claim by eye, and the cycle from the end of a trip to payment takes about four weeks.</p>
+    <h4>Pain points</h4>
+    <ul>
+      <li>About 300 claims a month, each needing documents read and compared by hand.</li>
+      <li>The departure times and traveller counts that decide entitlement sit in PDFs. A flight that departs after midnight earns an extra allowance, so an officer has to read the manifest to check it.</li>
+      <li>Every tour leader writes their claim differently: some type a table, others write a short note, each in their own words.</li>
+      <li>The operations team sometimes changes the rate on a claim, or a tour leader&rsquo;s status from freelancer to staff. Nobody checks these changes.</li>
+      <li>Tour leaders are paid late, and Finance spends too many hours on reconciliation.</li>
+    </ul>
+    <h4>What you know so far</h4>
+    <ul>
+      <li>A claim is a daily rate times the tour&rsquo;s length in days, plus two extra allowances when they apply. The daily rate depends on the region and the tour leader&rsquo;s status. The rates are in a master rate sheet.</li>
+      <li>Every supporting document arrives as a PDF, by email or in a shared drive.</li>
+      <li>Claims peak in June and December, at about 450 a month.</li>
+    </ul>
+    <h4>People at the scoping meeting</h4>
+    <p>Finance Director (sponsor) &middot; Finance Officer (checks claims every day)</p>
+    <h4>A first look at the material</h4>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 2A &middot; Two claims from two tour leaders</span><span>PDF</span></div>
+      <div class="exhibit-body">Claim 1 &middot; Lim Mei Ling &middot; typed as a table
+Tour:     EU-ITA-2609-B  Italy Highlights 10D8N, departed 14 Sep 2026
+Status:   Staff  [amended by Ops, was Freelancer]
+
+Daily allowance      10 days x S$95       950.00
+Midnight flight                            60.00
+Big group (31 pax)                        100.00
+TOTAL                                 S$1,110.00
+
+Claim 2 &middot; Ravi Kumar &middot; written as a note
+Hi Finance, I'm claiming for AS-JPN-2609-A (Tokyo and Kyoto, 7 days),
+which left on 21 Sep. 7 days at $60 is $420, plus the midnight allowance
+because our flight was at 1.15am. Total $480. Thanks! Ravi</div>
+    </div>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 2B &middot; The group manifest for the first claim&rsquo;s tour</span><span>PDF</span></div>
+      <div class="exhibit-body">GROUP MANIFEST &middot; EU-ITA-2609-B &middot; Italy Highlights 10D8N
+Flight XX 816 (fictional)    Singapore (SIN) to Rome (FCO)
+Scheduled departure:  14 SEP 2026 23:55
+Actual departure:     15 SEP 2026 00:40 (delayed)
+Travellers: 31        Tour leader: LIM M L</div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <h3 id="s1-uc3">3 &middot; Launch Voice-of-Customer Report: Brightwater Beverages</h3>
+    <div class="case-meta"><span>Consumer drinks</span><span>Thousands of comments</span><span>Reports that drive decisions</span></div>
+    <p>Brightwater Beverages (fictional) makes ready-to-drink teas, coffees, juices and isotonic drinks in Singapore, and launches eight to ten new products a year. Four weeks after each launch, its Consumer Insights team of four analysts writes an Initial Voice of Customer (VoC) Response Report on how consumers have reacted. Brand managers and the leadership team use it to decide early fixes to price, packaging, distribution or recipe.</p>
+    <blockquote class="ask">&ldquo;After every launch my analysts spend about two weeks reading thousands of comments to write the first VoC report, and what you get depends on who wrote it. When an analyst leaves, their know-how leaves with them. I want agentic AI with GraphRAG: a knowledge graph of everything consumers have ever told us. Can it read all the comments, write the first draft of the report in our Word template within two days, and become a self-improving AI analyst that learns from my team&rsquo;s corrections?&rdquo;<cite>Head of Consumer Insights, Brightwater Beverages (fictional)</cite></blockquote>
+    <h4>Problem statement</h4>
+    <p>Brightwater&rsquo;s first VoC report after each launch is slow to produce, varies in quality with the analyst who writes it, and depends on knowledge held by individuals. The team can&rsquo;t reliably spot trends, shifts in sentiment and important reactions in the same way from one launch to the next.</p>
+    <h4>Pain points</h4>
+    <ul>
+      <li>Each report means reading and classifying thousands of comments from several channels by hand: about two weeks of analyst time.</li>
+      <li>Quality and structure vary with the analyst. The same kind of comment is tagged differently by different people.</li>
+      <li>Analytical know-how isn&rsquo;t written down, so it leaves when people leave.</li>
+      <li>Trends, sentiment shifts and important reactions are hard to detect consistently over time and across launches.</li>
+    </ul>
+    <h4>What you know so far</h4>
+    <ul>
+      <li>Feedback comes from social media, online marketplace reviews, the consumer hotline and email log, and retailers. All of it is in English.</li>
+      <li>A launch draws 1,500 to 6,000 pieces of feedback in its first four weeks.</li>
+      <li>The report is a Word document built on Brightwater&rsquo;s report template, with the six sections in Exhibit 3B, in that order. The Head of Consumer Insights expects the first draft in the same template and sections.</li>
+      <li>Past reports and their raw data are kept.</li>
+    </ul>
+    <h4>People at the scoping meeting</h4>
+    <p>Head of Consumer Insights (sponsor) &middot; Insights Analyst (writes the reports)</p>
+    <h4>A first look at the material</h4>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 3A &middot; Eight comments on Brightwater Lemon Sparkling Green Tea (less sugar)</span><span>Mixed channels</span></div>
+      <div class="exhibit-body">[Instagram]        Finally a less sweet tea!! Love it
+[Marketplace, 2*]  Cap is very hard to open. My grandma can't open it at all
+[TikTok]           $2.80 for 350ml? The other brand is 500ml for the same price
+[Hotline]          Caller says her son had a stomach ache after drinking it. Batch on cap: L2609B
+[Facebook]         Where can I buy it?? Three supermarkets near me have no stock
+[Marketplace, 5*]  Received as a gift. Haven't tried it yet.
+[Instagram]        Way too sour, couldn't finish it
+[TikTok]           Great, another "less sugar" drink that tastes like cough syrup</div>
+    </div>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 3B &middot; The report template (section headings)</span><span>Word document</span></div>
+      <div class="exhibit-body">1  Launch at a glance: feedback volume by channel, overall sentiment
+2  What consumers like: top themes, with example comments
+3  What consumers dislike: top themes, with example comments
+4  Reactions to watch: issues that need action now
+5  Compared with past launches
+6  Recommended next steps</div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <h3 id="s1-uc4">4 &middot; Ask-the-Data Assistant: Mangrove Caf&eacute; Group</h3>
+    <div class="case-meta"><span>Food and beverage</span><span>Company data</span><span>Self-service answers</span></div>
+    <p>Mangrove Caf&eacute; Group (fictional) runs 45 caf&eacute;s and a central kitchen. Five area managers each oversee about nine outlets. Sales from the tills (the point-of-sale, or POS, system) and food-delivery platforms load into a cloud data warehouse nightly. A four-person analytics team answers ad-hoc questions and maintains a few dashboards.</p>
+    <blockquote class="ask">&ldquo;My area managers wait three days for simple numbers from the analytics team. Give them a chatbot they can ask in plain English, and let it answer straight from our data. A rival caf&eacute; chain says its assistant runs on multi-agent orchestration and harness engineering, so I want ours built that way too.&rdquo;<cite>Chief Operating Officer, Mangrove Caf&eacute; Group (fictional)</cite></blockquote>
+    <h4>Problem statement</h4>
+    <p>Area managers can&rsquo;t get timely answers to everyday questions about their outlets. A small analytics team handles every ad-hoc request by hand, so simple numbers take days, and the team has little time left for deeper work.</p>
+    <h4>Pain points</h4>
+    <ul>
+      <li>Simple look-ups take about three days, so decisions at outlets wait for numbers.</li>
+      <li>The analytics team handles dozens of ad-hoc requests a week by hand, which leaves little time for deeper analysis or dashboards.</li>
+      <li>The existing dashboards don&rsquo;t answer the questions area managers actually ask.</li>
+    </ul>
+    <h4>What you know so far</h4>
+    <ul>
+      <li>The warehouse holds outlets, till transactions and their line items, the menu, delivery orders and staff shifts.</li>
+      <li>Area managers spend most of the day visiting outlets.</li>
+      <li>The analytics team receives dozens of ad-hoc requests a week, from simple look-ups to &ldquo;why did sales drop?&rdquo;</li>
+    </ul>
+    <h4>People at the scoping meeting</h4>
+    <p>Chief Operating Officer (sponsor) &middot; Area Manager (asks the questions every day)</p>
+    <h4>A first look at the material</h4>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 4A &middot; Warehouse tables (extract)</span><span>Refreshed nightly</span></div>
+      <div class="exhibit-body">outlets           (outlet_id, name, region, opened_on, seats)
+pos_transactions  (txn_id, outlet_id, ts_utc, gross_amount, discount,
+                   service_charge, gst, payment_method)
+pos_items         (txn_id, item_id, qty, unit_price)
+menu_items        (item_id, name, category, price, is_active)
+delivery_orders   (order_id, platform, outlet_id, ts_utc, subtotal,
+                   platform_fee, status)
+staff_shifts      (shift_id, outlet_id, staff_id, start_ts_utc,
+                   end_ts_utc, role)
+
+Times   Every timestamp is in UTC. Singapore time is UTC+8.
+Sales   "Sales" means net sales, as Finance defines it:
+        gross_amount - discount - service_charge - gst.
+        Delivery sales are reported separately: the subtotal
+        of completed delivery orders.</div>
+    </div>
+    <div class="exhibit">
+      <div class="exhibit-head"><span class="ex-id">Exhibit 4B &middot; Questions area managers asked, 21 September to 2 October</span><span>From the analytics inbox</span></div>
+      <div class="exhibit-body">&bull; How did Tampines Central do last week vs the week before?
+&bull; Which five items sold best in the East region in September?
+&bull; What's our average spend per transaction on weekends?
+&bull; Why did sales drop at Jurong West this month?</div>
+    </div>
+  </div>
+
+  <h3 id="s1-meeting">How the scoping meeting works</h3>
+  <p>Your team gets one scoping meeting with your mentors, on Monday 16 November, lasting 30 minutes with a hard stop. Your team&rsquo;s time slot is on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#timings" target="_blank" rel="noopener">groups and timings page</a>. Your mentors play your client&rsquo;s people: the sponsor and the colleague listed in your case. Direct each question to the person who would know the answer.</p>
+  <ul>
+    <li><strong>30 minutes, then it ends.</strong> The meeting stops at 30 minutes even if you are mid-question. Ask the most important questions first, and leave a couple of minutes for your read-back.</li>
+    <li><strong>You lead.</strong> Ask every question you need answered, and ask for everything you need to build, such as documents, sample data and examples of good and bad outputs.</li>
+    <li><strong>You learn only what you ask.</strong> They answer truthfully but don&rsquo;t volunteer what you don&rsquo;t ask about. If you didn&rsquo;t ask, you don&rsquo;t know it.</li>
+    <li><strong>Everyone asks something.</strong> No one stays quiet.</li>
+    <li><strong>There is no second meeting.</strong></li>
+  </ul>
+  <div class="callout">
+    <span class="callout-title">One short meeting, so come prepared</span>
+    <p>Bring your questions ranked so the most important come first, a first draft of your scope with every unconfirmed point marked as an assumption, and a list of what you need from the client. Keep each question targeted and concise. Your proof of concept must be built and evaluated from Tuesday 17 to Thursday 19 November, so think about which part of the project it should test.</p>
+  </div>
+
+  <h3>Prepare your questions</h3>
+  <ul class="checklist">
+    <li><strong>Map the stakeholders</strong> in your case, marking guesses as guesses.</li>
+    <li><strong>Sketch the current workflow</strong> as you imagine it: every box you can&rsquo;t fill in is a question.</li>
+    <li><strong>Start your evidence log</strong> from the brief, and list what you don&rsquo;t know for each of the scoping questions (<a href="#s1-scope">Chapter 01</a>).</li>
+    <li><strong>Rank your questions</strong> by how much the answer could change what you build. Give each teammate an area to lead, with the follow-up questions they will ask, so that everyone asks something.</li>
+    <li><strong>Plan to leave with evidence</strong> (examples, numbers, samples), and prepare your read-back.</li>
+  </ul>
+
+  <h3>After the meeting</h3>
+  <ul class="checklist">
+    <li>Update the evidence log straight away, with owners for the new open questions.</li>
+    <li>Forgot to ask something? Email your mentor or message them on Google Chat, but you may not get an answer. Welcome to the real world. If no answer comes, state your assumption.</li>
+    <li>Build and evaluate on what your client shared. Invented cases may top up your development set, never your held-out cases.</li>
+    <li>Read Section 2, LLM system design, which turns your scope into a design.</li>
+    <li>Revise your scoping document and agree your final scope as a team before the build starts on Tuesday 17 November. That scope is what you build and present.</li>
+  </ul>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A team&rsquo;s ranked question list starts with &ldquo;Which LLM do you use?&rdquo; and &ldquo;Do you have a preference for the user interface?&rdquo; What is wrong with this order?</summary>
+    <div class="answer">
+      <p>They rarely change the scope, and the client usually has no informed view on them. Lead with the problem, the workflow, examples of good and bad outputs, data and access, and the cost of mistakes; the model and interface follow from those. With one short meeting, order matters even more.</p>
+    </div>
+  </details>
+
+  <p class="source-note">All four organisations, their people, documents and data are fictional and were written for this course.</p>
+</section>

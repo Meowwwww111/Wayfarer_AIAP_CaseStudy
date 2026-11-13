@@ -1,0 +1,146 @@
+<section id="s1-workbench" class="lesson-section" data-title="Workbench: critique a scoping doc" data-num="05">
+  <div class="section-label">05 / Practice</div>
+  <h2>Workbench: critique a scoping document</h2>
+  <p class="question-line">Can you spot what is missing from a first draft, and know which questions would fix it?</p>
+
+  <p>Below is the document Orchid&rsquo;s team drafted after their first call with the Sales Director. Everything in it came from the sponsor, and none of it has been checked. Drafts like this are normal; handing one over as finished is the mistake.</p>
+  <div class="callout">
+    <span class="callout-title">Your task</span>
+    <p>On your own, find at least six problems, and for each one the question you would ask to fix it. Compare notes with a teammate before you open the model answer.</p>
+  </div>
+
+  <div class="exhibit">
+    <div class="exhibit-head"><span class="ex-id">Exhibit W1 &middot; Orchid Digital: project planning document, version 0</span><span>After the first sponsor call</span></div>
+    <div class="exhibit-body prose">
+      <p><strong>Problem statement.</strong> Orchid wants to use generative AI to write tender responses automatically, so that the bid team can respond to more tenders.</p>
+      <p><strong>Problem it solves.</strong> Tender writing takes too long.</p>
+      <p><strong>Metrics improved.</strong> Faster responses. Better quality. More wins.</p>
+      <p><strong>Users.</strong> Sales team.</p>
+      <p><strong>What the app does.</strong> Reads the tender, writes the full response, fills in pricing and submits the bid on the tender portal.</p>
+      <p><strong>Input/output examples.</strong> Input: tender. Output: response.</p>
+      <p><strong>Product features.</strong> Essential: AI writing; pricing; automatic submission; a chatbot for questions. Nice to have: &ndash;</p>
+      <p><strong>UI/UX guideline.</strong> Simple and user-friendly.</p>
+      <p><strong>Dataset available.</strong> SharePoint documents; past tenders.</p>
+      <p><strong>Integrations.</strong> SharePoint, the tender portal, email.</p>
+      <p><strong>Evaluation approach.</strong> Users will check the output.</p>
+      <p><strong>Other considerations.</strong> &ndash;</p>
+      <p><strong>Techniques, libraries and frameworks.</strong> LLM, RAG, agents.</p>
+      <p><strong>Tech stack.</strong> Python, React.</p>
+      <p><strong>Scope statement.</strong> End-to-end AI tender writing, delivered in one month.</p>
+    </div>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Model answer</span>The problems we found, and the question that fixes each</summary>
+    <div class="answer">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Critique of the version 0 document">
+        <table class="compare">
+          <thead><tr><th>Section</th><th>Problem, and why it matters</th><th>Question to ask</th></tr></thead>
+          <tbody>
+            <tr><td>Problem statement</td><td>Describes a solution, not the problem; &ldquo;automatically&rdquo; assumes nobody checks.</td><td>&ldquo;Where does a bid&rsquo;s time actually go? What went wrong on recent bids?&rdquo;</td></tr>
+            <tr><td>Metrics improved</td><td>No baselines or targets, so no improvement can be shown.</td><td>&ldquo;How many bids a quarter now? Hours per bid? Disqualifications last year?&rdquo;</td></tr>
+            <tr><td>Users</td><td>&ldquo;Sales team&rdquo; is too broad to design for or measure.</td><td>&ldquo;Who touches a bid every day? Who reviews, and who is accountable?&rdquo;</td></tr>
+            <tr><td>What the app does</td><td>Prices and submits bids with nobody approving: irreversible, high-stakes actions.</td><td>&ldquo;Who must approve prices and commitments? What happens if a wrong bid goes out?&rdquo;</td></tr>
+            <tr><td>Input/output examples</td><td>Labels, not examples: no specification and no test set.</td><td>&ldquo;Show us a real requirement and the answer you&rsquo;d be proud to submit, and one you&rsquo;d never want written.&rdquo;</td></tr>
+            <tr><td>Product features</td><td>Four products, all &ldquo;essential&rdquo;: nothing prioritised.</td><td>Sort into must, should, could and won&rsquo;t-for-now with the client.</td></tr>
+            <tr><td>UI/UX guideline</td><td>&ldquo;User-friendly&rdquo; is untestable.</td><td>&ldquo;Where does the bid manager work today, and in which tools?&rdquo;</td></tr>
+            <tr><td>Dataset available</td><td>No owner, volume, format, freshness or sensitivity, which hides stale content, scans and personal data.</td><td>&ldquo;Which proposals are approved and current, who owns them, and do any contain CVs or client-confidential material?&rdquo;</td></tr>
+            <tr><td>Integrations</td><td>Access is assumed, not agreed.</td><td>&ldquo;What read-only access can IT give, and how soon?&rdquo;</td></tr>
+            <tr><td>Evaluation approach</td><td>&ldquo;Users will check&rdquo; is not an evaluation: no agreed test, no evidence.</td><td>&ldquo;Could we have five past RFPs with your final checklists as the answer key? What score would convince you?&rdquo;</td></tr>
+            <tr><td>Other considerations</td><td>Confidentiality, personal data, data location, legal review and cost are unaddressed.</td><td>Ask IT, legal and the data protection officer.</td></tr>
+            <tr><td>Techniques</td><td>&ldquo;Agents&rdquo; chosen before the requirements.</td><td>Choose techniques after the requirements (<a href="#s2-approach">Section 2, Chapter 01</a>).</td></tr>
+            <tr><td>Scope statement</td><td>&ldquo;End-to-end in a month&rdquo; draws no boundary: nothing is out, and nothing says what must be proven first.</td><td>&ldquo;What is out of scope? If we could prove one thing first, what would most change your decision to invest?&rdquo;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <h3>After discovery: version 1</h3>
+  <p>Here is the same document after discovery with the bid manager, legal counsel, the IT manager and the data protection officer. Open it when you draft your own scope, and compare it section by section with version 0.</p>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Exhibit W2</span>Orchid Digital: project planning document, version 1</summary>
+    <div class="answer">
+      <div class="exhibit">
+        <div class="exhibit-head"><span class="ex-id">Exhibit W2 &middot; Version 1</span><span>After discovery</span></div>
+        <div class="exhibit-body prose">
+          <p><strong>Problem statement.</strong> The bid team of four submits about 10 tenders a quarter. Bids cluster: in busy months three or four RFPs close in the same fortnight, so the team turns down tenders it could win. A bid takes about 80 person-hours (the bid manager&rsquo;s estimate), about 12 on the compliance checklist and 20 finding approved wording. Two bids in 12 months were disqualified for a missed mandatory requirement. Goal: cut checklist and search time and stop compliance misses, without adding legal risk.</p>
+          <p><strong>Problem it solves.</strong> Checklist and search time; missed mandatory requirements.</p>
+          <p><strong>Metrics improved.</strong> Checklist time from about 12 hours to 4 or less per bid; wording search from about 20 hours to 12 or less; disqualifications for missed mandatory requirements from 2 a year to 0. Counts come from the bid tracker; the hours are estimates, to be measured in the pilot.</p>
+          <p><strong>Users.</strong> Bid manager (primary, daily); solution architects (review suggestions for their sections). Accountable owner: Sales Director. Legal reviews commitments, as today.</p>
+          <p><strong>What the app does.</strong> Lists every requirement in an RFP with its page and a mandatory flag, and suggests up to three approved passages for each, with links, in a spreadsheet the bid manager reviews.</p>
+          <p><strong>Input/output examples.</strong> Twenty from the bid manager, such as clause 6.4 on page 37 (the 24x7 helpdesk) &rarr; R-112, mandatory, support service levels, source Proposal_2025_HealthAgency section 4.2, flagged for legal review.</p>
+          <p><strong>Product features.</strong> Must: extraction with pages and mandatory flags; search of approved wording with a confidentiality filter; spreadsheet export. Should: mark commitment requirements for legal review. Won&rsquo;t, for now: drafting answers (could be added later, if the evidence supports it), pricing, submission, CVs.</p>
+          <p><strong>UI/UX guideline.</strong> A spreadsheet, where the bid manager already works, with every suggestion linked to its source.</p>
+          <p><strong>Dataset available.</strong> 5 past RFPs (PDF, 60&ndash;140 pages; two with scanned annexes) with final checklists as the answer key: 3 to develop on, 2 held back. 50 approved proposals exported from SharePoint (3 confidential to one client). The certification list (quality team). Staff CVs excluded.</p>
+          <p><strong>Integrations.</strong> PoC: file exports only. Project: read-only SharePoint access (about two weeks to approve; owner: IT manager).</p>
+          <p><strong>Evaluation approach.</strong> Develop on 3 labelled RFPs; report once on the 2 held back. Pass marks: at least 98% of mandatory requirements found (recall) and 90% of returned items correct (precision); 95% of commitment requirements marked; 70% of suggestions rated &ldquo;useful&rdquo;; no confidential leaks in 20 targeted tests.</p>
+          <p><strong>Other considerations.</strong> Client confidentiality; CVs excluded; no training on Orchid&rsquo;s data and only brief retention (zero if offered), confirmed in the contract; model costs under S$50 a month during the PoC.</p>
+          <p><strong>Techniques, libraries and frameworks.</strong> LLM extraction into fixed JSON, checked by code; keyword plus semantic search (using an embedding model), skipping outdated and other clients&rsquo; confidential documents; rules plus an LLM check for commitments. No agent: every RFP follows the same steps.</p>
+          <p><strong>Tech stack.</strong> Python; a cloud-hosted LLM and embedding model in an approved Singapore region; a search index; spreadsheet output.</p>
+          <p><strong>Scope statement.</strong> A tool that lists every requirement in an RFP, including those in scanned annexes, and matches each one to approved past wording with sources, for the bid manager to review. Out: pricing, submission and staff CVs; drafting answers could be added later if the evidence supports it. A one-month proof of concept on five past RFPs tests the riskiest part first: whether requirements in scanned annexes can be found reliably.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+  <p>Three things changed between the versions. The problem moved from a feature to an outcome with numbers. The scope now says what is in and what is out, and what must be proven first. And every claim now has a source, an owner or a test.</p>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Which single change from version 0 to version 1 most reduces the risk of building the wrong thing?</summary>
+    <div class="answer">
+      <p>Rewriting the problem statement and metrics around the real outcome, with baselines: missed mandatory requirements, checklist hours and search hours. Without it, the team would have built a tender writer, the expensive and risky part of the request, which is not where most of the time or the disqualifications came from. A close second is replacing &ldquo;users will check the output&rdquo; with a real evaluation against past RFPs.</p>
+    </div>
+  </details>
+
+  <p class="source-note">The document follows the scoping questions in <a href="#s1-scope">Chapter 01</a>. Orchid Digital and both versions of its document are fictional.</p>
+</section>
+
+<section id="s1-checklist" class="lesson-section" data-title="Key concepts checklist" data-num="06">
+  <div class="section-label">06 / Checklist</div>
+  <h2>Key concepts checklist</h2>
+  <p class="question-line">What should you be able to recall, and what should you be able to do, before your scoping meeting on Monday 16 November?</p>
+  <p>Study advice, not an official assessment list. Revisit any chapter that feels shaky.</p>
+
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-num">Recall</div>
+      <h4>Ideas and distinctions to know by heart</h4>
+      <ul>
+        <li><strong>Outcome versus feature.</strong> <a href="#s1-scope">Chapter 01</a></li>
+        <li><strong>The seven parts of a scope:</strong> problem, users, value, boundaries, evidence, constraints, next decision. <a href="#s1-scope">Chapter 01</a></li>
+        <li><strong>The scoping questions, in order:</strong> why, who and what, with what, how you&rsquo;ll know, how you&rsquo;ll build it, and the scope statement. <a href="#s1-scope">Chapter 01</a></li>
+        <li><strong>Confirmed fact, assumption, open question,</strong> each open question with an owner and a date. <a href="#s1-discovery">Chapter 02</a></li>
+        <li><strong>Functional and non-functional requirements;</strong> must, should, could, won&rsquo;t for now. <a href="#s1-requirements">Chapter 03</a></li>
+        <li><strong>Proceed, narrow, investigate, stop.</strong> <a href="#s1-feasibility">Chapter 04</a></li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <div class="ref-num">Understand and apply</div>
+      <h4>Methods to practise until they&rsquo;re routine</h4>
+      <ul>
+        <li><strong>Plan a discovery meeting:</strong> stakeholder map, ranked questions, a role for every teammate. <a href="#s1-discovery">Chapter 02</a> and <a href="#s1-meeting">Chapter 08</a></li>
+        <li><strong>Turn a vague answer into a concrete one</strong> with a follow-up for an example, a number or an owner. <a href="#s1-discovery">Chapter 02</a></li>
+        <li><strong>Write a testable requirement</strong> and collect typical, hard and should-refuse examples. <a href="#s1-requirements">Chapter 03</a></li>
+        <li><strong>Build a data inventory and make a feasibility call.</strong> <a href="#s1-feasibility">Chapter 04</a></li>
+        <li><strong>Critique a scoping document</strong> section by section. <a href="#s1-workbench">Chapter 05</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s1-quiz" class="lesson-section" data-title="Practice quiz" data-num="07">
+  <div class="section-label">07 / Quiz</div>
+  <h2>Practice quiz</h2>
+  <p class="question-line">Can you apply these ideas to situations you haven&rsquo;t seen?</p>
+  <div class="quiz" data-book="section1">
+    <p class="quiz-intro">Ten questions, each with one best answer, mostly in new scenarios. Your answers are saved as you go. Scores and explanations appear once you have answered all ten and pressed <strong>Check my answers</strong>.</p>
+    <div class="quiz-status" aria-live="polite"></div>
+    <ol class="quiz-list"></ol>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-primary quiz-submit">Check my answers</button>
+      <button type="button" class="btn quiz-retry" hidden>Try again</button>
+      <p class="quiz-message" role="status"></p>
+    </div>
+    <div class="quiz-result" hidden aria-live="polite"></div>
+  </div>
+</section>

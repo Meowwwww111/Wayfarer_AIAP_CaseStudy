@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "topic": "Outcome or feature",
+    "question": "The head of a logistics company says: “We want AI to summarise our drivers’ incident reports.” Which statement is the best outcome to confirm during scoping?",
+    "notation": "",
+    "options": [
+      "Supervisors use short summaries to learn of serious safety incidents within a day instead of a week, with none missed.",
+      "Every incident report is summarised into three bullet points by the newest available model within eight weeks.",
+      "The AI reads every report and produces a summary of everything that happened, tailored to every possible reader.",
+      "A summarisation pipeline with retrieval over past reports, hosted in the cloud, feeding a brand-new supervisor dashboard."
+    ],
+    "answer": 0,
+    "explanation": "<p>A names a change in the business that you can measure (how quickly serious incidents reach supervisors, and that none are missed) and who benefits; the summaries are the means, not the goal. B and D describe solutions and implementation details. C sounds ambitious but is unbounded and untestable.</p>",
+    "reviewId": "s1-scope",
+    "source": "Chapter 01; new scenario."
+  },
+  {
+    "id": 2,
+    "topic": "Discovery questions",
+    "question": "You are scoping an invoice-processing project with a finance team. Which question is most likely to change the scope?",
+    "notation": "",
+    "options": [
+      "Would it help your team if AI processed all of your incoming invoices automatically from now on?",
+      "Which language model would you prefer us to use for the invoices?",
+      "Do you agree that automation is where finance teams are heading?",
+      "Could you show us ten recent invoices that were hard to process, and what made them hard?"
+    ],
+    "answer": 3,
+    "explanation": "<p>D asks for real examples, which reveal formats, exceptions and pain points that can reshape the scope. A and C are leading questions that invite a polite yes. B asks the client to choose a solution they usually can’t judge, and the answer doesn’t change which problem you solve.</p>",
+    "reviewId": "s1-discovery",
+    "source": "Chapter 02; new scenario."
+  },
+  {
+    "id": 3,
+    "topic": "Vague answers",
+    "question": "During discovery, the client says the new tool “must be easy to use”. What is the best response?",
+    "notation": "",
+    "options": [
+      "Record “easy to use” as a non-functional requirement, and move on to the next topic.",
+      "Ask who will use it, where and on what device, and what they find hard about the current way of working.",
+      "Promise a clean, modern interface built with a popular front-end framework that users are sure to like.",
+      "Explain that ease of use is subjective, so it can’t be included in the scope of the project."
+    ],
+    "answer": 1,
+    "explanation": "<p>B turns a vague phrase into users, context and current pain points that you can design for and test with real people. A records a requirement nobody can test. C jumps to a solution before you know the users. D gives up on something that matters and can be made concrete, for example “a coordinator completes a typical case without help”.</p>",
+    "reviewId": "s1-discovery",
+    "source": "Chapters 02 and 03; new scenario."
+  },
+  {
+    "id": 4,
+    "topic": "Testable requirements",
+    "question": "Which of these is a testable requirement for an assistant that answers staff IT questions from the company’s help articles?",
+    "notation": "",
+    "options": [
+      "On 50 past tickets from the helpdesk lead, at least 45 get a correct answer citing the right article; 10 needing a technician all go to the helpdesk.",
+      "The assistant should give quick, friendly and accurate answers to staff about any IT problem they run into, at any time of the day or night, every day.",
+      "The assistant uses an embedding model and a vector database over the help articles, refreshed every night from the wiki.",
+      "Staff say in the quarterly survey that the assistant has made IT support feel noticeably faster and more helpful than before."
+    ],
+    "answer": 0,
+    "explanation": "<p>A has inputs (real past tickets), an expected output (a correct answer with the right article), a check with a pass mark, and a rule for tickets the assistant shouldn’t handle. B uses untestable words. C is an implementation choice, not a requirement. D measures a feeling, long after the fact, with no agreed test.</p>",
+    "reviewId": "s1-requirements",
+    "source": "Chapter 03; new scenario."
+  },
+  {
+    "id": 5,
+    "topic": "Evidence log",
+    "question": "In discovery, the HR director said, “We receive about 2,000 job applications a month,” but you haven’t seen any data yet. How should this go into your evidence log?",
+    "notation": "",
+    "options": [
+      "As a confirmed fact, because the HR director is the person who knows the business best.",
+      "Leave it out of the log until you have seen the data for yourself.",
+      "As an assumption, with an open question to get a volume report, an owner and a date.",
+      "As an open question with no owner, since the whole team shares responsibility for it."
+    ],
+    "answer": 2,
+    "explanation": "<p>A stakeholder’s estimate is useful but unverified, so it is an assumption until you see evidence. Logging it with a plan to confirm it (a report from the recruitment system, an owner, a date) lets you use it without building on a guess. A treats a belief as a fact. B throws away useful information. D leaves the question with nobody, so nobody answers it.</p>",
+    "reviewId": "s1-discovery",
+    "source": "Chapter 02; new scenario."
+  },
+  {
+    "id": 6,
+    "topic": "Read-back",
+    "question": "What is the main purpose of ending a discovery session with a read-back?",
+    "notation": "",
+    "options": [
+      "To show the client how much your team has understood about their business, so they trust you with the project.",
+      "To get the client to commit to your team’s preferred solution before you leave.",
+      "To meet the formal documentation requirements for the project file.",
+      "To let the client correct misunderstandings and agree open questions, owners and next steps."
+    ],
+    "answer": 3,
+    "explanation": "<p>A read-back catches misunderstandings while they are cheap to fix, and you leave with agreed owners and a next step. A and C treat it as a performance or a formality. B turns a listening step into a sales step, which tends to hide disagreement rather than surface it.</p>",
+    "reviewId": "s1-discovery",
+    "source": "Chapter 02."
+  },
+  {
+    "id": 7,
+    "topic": "Feasibility call",
+    "question": "A logistics client wants a four-week PoC on delivery-exception emails. IT needs six to eight weeks to approve mailbox access, but can export 300 anonymised past emails this week. What do you recommend?",
+    "notation": "",
+    "options": [
+      "Proceed as planned, and connect to the live mailbox in week four when approval should arrive.",
+      "Stop the project, since the PoC can’t be done without live access to the mailbox.",
+      "Narrow: run the PoC on the 300 exported emails, and make live access a project dependency with an owner.",
+      "Generate synthetic emails with an LLM in the meantime, and present the results on them as evidence of feasibility."
+    ],
+    "answer": 2,
+    "explanation": "<p>C keeps the project moving on real data while being honest about the access constraint, and records it as a dependency with an owner. A assumes approval will arrive early. B overreacts when a useful, bounded test is possible. D can help during development, but results on invented emails can’t show feasibility on the client’s real ones.</p>",
+    "reviewId": "s1-feasibility",
+    "source": "Chapter 04; new scenario."
+  },
+  {
+    "id": 8,
+    "topic": "Personal data",
+    "question": "Customer complaint emails that you need to summarise into a weekly trends report contain customers’ names, phone numbers and home addresses. What is the best first design move?",
+    "notation": "",
+    "options": [
+      "Mask names, numbers and addresses before processing, since the report doesn’t need them; agree terms with the data protection officer.",
+      "Send the emails as they are, since an internal trends report doesn’t count as using anyone’s personal data under the PDPA.",
+      "Drop the project, because the PDPA forbids organisations from sending any personal data at all to a cloud AI provider, whatever the contract says.",
+      "Tell the model in the prompt never to repeat names, phone numbers or home addresses in any of the summaries it writes."
+    ],
+    "answer": 0,
+    "explanation": "<p>A trends report doesn’t need anyone’s identity, so removing personal data before anything reaches a model is the simplest and strongest protection; the provider’s region and retention terms still need the data protection officer’s agreement. B is wrong: using personal data for an internal report still counts. C overstates the PDPA, which governs how personal data is used rather than banning AI. D still sends the data to the provider and relies on the model obeying, which is a wish, not a control.</p>",
+    "reviewId": "s1-feasibility",
+    "source": "Chapter 04; new scenario."
+  },
+  {
+    "id": 9,
+    "topic": "Input/output examples",
+    "question": "You have answered almost every scoping question, but the client hasn’t given any input/output examples. Why is that a problem for an LLM project in particular?",
+    "notation": "",
+    "options": [
+      "Without examples, the user interface can’t be designed or tested with real users.",
+      "Without real inputs and agreed good outputs, you can’t build an evaluation set or test what “good” means.",
+      "Without examples, you can’t decide which cloud provider and tech stack to use.",
+      "It isn’t a problem, because an LLM can generate realistic examples for you later."
+    ],
+    "answer": 1,
+    "explanation": "<p>For LLM systems, examples are the clearest specification of “good”, and they become the evaluation set; without them, success can’t be agreed or tested. A and C point to decisions that depend only partly on examples. D is tempting but wrong: generated examples are not the client’s agreed definition of a good output.</p>",
+    "reviewId": "s1-requirements",
+    "source": "Chapter 03."
+  },
+  {
+    "id": 10,
+    "topic": "Conflicting stakeholders",
+    "question": "An online retailer’s sponsor wants AI-written product descriptions published on the website automatically. The marketing editors want to review every description first. What should your scope do?",
+    "notation": "",
+    "options": [
+      "Follow the sponsor and publish automatically, since the sponsor pays for the project and defines success.",
+      "Follow the editors and drop automatic publishing, since they own the brand’s voice and know the risks best.",
+      "Build both modes in the proof of concept, and let the stakeholders choose between them once they have seen each one working properly.",
+      "Make the conflict explicit: AI drafts and editors approve at first; agree what evidence would justify publishing automatically later."
+    ],
+    "answer": 3,
+    "explanation": "<p>D surfaces the conflict, serves the shared goal with a starting point both sides can accept, and turns the disagreement into a question that evidence can settle, such as how often editors change the drafts. A and B silently pick a winner, which tends to backfire later. C doubles the scope and postpones the decision instead of making it.</p>",
+    "reviewId": "s1-discovery",
+    "source": "Chapters 01 and 02; new scenario."
+  }
+]

@@ -1,0 +1,118 @@
+<section id="s2-workbench" class="lesson-section" data-title="Workbench: review a design" data-num="09">
+  <div class="section-label">09 / Practice</div>
+  <h2>Workbench: review a design, then handle a curveball</h2>
+  <p class="question-line">Can you spot what is wrong with a design, and keep a plan sound when the constraints change?</p>
+
+  <h3>Part A: review a weak design</h3>
+  <p>Another team proposed this design for Orchid without reading this section. On your own, find at least six problems and a fix for each, then compare with a teammate before opening the model answer.</p>
+  <div class="exhibit">
+    <div class="exhibit-head"><span class="ex-id">Exhibit W3 &middot; &ldquo;TenderBot&rdquo; design, version 0</span><span>Proposed by another team</span></div>
+    <div class="exhibit-body prose">
+      <p><strong>Architecture.</strong> An autonomous agent with full read and write access to SharePoint and the tender portal.</p>
+      <p><strong>What it does.</strong> For each new RFP, it searches all past proposals, writes the complete response (including prices copied from the most similar past bid) and submits it before the deadline.</p>
+      <p><strong>Model.</strong> The most powerful model available.</p>
+      <p><strong>Quality.</strong> The agent rates each of its answers out of 10 and rewrites anything below 8.</p>
+      <p><strong>Monitoring.</strong> We will check the logs if users complain.</p>
+      <p><strong>Value.</strong> The bid team will no longer be needed for writing.</p>
+    </div>
+  </div>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Model answer</span>Ten problems with TenderBot, and how to fix each</summary>
+    <div class="answer">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Review of the TenderBot design">
+        <table class="compare">
+          <thead><tr><th>Problem</th><th>Why it matters</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Submits bids itself, with write access everywhere</td><td>Irreversible actions with no approval (excessive agency)</td><td>Read-only access; the system suggests, people decide; submission stays manual</td></tr>
+            <tr><td>Copies prices from past bids</td><td>Stale prices become binding commitments</td><td>Pricing out of scope; commitments flagged for legal review</td></tr>
+            <tr><td>Searches all past proposals</td><td>Another client&rsquo;s confidential material can leak into a bid</td><td>Filter by client in the retrieval code, and test the filter</td></tr>
+            <tr><td>An agent where a workflow would do</td><td>Every RFP follows the same steps; an agent adds cost and unpredictability</td><td>A fixed workflow; switch only with evidence</td></tr>
+            <tr><td>&ldquo;The most powerful model&rdquo;</td><td>Chosen by reputation, ignoring cost, speed, region and data terms</td><td>Choose on the evaluation set, in an approved region, version pinned</td></tr>
+            <tr><td>The agent grades itself</td><td>Self-assessment isn&rsquo;t evaluation; scores will flatter</td><td>An evaluation set from past RFPs and the bid manager&rsquo;s checklists; any LLM judge calibrated against people</td></tr>
+            <tr><td>Monitoring only when users complain</td><td>Failures stay silent until they are expensive</td><td>Traces, cost per bid, edit rates, scheduled evaluation runs, sampled review</td></tr>
+            <tr><td>&ldquo;The bid team will no longer be needed&rdquo;</td><td>Not what the client asked; unmeasured; makes users resist</td><td>Value from measured hours saved and fewer missed requirements; the team stays accountable</td></tr>
+            <tr><td>The riskiest assumption is never tested</td><td>Finding mandatory requirements in scanned annexes is where bids were lost</td><td>Test extraction first, with a recall threshold for mandatory requirements</td></tr>
+            <tr><td>Personal data ignored</td><td>Old proposals contain staff CVs</td><td>Exclude or mask CVs; get the data protection officer&rsquo;s sign-off</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <h3>Part B: a curveball</h3>
+  <p>Two days before Orchid&rsquo;s proof of concept starts, two things change. One of Orchid&rsquo;s clients is still reviewing whether two of the five past RFPs may be used, so the bid manager can release only three for now. And the Sales Director says: &ldquo;I&rsquo;d really like to see some drafted answers in the demo.&rdquo; Revise the plan: what changes, what stays the same, and what do you tell the sponsor?</p>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Model answer</span>One sound way to revise the plan</summary>
+    <div class="answer">
+      <ul>
+        <li><strong>What stays:</strong> the riskiest assumption, finding mandatory requirements, is still tested first, with the same pass marks.</li>
+        <li><strong>Data:</strong> develop on two RFPs and hold one back, ideally one with a scanned annex so the riskiest assumption is still tested on unseen data; log the other two as an open question (owner: bid manager, with a date). One held-back RFP is weak evidence, so report counts plainly (&ldquo;40 of 40 mandatory requirements on one RFP&rdquo;) and present the result as enough to decide whether to proceed with the project, not as proof.</li>
+        <li><strong>Drafts:</strong> add a small, labelled preview: drafts for about ten low-risk requirements, built only from cited approved passages. It is a preview, not evidence, and must not take time from the extraction evaluation.</li>
+        <li><strong>What to tell the sponsor:</strong> what the proof of concept will show (extraction results with honest limits, plus a small drafting preview), what it won&rsquo;t (drafting quality at scale, results on all five RFPs), and which decision the results will support. Update the scope document and evidence log, and confirm the change in writing.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>In Part B, why not simply add drafting to the proof of concept&rsquo;s success criteria?</summary>
+    <div class="answer">
+      <p>Because the time is fixed: a second hard goal splits the effort and risks proving neither, and drafting quality needs its own evaluation (faithfulness, legal review) that can&rsquo;t be done properly in the time. A labelled preview keeps the sponsor engaged without diluting the evidence.</p>
+    </div>
+  </details>
+
+  <p class="source-note">TenderBot and Orchid Digital are fictional. The change-of-constraint exercise follows the proposal clinic in AISG&rsquo;s scoping curriculum, where mentors shorten a deadline or delay access and ask what the team changes.</p>
+</section>
+
+<section id="s2-checklist" class="lesson-section" data-title="Key concepts checklist" data-num="10">
+  <div class="section-label">10 / Checklist</div>
+  <h2>Key concepts checklist</h2>
+  <p class="question-line">What should you be able to recall and do before the build starts on Tuesday 17 November?</p>
+  <p>Study advice, not an official assessment list. Revisit any chapter that feels shaky.</p>
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-num">Recall</div>
+      <h4>Ideas and distinctions to know by heart</h4>
+      <ul>
+        <li><strong>The approach ladder,</strong> and workflow or agent: who decides the steps. <a href="#s2-approach">Chapter 01</a></li>
+        <li><strong>The building blocks around the model,</strong> from ingestion to logging and evaluation. <a href="#s2-architecture">Chapter 02</a></li>
+        <li><strong>The four C4 levels,</strong> and the two you draw this week: context and container. <a href="#s2-diagrams">Chapter 03</a></li>
+        <li><strong>Precision and recall; development and held-out cases.</strong> <a href="#s2-evaluation">Chapter 04</a></li>
+        <li><strong>Total cost of errors</strong> = misses &times; cost per miss + false alarms &times; cost per false alarm. <a href="#s2-evaluation">Chapter 04</a></li>
+        <li><strong>Six common LLM risks:</strong> prompt injection, sensitive information disclosure, improper output handling, excessive agency, misinformation, unbounded consumption. <a href="#s2-risk">Chapter 05</a></li>
+        <li><strong>Cost per request</strong> from token counts and prices. <a href="#s2-operations">Chapter 06</a></li>
+        <li><strong>Scoping and proof of concept, project, pilot, full use,</strong> and the gate between each. <a href="#s2-delivery">Chapter 07</a></li>
+        <li><strong>SKILL.md:</strong> a name and description that decide when it triggers, plus instructions and reference files. <a href="#s2-build">Chapter 08</a></li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <div class="ref-num">Understand and apply</div>
+      <h4>Methods to practise until they&rsquo;re routine</h4>
+      <ul>
+        <li><strong>Choose a rung for each requirement</strong> and justify why a lower one isn&rsquo;t enough. <a href="#s2-approach">Chapter 01</a></li>
+        <li><strong>Sketch, then draw, your architecture</strong> with a title, a key, labelled arrows, boundaries, human review and the evaluation loop. <a href="#s2-architecture">Chapter 02</a> and <a href="#s2-diagrams">Chapter 03</a></li>
+        <li><strong>Design an evaluation,</strong> with cut-offs chosen from the cost of errors, and calibrate any LLM judge. <a href="#s2-evaluation">Chapter 04</a></li>
+        <li><strong>Run a pre-mortem</strong> and write a risk register with owners. <a href="#s2-risk">Chapter 05</a></li>
+        <li><strong>Estimate model cost and value,</strong> and find the assumption that matters most. <a href="#s2-operations">Chapter 06</a></li>
+        <li><strong>Protect the next decision</strong> when time, data or access changes. <a href="#s2-delivery">Chapter 07</a> and <a href="#s2-workbench">Chapter 09</a></li>
+        <li><strong>Spot silent failures</strong> in generated code, and write and test a skill. <a href="#s2-build">Chapter 08</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s2-quiz" class="lesson-section" data-title="Practice quiz" data-num="11">
+  <div class="section-label">11 / Quiz</div>
+  <h2>Practice quiz</h2>
+  <p class="question-line">Can you apply these ideas to situations you haven&rsquo;t seen?</p>
+  <div class="quiz" data-book="section2">
+    <p class="quiz-intro">Ten questions, each with one best answer, mostly in new scenarios with new numbers. Your answers are saved as you go. Scores and explanations appear once you have answered all ten and pressed <strong>Check my answers</strong>.</p>
+    <div class="quiz-status" aria-live="polite"></div>
+    <ol class="quiz-list"></ol>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-primary quiz-submit">Check my answers</button>
+      <button type="button" class="btn quiz-retry" hidden>Try again</button>
+      <p class="quiz-message" role="status"></p>
+    </div>
+    <div class="quiz-result" hidden aria-live="polite"></div>
+  </div>
+</section>

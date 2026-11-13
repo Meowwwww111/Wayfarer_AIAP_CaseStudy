@@ -1,0 +1,245 @@
+<section id="s2-approach" class="lesson-section" data-title="Choosing the approach" data-num="01">
+  <div class="section-label">01 / Approach</div>
+  <h2>Choosing the approach: do you even need an LLM?</h2>
+  <p class="question-line">What is the simplest thing that would meet the requirements?</p>
+
+  <p>It is tempting to reach straight for the most capable tool: an agent with access to everything. But every extra bit of intelligence costs money per request, time, predictability and testing effort, and adds ways to fail or be misused. An LLM can usually do the task some of the time. The real question is: what is the simplest approach that meets the requirements, and what evidence would justify something more complex?</p>
+  <p>Read this section on Monday 16 November, after your scoping meeting, with your use case and your meeting notes in mind. Chapters 01 to 06 each end with a prompt for your team; your answers become the design you build from Tuesday 17 November and present on Friday 20 November.</p>
+
+  <h3>The approach ladder</h3>
+  <p>Start at the bottom rung and climb only as far as the requirements force you. Real systems mix rungs: many good LLM systems are mostly ordinary software, with one or two model calls in exactly the right places.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="The approach ladder">
+    <table class="compare">
+      <thead><tr><th>Rung</th><th>What it is</th><th>A good fit when</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 &middot; Plain software</strong></td><td>Rules, look-ups, forms, search, database queries, dashboards</td><td>The steps and rules are predictable and can be written down</td></tr>
+        <tr><td><strong>2 &middot; A trained classifier</strong> (classic machine learning)</td><td>A model trained on labelled examples to choose from a fixed set of answers</td><td>Plenty of trustworthy labelled history, a stable set of answers, high volume, low cost per prediction</td></tr>
+        <tr><td><strong>3 &middot; A single LLM call</strong></td><td>One prompt in, one response out, often in a fixed format (structured output)</td><td>Language where rules break: pulling fields from varied documents, classifying free text, drafting</td></tr>
+        <tr><td><strong>4 &middot; A workflow</strong></td><td>LLM calls and ordinary code in a fixed sequence: chained, routed, parallel, or checked by a second step</td><td>The task has known steps, each easier and more testable than the whole</td></tr>
+        <tr><td><strong>5 &middot; Retrieval-augmented generation</strong> (RAG)</td><td>A workflow (rung 4) with a retrieval step: find relevant passages in your documents, then answer using only those, with sources</td><td>Answers must come from specific, changing documents that are current and readable, and users need to check sources</td></tr>
+        <tr><td><strong>6 &middot; A tool-using agent</strong></td><td>The model decides which step or tool to use next, in a loop, until done</td><td>The path really differs from case to case, and the flexibility measurably improves results</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  Q1{"Can the steps and rules<br/>be written down?"} -->|yes| R1["Plain software"]
+  Q1 -->|no| Q2{"A fixed set of answers,<br/>with plenty of reliable<br/>labelled history?"}
+  Q2 -->|yes| R2["A trained classifier;<br/>one LLM call<br/>as a baseline"]
+  Q2 -->|no| Q3{"Must answers come from<br/>specific, changing<br/>documents?"}
+  Q3 -->|yes| R3["Retrieval (RAG)<br/>inside a fixed workflow"]
+  Q3 -->|no| Q4{"Are the steps known<br/>in advance?"}
+  Q4 -->|yes| R4["One LLM call,<br/>or a workflow of calls"]
+  Q4 -->|no| R5["An agent, with<br/>tight limits and<br/>evidence it is needed"]
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">A rough guide to where to start on the ladder.</span> A prompt for discussion, not a rule. Whatever you choose, test it against the simplest alternative.</figcaption>
+  </figure>
+
+  <h3>RAG or a long context?</h3>
+  <p>Many models now take in hundreds of thousands of tokens, some a million, so it&rsquo;s fair to ask why you would retrieve at all. Often you shouldn&rsquo;t. If the documents for a request are short and known in advance, put them in the prompt. The RFP for one of Orchid&rsquo;s tenders fits easily. Sending the whole RFP with each request is simpler than splitting and searching it, and the model can&rsquo;t miss a passage that a search step failed to find.</p>
+  <p>Long inputs have costs too. Models can miss or confuse details buried in the middle of a long input. You pay for every token in every request, and responses take longer. Retrieval earns its place when:</p>
+  <ul>
+    <li><strong>the collection is too large</strong> to send every time (years of past proposals, a whole library of manuals);</li>
+    <li><strong>the documents change often</strong>, so a fixed bundle would soon be out of date;</li>
+    <li><strong>what the model may see depends on who is asking</strong>, as with Orchid&rsquo;s rule to skip other clients&rsquo; confidential proposals. A filter on the search enforces that rule; an instruction buried in a long prompt doesn&rsquo;t.</li>
+  </ul>
+  <p>Either way, test it. Include questions whose answers sit deep inside long documents in your evaluation set (<a href="#s2-evaluation">Chapter 04</a>) to check that the long-context approach actually finds them.</p>
+
+  <h3>Workflows and agents: who decides the path?</h3>
+  <p>The difference that matters is <strong>who decides the sequence of steps</strong>. At one end, in a <strong>workflow</strong>, your code decides and the model fills in the hard parts. At the other, in an <strong>agent</strong>, the model decides what to do next, which tool to call and when it has finished. Agents earn their place when the path genuinely varies, but they cost more, take longer and fail less predictably: looping, choosing the wrong tool, drifting off the task.</p>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart LR
+  F["Fixed workflow<br/>code decides<br/>every step"] --> R["Routed workflow<br/>model picks which<br/>branch to take"]
+  R --> T["Tool choice in a step<br/>model picks which<br/>tool to call"]
+  T --> A["Agent<br/>model decides the next<br/>step and when to stop"]
+  classDef s1 fill:#f3efe9,stroke:#b5aa9e,color:#343330
+  classDef s2 fill:#f6e3d6,stroke:#c99a80,color:#343330
+  classDef s3 fill:#f1cdb6,stroke:#c4734f,color:#343330
+  classDef s4 fill:#e7b08f,stroke:#a85d3c,color:#343330
+  class F s1
+  class R s2
+  class T s3
+  class A s4
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">A spectrum, not a yes-or-no label.</span> Each step to the right hands the model one more decision about the path, and the darker the box, the more the model decides. Each step adds flexibility, but also cost, more to test and new ways to fail. Different parts of one system can sit at different points.</figcaption>
+  </figure>
+  <div class="callout yellow">
+    <span class="callout-title">Common mistake</span>
+    <p>Treating &ldquo;agent&rdquo; as a yes-or-no label. Agentic systems sit on a spectrum, set by how much of the path the model decides: none of it in a fixed workflow such as &ldquo;extract, check, save&rdquo;, which branch to take in a routed workflow, which tool to call within a step, and, at the far end, what to do next and when it has finished. Say where each part of your system sits and which decisions the model makes. Each decision you hand to the model adds flexibility, but also something to test and a new way to fail, so hand over only the decisions the requirements need.</p>
+  </div>
+
+  <h3>Choosing a model</h3>
+  <p>You will use cloud-hosted LLMs through an API. Choose on evidence, not reputation:</p>
+  <ul>
+    <li><strong>Quality on your own evaluation set,</strong> not on public leaderboards, which measure other tasks.</li>
+    <li><strong>Features:</strong> structured output, tool calling, PDF or image input, and a context window (how much text it takes in at once) big enough for your documents.</li>
+    <li><strong>Speed and cost</strong> at your volume (a token is a piece of a word; <a href="#s2-operations">Chapter 06</a> shows the arithmetic).</li>
+    <li><strong>Data terms and stability:</strong> approved regions, no training on your data, and a pinned model version, since providers update models and behaviour can change without any change to your code.</li>
+  </ul>
+  <p>Start with a strong model to learn what is possible, then keep the cheapest one that still passes. Put the model name in a configuration file, so switching is a one-line change.</p>
+
+  <div class="worked-example">
+    <div class="we-label">Worked example</div>
+    <h4>Orchid: choosing one requirement at a time</h4>
+    <p>Orchid&rsquo;s team chose a rung for each requirement, rather than one approach for the whole system.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Orchid's approach per requirement">
+      <table class="compare">
+        <thead><tr><th>Requirement</th><th>Rung chosen</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Extract requirements from the RFP</td><td>3 &middot; one LLM call per section with structured output, plus code that checks page references</td><td>Requirements are phrased in too many ways for rules, and the output fields are fixed</td></tr>
+          <tr><td>Find approved wording</td><td>1 &middot; keyword search plus meaning-based search (semantic search, using an embedding model), skipping outdated documents and other clients&rsquo; confidential ones; no generation</td><td>The bid manager wants approved wording, not a rewrite. The embedding model still receives text, so data-location rules apply</td></tr>
+          <tr><td>Mark requirements that commit Orchid (for legal review)</td><td>1 + 3 &middot; rules for clear signals (service level, uptime, penalty, price, certification), then one LLM call for ambiguous cases</td><td>Rules catch most cases cheaply; the model handles the rest</td></tr>
+          <tr><td>Draft answers (a later phase)</td><td>5 &middot; RAG with citations</td><td>Answers must come from approved documents, with sources a reviewer can check</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>And no agent: every RFP goes through the same steps, so a workflow is simpler, cheaper and easier to test. The team also wrote down what would change their mind: evidence during the project that many RFPs need different steps.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A gym chain&rsquo;s website has 40 fixed FAQs whose answers change twice a year. Members type questions in their own words. Which rung would you start from?</summary>
+    <div class="answer">
+      <p>Plain software or a single LLM call: match the question to one of the 40 approved answers (with search, or one classification call), show that answer, and offer a way to reach staff when nothing matches. Generating new text would only add the risk of an answer nobody approved.</p>
+    </div>
+  </details>
+
+  <div class="callout">
+    <span class="callout-title">Discuss with your team</span>
+    <p>List your use case&rsquo;s requirements and choose a rung for each. For every rung above the first, write down why a lower rung isn&rsquo;t enough.</p>
+  </div>
+
+  <p class="source-note">The workflow-versus-agent distinction follows Anthropic&rsquo;s &ldquo;Building effective agents&rdquo; (2024), as used in AISG&rsquo;s scoping curriculum; see the sidebar. Model-selection criteria adapted from AISG project practice.</p>
+</section>
+
+<section id="s2-architecture" class="lesson-section" data-title="The whole system" data-num="02">
+  <div class="section-label">02 / Architecture</div>
+  <h2>Designing the whole system around the model</h2>
+  <p class="question-line">What does the complete system look like, beyond the prompt?</p>
+
+  <p>Sketches of LLM systems often show the model with one arrow in and one out. In a real system the model is a small box: most of the work, and most of the failures, live around it.</p>
+
+  <h3>The building blocks</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Building blocks of an LLM system">
+    <table class="compare">
+      <thead><tr><th>Block</th><th>What it does</th><th>Design questions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ingestion</strong></td><td>Turns PDFs, scans and emails into clean text, remembering sources</td><td>How messy are the formats? Do scans need text recognition (OCR)? Which personal data should be masked first?</td></tr>
+        <tr><td><strong>Knowledge and retrieval</strong></td><td>Stores documents so the right passages can be found</td><td>How are documents split into passages? Which labels (client, date, version, access level) filter results? Keyword search, meaning-based search or both?</td></tr>
+        <tr><td><strong>Prompts and orchestration</strong></td><td>Instructions, examples and steps around each call</td><td>What is each call asked to do, in what output format? Which steps are code?</td></tr>
+        <tr><td><strong>Tools and integrations</strong></td><td>Connections to other systems</td><td>Read, or write? With whose permissions? What happens when a call fails?</td></tr>
+        <tr><td><strong>Checks on output</strong> (guardrails)</td><td>Validate outputs before anything is shown or used</td><td>Is the format right? Do cited sources exist and support the claim? Any personal data or banned content?</td></tr>
+        <tr><td><strong>Human review</strong></td><td>A person checks, corrects or approves</td><td>Who reviews what, seeing what? How are corrections captured?</td></tr>
+        <tr><td><strong>Actions</strong></td><td>What happens as a result</td><td>What may the system do alone (read, draft), and what needs approval (send, update, pay)?</td></tr>
+        <tr><td><strong>Logging and evaluation</strong></td><td>Records what happened, and tests every change</td><td>Can we trace a bad output to its input, passages, prompt and model version? Do tests run on every change?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Orchid&rsquo;s proof-of-concept architecture</h3>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  A["RFP PDF, uploaded<br/>by the bid manager"] --> B["Parse pages; OCR for<br/>scanned annexes;<br/>keep page numbers"]
+  B --> C["Extract requirements:<br/>one LLM call per<br/>section, fixed JSON"]
+  C --> D["Check output:<br/>valid JSON, pages exist,<br/>duplicates merged"]
+  D --> M2["Mark requirements that<br/>commit Orchid: rules,<br/>then an LLM check"]
+  M2 --> E["Search approved wording;<br/>skip outdated documents<br/>and other clients&#39;<br/>confidential ones"]
+  K[("Approved proposals<br/>export of 50")] --> E
+  E --> F["Checklist with<br/>suggested passages<br/>and their sources"]
+  F --> G["Bid manager reviews<br/>and edits in a<br/>spreadsheet"]
+  G --> H["Edits logged;<br/>evaluation re-run<br/>on every change"]
+  H -. "later phases,<br/>after a pilot" .-> OUT
+  subgraph OUT ["Outside the PoC boundary"]
+    direction LR
+    X1["Drafting answers"]
+    X2["Pricing"]
+    X3["Submitting bids"]
+  end
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Orchid&rsquo;s proof of concept.</span> A fixed workflow with two kinds of model call (extraction, and a check on ambiguous commitments) plus an embedding model for search, read-only access to exported documents, and a person reviewing every output. Drafting, pricing and submission sit deliberately outside the boundary. This is a first sketch: <a href="#s2-diagrams">Chapter 03</a> shows what a reviewable version adds.</figcaption>
+  </figure>
+
+  <h3>What makes an LLM system good</h3>
+  <p>The usual qualities of good software still apply, each in an LLM-specific form. They also pull against each other, so decide which matter most for your problem and spend your effort there.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Qualities of a good LLM system">
+    <table class="compare">
+      <thead><tr><th>Quality</th><th>What it looks like in an LLM system</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Reproducibility</strong></td><td>Pin the model version; keep prompts in version control; record settings such as temperature; freeze evaluation sets</td></tr>
+        <tr><td><strong>Modularity and configurability</strong></td><td>Model, retriever and parser behind simple interfaces, so each can be swapped; prompts, model names and cut-offs in configuration files</td></tr>
+        <tr><td><strong>Testability</strong></td><td>An evaluation set that runs on every change, like a regression test</td></tr>
+        <tr><td><strong>Observability</strong></td><td>A trace for each request: input, retrieved passages, prompt, model version, output, tokens and time</td></tr>
+        <tr><td><strong>Reliability</strong></td><td>Timeouts, limited retries, fallbacks, and a clear &ldquo;try again later&rdquo; rather than a silent failure</td></tr>
+        <tr><td><strong>Security and privacy</strong></td><td>The narrowest permissions possible, checks on inputs and outputs, masked personal data (<a href="#s2-risk">Chapter 05</a>)</td></tr>
+        <tr><td><strong>Cost and speed</strong></td><td>Measure tokens and time per request; cache repeated work; use the smallest model that passes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Where people decide, and what the system may do</h3>
+  <p>For every kind of output, decide <strong>who checks it before it has an effect</strong> and <strong>what the system may do alone</strong>. A useful pattern is tiers: act alone on confident low-risk cases, suggest for the middle band so a person approves, and hand over when unsure or the stakes are high. &ldquo;Send this to a person&rdquo; is a legitimate, often valuable, output.</p>
+  <p>Tiers need a way to tell confident cases from unsure ones. Useful signals:</p>
+  <ul>
+    <li><strong>Log probabilities on a label.</strong> For classification, ask for one label from a fixed list and read the probability the model gave it (the log probs), where the API provides them (not all do). A low probability, or two labels with similar probabilities, marks a case to send to a person.</li>
+    <li><strong>Agreement.</strong> Run the same case several times, or through two prompts or models. If they disagree, treat the case as unsure.</li>
+    <li><strong>Checks in code.</strong> The output fails validation, a quoted value doesn&rsquo;t appear in the source, a cited page doesn&rsquo;t exist, or the output breaks a business rule.</li>
+    <li><strong>Retrieval signals.</strong> The search found nothing close, or the top passages contradict each other.</li>
+    <li><strong>Unusual inputs.</strong> An unfamiliar template, a language you didn&rsquo;t test, or a document far longer than usual.</li>
+  </ul>
+  <p>Don&rsquo;t ask the model &ldquo;how confident are you?&rdquo; The number it gives isn&rsquo;t reliably linked to whether it&rsquo;s right, and models often give a high score to wrong answers. Whatever signal you use, set the threshold on your evaluation set: check how accurate the cases above it really are. Then keep auditing a sample of them after launch.</p>
+  <p>Design the review step as carefully as the model step: what the reviewer sees (sources, highlighted evidence, the reason for a flag), how they correct an output, and how corrections become new test cases. Watch for <strong>automation bias</strong>: people who see mostly correct outputs start approving without checking. Showing sources and auditing a sample of approvals both help.</p>
+  <div class="callout green">
+    <span class="callout-title">Key point</span>
+    <p>Let the model draft, suggest and flag. Consequential actions (sending to a customer, changing a record, paying) should be done by ordinary software after a person approves, until evidence and the client&rsquo;s agreement justify automating one specific low-risk action. Keeping them out of the model&rsquo;s reach is the simplest way to limit damage.</p>
+  </div>
+
+  <h3>Batch or real time?</h3>
+  <p>If someone is waiting (a live chat, a manager asking on their phone), the answer must come in seconds, which limits model size, steps and retrieval. If it can be prepared ahead, a batch job is cheaper and easier to retry and check. Orchid&rsquo;s checklist is fine within an hour, so it runs as a batch job per RFP.</p>
+
+  <h3>Keeping cost and speed in check</h3>
+  <p>Cost and speed are design decisions, not something to sort out after the PoC. <a href="#s2-operations">Chapter 06</a> shows how to estimate cost; these are the main ways to reduce it:</p>
+  <ul>
+    <li><strong>Measure before you optimise.</strong> Record tokens and time for each step on your test set. Usually one step accounts for most of both.</li>
+    <li><strong>Send less.</strong> Trim the instructions, send only the pages that matter and cap the output length. Output tokens cost several times more than input tokens and are produced one at a time, so long outputs make a request slow as well as expensive.</li>
+    <li><strong>Route by difficulty.</strong> Send easy, high-volume cases to a small, cheap model and only the hard ones to a large model. The choice can be made up front, by a rule (a short email, a known form) or a cheap classification step. Or let the small model try first and send the case to the large model when a check fails or the model is unsure (see the confidence signals under &ldquo;Where people decide&rdquo; above). Test each route on its own slice of the evaluation set, and test the router too: a hard case sent to the small model fails quietly. Routing pays off at high volume; at Orchid&rsquo;s volume, one model is simpler.</li>
+    <li><strong>Cache repeated work.</strong> If many requests begin with the same long text (the same instructions, the same contract), provider prompt caching makes that part cheaper and faster. If identical inputs come up again, store the result and reuse it.</li>
+    <li><strong>Run independent calls in parallel.</strong> Orchid&rsquo;s 12 RFP sections don&rsquo;t depend on each other, so extracting them at the same time takes about as long as extracting the slowest one.</li>
+    <li><strong>Use batch pricing when nobody is waiting.</strong> Many providers charge less for requests that can wait hours for a result.</li>
+    <li><strong>Stream when someone is waiting.</strong> Showing the answer as it&rsquo;s written doesn&rsquo;t make it finish sooner, but users find it feels much faster.</li>
+  </ul>
+  <p>How much this matters depends on volume. At 40 bids a year Orchid&rsquo;s model bill is tiny. At 50,000 conversations a month, every one of these choices shows up on the invoice (<a href="#s2-operations">Chapter 06</a>).</p>
+
+  <h3>Sketching your architecture</h3>
+  <p>Start with rough boxes and arrows on paper or a whiteboard: a sketch is judged on what it shows about your thinking, not on polish. <a href="#s2-diagrams">Chapter 03</a> shows how to turn it into a diagram that others can check, with two worked examples.</p>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A teammate&rsquo;s sketch shows &ldquo;LLM&rdquo; in the middle with one arrow in and one arrow out. Name four boxes it is missing.</summary>
+    <div class="answer">
+      <p>Any four of: ingestion and parsing; knowledge and retrieval, with filters; checks on output; human review; actions and their permissions; logging and evaluation. Without them you can&rsquo;t tell where a wrong answer would be caught, who is accountable, or how you would debug it.</p>
+    </div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>An assistant drafts posts for a company&rsquo;s social media accounts. Should &ldquo;publish post&rdquo; be one of the model&rsquo;s tools?</summary>
+    <div class="answer">
+      <p>No. The model drafts, a person approves, and ordinary software publishes the approved text. Then neither a misunderstood request nor an instruction hidden in the material it reads can make the system post in the company&rsquo;s name.</p>
+    </div>
+  </details>
+
+  <div class="callout">
+    <span class="callout-title">Discuss with your team</span>
+    <p>Sketch your system, and decide the tier for each kind of output: automatic, suggest-and-approve, or hand over.</p>
+  </div>
+
+  <p class="source-note">Building blocks and qualities adapted from AISG&rsquo;s ML-systems design notebooks (the lifecycle, cross-cutting qualities, serving patterns and human-in-the-loop design) and its scoping curriculum (the whole-system sketch and the PoC boundary).</p>
+</section>

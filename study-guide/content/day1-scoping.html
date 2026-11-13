@@ -1,0 +1,370 @@
+<section id="s1-scope" class="lesson-section" data-title="Scoping is an agreement" data-num="01">
+  <div class="section-label">01 / Scope</div>
+  <h2>Scoping is an agreement, not a feature list</h2>
+  <p class="question-line">What exactly are we agreeing to build, for whom, and how will everyone know it worked?</p>
+
+  <p>The Sales Director&rsquo;s request sounds clear, yet you couldn&rsquo;t build from it. Which tenders? Does &ldquo;write&rdquo; mean every word, or a first draft? Is writing even the problem? Scoping turns a request like this into an <strong>agreement</strong>: a shared, written understanding of the problem, for whom, how success will be measured, and what is in and out, which both sides can read and say &ldquo;yes, that&rsquo;s what we mean&rdquo;.</p>
+
+  <h3>A request describes a solution; a scope describes an outcome</h3>
+  <p>Clients usually arrive with a <strong>feature</strong> in mind: a thing to build. Behind it sits the change they want in their business, the <strong>outcome</strong>, which is what they will judge you on.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Features compared with outcomes">
+    <table class="compare">
+      <thead><tr><th>What the client asks for (feature)</th><th>What they need to change (outcome)</th><th>How you would notice the change</th></tr></thead>
+      <tbody>
+        <tr><td>&ldquo;AI that writes our tender responses&rdquo;</td><td>Submit more bids that meet every requirement, with the same team</td><td>Bids per quarter, hours per bid, bids disqualified for a missed requirement</td></tr>
+        <tr><td>&ldquo;A chatbot for our HR policies&rdquo;</td><td>Staff get correct policy answers quickly, without queuing for HR</td><td>Time to an answer, HR tickets per month, answers HR had to correct</td></tr>
+        <tr><td>&ldquo;AI to read our invoices&rdquo;</td><td>Invoices are entered correctly and paid on time, with less typing</td><td>Minutes per invoice, entry errors found later, late-payment penalties</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Treat the feature as a guess about how to reach the outcome, and anchor the scope on the outcome: it tells you what &ldquo;good enough&rdquo; means and what you can leave out.</p>
+
+  <h3>What a scope agreement contains</h3>
+  <p>A complete scope covers seven things; the gaps tell you what to ask next. Here is what Orchid&rsquo;s team had after one 30-minute call with the Sales Director, the project&rsquo;s <strong>sponsor</strong> (who pays for the project and decides whether it succeeded).</p>
+  <div class="ref-grid">
+    <div class="ref-card"><div class="ref-num">Problem</div><h4>What is going wrong today, and why does it matter?</h4><p>In the business&rsquo;s words, with numbers. Orchid so far: &ldquo;Bids take too long.&rdquo;</p></div>
+    <div class="ref-card"><div class="ref-num">Users</div><h4>Who will use it, and who is affected?</h4><p>Named roles, not &ldquo;the business&rdquo;. Orchid so far: &ldquo;the sales team&rdquo;, too vague, since the bid manager does this work daily.</p></div>
+    <div class="ref-card"><div class="ref-num">Value</div><h4>What changes if it works, and is that worth the cost?</h4><p>A measurable outcome with a starting point (a baseline). Orchid so far: &ldquo;twice as many bids&rdquo;, with no current number.</p></div>
+    <div class="ref-card"><div class="ref-num">Boundaries</div><h4>What is in, what is out, and what comes later?</h4><p>Including what the system may do on its own. Orchid so far: nothing agreed, and the sponsor imagines the AI submitting bids.</p></div>
+    <div class="ref-card"><div class="ref-num">Evidence</div><h4>How will we know it works?</h4><p>Tests, data and pass marks agreed in advance. Orchid so far: none.</p></div>
+    <div class="ref-card"><div class="ref-num">Constraints</div><h4>What limits the solution?</h4><p>Time, budget, data access, privacy, approvals, people. Orchid so far: &ldquo;one month&rdquo;, but a month to achieve what?</p></div>
+    <div class="ref-card"><div class="ref-num">Next decision</div><h4>What will the sponsor decide using your evidence?</h4><p>Usually whether to proceed with the project, narrow it, investigate an open question first, or stop. Orchid so far: &ldquo;whether to fund a full build&rdquo;.</p></div>
+  </div>
+
+  <h3>The scoping questions, in order</h3>
+  <p>When AISG engineers scope a project, they work through the questions below, and your scoping document should answer them too. They cover the seven parts above in more detail. There is no form to fill in: use the questions to plan what to ask, and work through them roughly in this order, because each group depends on the ones above it.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="The scoping questions, in order">
+    <table class="compare">
+      <thead><tr><th>Group</th><th>Covers</th><th>The question each answers</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Why</strong></td><td>Problem statement<br>Problem it solves<br>Metrics improved</td><td>What is wrong today, and why it matters &middot; which pain the system removes &middot; which numbers will move, from what baseline to what target</td></tr>
+        <tr><td><strong>Who and what</strong></td><td>Users<br>What the app does<br>Input/output examples<br>Product features<br>UI/UX guideline</td><td>Who uses it, who is affected and who is accountable &middot; the job it does, step by step &middot; real inputs and the outputs they should produce &middot; what is essential and what is nice to have &middot; where and how people will use it</td></tr>
+        <tr><td><strong>With what</strong></td><td>Dataset available<br>Integrations</td><td>What data exists, who owns it and what state it is in &middot; which systems it must connect to, with what access</td></tr>
+        <tr><td><strong>How you&rsquo;ll know, and what could go wrong</strong></td><td>Evaluation approach<br>Other considerations</td><td>How you will test it, and what score is good enough &middot; cost, security, privacy, speed, approvals</td></tr>
+        <tr><td><strong>How you&rsquo;ll build it</strong></td><td>Techniques, libraries and frameworks<br>Tech stack</td><td>Which methods suit the problem &middot; what it will run on</td></tr>
+        <tr><td><strong>In summary</strong></td><td>Scope statement</td><td>What the whole project will deliver, for whom, what is in and what is out, and what must be proven first</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout yellow">
+    <span class="callout-title">Common mistake</span>
+    <p>Starting with the technology: choosing a model, framework or tech stack before you know the problem, the users and today&rsquo;s numbers. Those choices depend on everything above them in the table, so settle them last. If you can describe your tech stack but not the baseline you need to beat, you haven&rsquo;t scoped the project yet.</p>
+  </div>
+  <p>For an LLM system, real input and output examples are the closest thing to a specification, and when the build starts they become your evaluation set. Ask for them early.</p>
+
+  <h3>Say what is out, and what must be proven first</h3>
+  <p>Your scope covers the whole project you will take on with the sponsor: everything needed to solve their use case. A scope that promises everything can&rsquo;t be delivered or tested properly, so good scopes also say what is <strong>out</strong> (for Orchid: pricing and submitting bids) and what could be <strong>added later</strong>, with the evidence that would justify adding it.</p>
+  <p>Scoping includes a <strong>proof of concept</strong> (PoC: a small, time-boxed build on the client&rsquo;s real data). It tests the project&rsquo;s <strong>riskiest assumption</strong>, the one that sinks the project if it is wrong, so it is really a test of whether the project is <strong>feasible</strong>. The sponsor uses its evidence to decide whether to <strong>proceed</strong> with the project as scoped, <strong>narrow</strong> it, <strong>investigate</strong> an open question first, or <strong>stop</strong> (<a href="#s1-feasibility">Chapter 04</a> shows how Orchid&rsquo;s team made that call).</p>
+  <p>If the sponsor proceeds, the project itself follows: at AISG, usually three to six months of building the solution with the sponsor. The sponsor then deploys it, pilots it with their real users, and moves to full use (<a href="#s2-delivery">Section 2, Chapter 07</a>). This week is the scoping: you scope the whole project on Monday 16 November, then build and test its proof of concept from Tuesday 17 to Thursday 19 November.</p>
+
+  <div class="callout green">
+    <span class="callout-title">Key point</span>
+    <p>A scope is agreed when the client can read it back and say &ldquo;yes, that&rsquo;s what we need&rdquo;, and the people who will use the system agree too. Until then, it is your draft.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A clinic manager asks for &ldquo;a chatbot for patient questions&rdquo;. Is that an outcome or a feature? Rewrite it as an outcome you could measure.</summary>
+    <div class="answer">
+      <p>It is a feature: one particular solution. An outcome might be: &ldquo;Patients get correct answers about appointments, opening hours and test preparation without phoning, so the front desk takes about a third fewer routine calls, with no rise in complaints.&rdquo; It names the change, who benefits and a signal you could measure, and leaves room for a better solution than a chatbot, such as a clearer appointments page.</p>
+    </div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Suppose your sponsor can give you only 15 minutes: enough for about four of the scoping questions. Which four, and why?</summary>
+    <div class="answer">
+      <p><strong>Problem statement</strong>, <strong>Users</strong>, <strong>Metrics improved</strong> (with the baseline) and <strong>Input/output examples</strong>. Together they say why, for whom, what success looks like and what a good output is. Techniques, tech stack and interface matter less to a sponsor and can be settled later; a sponsor&rsquo;s time is best spent on purpose and success.</p>
+    </div>
+  </details>
+
+  <p class="source-note">Adapted from AISG&rsquo;s project-scoping curriculum (the scope agreement, learning outcome LO1) and the scoping questions used on AISG LLM projects.</p>
+</section>
+
+<section id="s1-discovery" class="lesson-section" data-title="Discovery conversations" data-num="02">
+  <div class="section-label">02 / Discovery</div>
+  <h2>Discovery: questions that can change the scope</h2>
+  <p class="question-line">How do I find out what is really needed, when the client doesn&rsquo;t know what I need to know?</p>
+
+  <p>The facts that change a scope are rarely volunteered, because clients don&rsquo;t know they matter to you. Discovery is how you find them. Orchid&rsquo;s team first asked about tender writing, and heard about tender writing. Then a teammate asked the bid manager: <em>&ldquo;Could you walk us through the last bid that went badly?&rdquo;</em></p>
+  <blockquote class="ask">&ldquo;The one that hurt was a hospital IT tender in March. We were disqualified because we missed a mandatory requirement buried in an annex, a scanned page at the back. That&rsquo;s happened twice in the last twelve months. Honestly, the writing isn&rsquo;t the worst part. It&rsquo;s building the compliance checklist and digging through old proposals for the latest approved wording. That&rsquo;s the biggest chunk of our time.&rdquo;<cite>Bid Manager, Orchid Digital (fictional)</cite></blockquote>
+  <p>Nobody had mentioned disqualifications, the compliance checklist (a list of every requirement in the RFP, used to make sure the bid answers each one) or scanned annexes. Each one reshaped the scope.</p>
+
+  <h3>Map the people before you plan the questions</h3>
+  <p>Before discovery, list your <strong>stakeholders</strong>: the roles involved, and what each is likely to know, want and worry about.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Orchid's stakeholder map">
+    <table class="compare">
+      <thead><tr><th>Role at Orchid</th><th>Wants and worries about</th><th>What you need from them</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sales Director</strong> (sponsor)</td><td>More bids with the same team; losing work to rivals who bid more</td><td>The business goal, the budget, the decision this informs</td></tr>
+        <tr><td><strong>Bid Manager</strong> (daily user)</td><td>No missed requirements; being blamed for an AI mistake</td><td>The real workflow, past bids, examples of good answers</td></tr>
+        <tr><td><strong>Legal counsel</strong></td><td>No promises Orchid can&rsquo;t keep, such as invented service levels</td><td>Which statements need legal approval</td></tr>
+        <tr><td><strong>IT manager</strong></td><td>Security; a tool with wide access to the document store</td><td>What access is possible, and how soon</td></tr>
+        <tr><td><strong>Data protection officer</strong></td><td>Lawful handling of personal data, such as staff CVs in old proposals</td><td>The rules for personal data and cloud processing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Notice the conflicts: the sponsor wants volume, the bid manager wants fewer mistakes, legal wants fewer risky statements. A good scope doesn&rsquo;t silently pick a winner. It makes the conflicts visible and proposes a scope that serves the goal they share.</p>
+
+  <h3>Walk through the current workflow</h3>
+  <p>Ask someone to walk you through today&rsquo;s work step by step: how long each step takes, where work waits, what goes wrong. The real pain is often not where the request points.</p>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  A["RFP arrives<br/>PDF, 60-140 pages"] --> B["Bid manager builds the<br/>compliance checklist<br/>about 12 hours"]
+  B --> C["Sections assigned<br/>to solution architects"]
+  C --> D["Search old proposals<br/>for the latest<br/>approved wording<br/>about 20 hours"]
+  D --> E["Write and edit answers<br/>about 20 hours"]
+  E --> F["Legal reviews<br/>commitments"]
+  F --> G["Assemble, check<br/>and submit"]
+  B -. "requirement missed<br/>in a scanned annex" .-> X["Bid disqualified<br/>twice in 12 months"]
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Orchid&rsquo;s bid workflow, as the bid manager described it.</span> Of about 80 person-hours per bid, roughly 32 go into the checklist and the search for approved wording, and about 20 into writing (estimates, not measurements). The dotted line marks the costliest failure.</figcaption>
+  </figure>
+
+  <h3>Questions that change the scope</h3>
+  <p>A good discovery question is one whose answer could change what you build. Five kinds do most of the work:</p>
+  <div class="ref-grid">
+    <div class="ref-card"><div class="ref-num">01</div><h4>Ask for examples, not opinions</h4><p>&ldquo;Show me the last difficult one.&rdquo; Stories reveal steps, exceptions and pain that summaries hide.</p></div>
+    <div class="ref-card"><div class="ref-num">02</div><h4>Ask for numbers and the baseline</h4><p>&ldquo;How many a month? How long does each take? How do you measure that today?&rdquo;</p></div>
+    <div class="ref-card"><div class="ref-num">03</div><h4>Ask about exceptions and failures</h4><p>&ldquo;What goes wrong? What is the worst mistake someone could make?&rdquo; This is where the cost of errors lives.</p></div>
+    <div class="ref-card"><div class="ref-num">04</div><h4>Ask about data and access</h4><p>&ldquo;Where does this live? Who owns it? Could we see ten real samples, including ugly ones?&rdquo;</p></div>
+    <div class="ref-card"><div class="ref-num">05</div><h4>Ask about decisions and ownership</h4><p>&ldquo;Who decides it&rsquo;s good enough? Who looks after it once we&rsquo;ve gone?&rdquo;</p></div>
+  </div>
+  <p>For LLM systems, also ask: &ldquo;Could you give us five real inputs with the output you&rsquo;d be proud of, and one output you&rsquo;d never want to see?&rdquo; &ldquo;What must the system never say or do?&rdquo; &ldquo;Who reads the output before it reaches a customer?&rdquo; &ldquo;Is a wrong answer worse than no answer?&rdquo; &ldquo;May this data go to a cloud AI service, and must it stay in Singapore?&rdquo;</p>
+
+  <h3>Turn vague answers into concrete ones</h3>
+  <p>Some answers sound like requirements but can&rsquo;t yet be built or tested. Follow up before you write them down.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Following up vague answers">
+    <table class="compare">
+      <thead><tr><th>Vague answer</th><th>Follow-up that makes it concrete</th></tr></thead>
+      <tbody>
+        <tr><td>&ldquo;It must be accurate.&rdquo;</td><td>&ldquo;What happens when it&rsquo;s wrong? Who notices, and what does it cost? Could you show us right and wrong answers?&rdquo;</td></tr>
+        <tr><td>&ldquo;Everyone will use it.&rdquo;</td><td>&ldquo;Who will use it first, every day? Whose work would we watch to know it&rsquo;s helping?&rdquo;</td></tr>
+        <tr><td>&ldquo;The data is all in SharePoint.&rdquo;</td><td>&ldquo;Could you export ten examples this week? Who owns them? Are any out of date or confidential?&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Keep an evidence log</h3>
+  <p>Keep three kinds of information apart, or you will end up building on guesses.</p>
+  <div class="local-help">
+    <p><strong>Terms.</strong> A <strong>confirmed fact</strong> is something you have seen evidence for: a report, a sample, a demonstration. An <strong>assumption</strong> is something you believe, or were told, but haven&rsquo;t checked. An <strong>open question</strong> is something you still need to find out; give it an owner and a date.</p>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Orchid's evidence log">
+    <table class="compare">
+      <thead><tr><th>Type</th><th>Orchid example</th><th>Source or next step</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Confirmed</strong></td><td>About 10 bids a quarter; 2 disqualified in the last 12 months; in busy months, three or four RFPs close in the same fortnight</td><td>Bid tracker spreadsheet, seen in the meeting</td></tr>
+        <tr><td><strong>Assumption</strong></td><td>A bid takes about 80 person-hours: about 12 on the checklist and 20 searching for wording</td><td>The bid manager&rsquo;s estimate; not yet measured</td></tr>
+        <tr><td><strong>Assumption</strong></td><td>Past proposals contain the best wording to reuse</td><td>Not checked how many are out of date</td></tr>
+        <tr><td><strong>Assumption</strong></td><td>Most RFPs are ordinary PDFs whose text we can read directly</td><td>Need samples: the March annex was scanned</td></tr>
+        <tr><td><strong>Open question</strong></td><td>Can IT give read-only access to the document store, and how soon?</td><td>Owner: IT manager &middot; by Friday</td></tr>
+        <tr><td><strong>Open question</strong></td><td>May staff CVs in old proposals be processed by a cloud service?</td><td>Owner: data protection officer &middot; before scope sign-off</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Close every conversation with a read-back</h3>
+  <p>Before you leave, summarise the problem as you now understand it, the key facts, the open questions with owners, and the next step. Then ask: &ldquo;Did we get that right?&rdquo; Every correction is a mistake you didn&rsquo;t build.</p>
+
+  <h3>Running a discovery meeting</h3>
+  <p>On real projects you may get several conversations. This week you get one, on Monday 16 November, and it stops at 30 minutes sharp, so preparation decides what you learn (<a href="#s1-meeting">Chapter 08</a> has the checklist).</p>
+  <ul class="checklist">
+    <li><strong>During:</strong> one person leads and one takes notes, but everyone asks something: no one stays quiet. Ask open questions; don&rsquo;t pitch solutions or ask leading ones (&ldquo;You&rsquo;d want a chatbot, right?&rdquo;). Follow up vague answers for an example or a number.</li>
+    <li><strong>At the end:</strong> read back, agree owners for the open questions, and update the evidence log while it&rsquo;s fresh.</li>
+  </ul>
+
+  <div class="callout yellow">
+    <span class="callout-title">Watch out</span>
+    <p>Don&rsquo;t fill gaps with invented facts, whether they come from you or from an AI assistant. If the client didn&rsquo;t tell you, it is an assumption: label it and plan how to check it.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Your client says &ldquo;Accuracy is very important.&rdquo; Write two follow-up questions that turn this into something you can design and test.</summary>
+    <div class="answer">
+      <p>For example: &ldquo;When an answer is wrong, who notices, and what does it cost?&rdquo; and &ldquo;Could you give us real questions with correct answers, including some the system should refuse?&rdquo; They turn &ldquo;accuracy&rdquo; into a cost of error and a test set.</p>
+    </div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Which is the better first question for the bid manager: (a) &ldquo;Would AI-generated drafts help you?&rdquo; or (b) &ldquo;Could you walk us through the last bid you submitted?&rdquo; Why?</summary>
+    <div class="answer">
+      <p>(b). It asks for a real example, which reveals the steps, the time, the exceptions and the pain. (a) is a leading yes-or-no question about a solution: most people politely say yes, and you learn nothing about what to build.</p>
+    </div>
+  </details>
+
+  <p class="source-note">Adapted from AISG&rsquo;s project-scoping curriculum (discovery preparation and the discovery clinic, learning outcome LO2).</p>
+</section>
+
+<section id="s1-requirements" class="lesson-section" data-title="Requirements you can test" data-num="03">
+  <div class="section-label">03 / Requirements</div>
+  <h2>Requirements you can test</h2>
+  <p class="question-line">How do we turn &ldquo;make it better&rdquo; into something we can build and check?</p>
+
+  <p>Discovery gives you needs in the client&rsquo;s language, such as &ldquo;don&rsquo;t miss mandatory requirements&rdquo;. A <strong>requirement</strong> makes a need specific enough to build and test: could someone else check whether it has been met?</p>
+
+  <h3>What makes a requirement testable</h3>
+  <p>For each priority requirement, state five things:</p>
+  <ol>
+    <li><strong>Input:</strong> what goes in, such as a real RFP or a customer email.</li>
+    <li><strong>Expected output:</strong> what should come out, ideally shown with an example.</li>
+    <li><strong>Check:</strong> how you will decide it passed, including the pass mark across a set of test cases.</li>
+    <li><strong>Owner:</strong> the person on the client&rsquo;s side who confirms the expected outputs are right.</li>
+    <li><strong>Phase:</strong> whether the proof of concept must show it, or it can wait for the project (<a href="#s1-scope">Chapter 01</a>).</li>
+  </ol>
+
+  <div class="worked-example">
+    <div class="we-label">Worked example</div>
+    <h4>Orchid: from needs to testable requirements</h4>
+    <p>The team turned the bid manager&rsquo;s needs into four requirements. Of the five past RFPs the bid manager can share, the team develops on three and holds two back for the final test.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Orchid's testable requirements">
+      <table class="compare">
+        <thead><tr><th>Business need</th><th>Testable requirement</th><th>Evidence and owner</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td>Don&rsquo;t miss mandatory requirements</td><td>List every requirement in an RFP with its page and a mandatory flag. <strong>Pass:</strong> in the 2 held-back RFPs, at least 98% of mandatory requirements found, and at least 90% of listed items real requirements.</td><td>The bid manager&rsquo;s final checklists as the answer key &middot; Bid manager</td><td>PoC (must)</td></tr>
+          <tr><td>Find approved wording faster</td><td>Suggest up to 3 approved past passages per requirement, with links. <strong>Pass:</strong> at least 70% rated &ldquo;useful&rdquo; by the bid manager on the held-back RFPs.</td><td>The bid manager&rsquo;s ratings &middot; Bid manager</td><td>PoC (must)</td></tr>
+          <tr><td>No unapproved commitments</td><td>Mark every requirement whose answer would commit Orchid (a service level, price or certification) for legal review. <strong>Pass:</strong> at least 95% marked on the held-back RFPs.</td><td>Requirements labelled by legal &middot; Legal counsel</td><td>PoC (should)</td></tr>
+          <tr><td>Keep clients&rsquo; information separate</td><td>Never suggest a passage from a document confidential to another client. <strong>Pass:</strong> no leaks in 20 targeted tests.</td><td>Test cases built with IT &middot; IT manager</td><td>PoC (must)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Compare the first row with &ldquo;the AI should find all the requirements&rdquo;: it says what &ldquo;don&rsquo;t miss&rdquo; means in numbers, and how it will be checked.</p>
+  </div>
+
+  <h3>What it must do, and how well</h3>
+  <p><strong>Functional requirements</strong> say what the system must do: extract requirements, suggest passages, flag commitments. <strong>Non-functional requirements</strong> say how well and within which limits, and LLM projects often fail on these, so ask about them explicitly:</p>
+  <ul>
+    <li><strong>Speed and cost:</strong> Orchid needs its checklist within an hour (a live chat would need seconds), and running costs must stay under a monthly ceiling for model usage and hosting.</li>
+    <li><strong>Where data is processed:</strong> Orchid&rsquo;s policy keeps client documents in a Singapore cloud region.</li>
+    <li><strong>Access and traceability:</strong> users see only documents they may already see, and every suggestion links to its source.</li>
+  </ul>
+
+  <h3>Input and output examples are the specification</h3>
+  <p>An LLM&rsquo;s wording varies, so the most precise way to say what &ldquo;good&rdquo; means is with real inputs, each paired with an output the client&rsquo;s expert would accept. Collect <strong>typical cases</strong> (the everyday volume), <strong>hard cases</strong> (the scanned annex, the ambiguous clause) and <strong>should-refuse cases</strong>, where the right behaviour is to stop and hand over to a person. One of the bid manager&rsquo;s examples:</p>
+<pre class="code"><code>INPUT   RFP page 37, clause 6.4
+        "The Contractor shall provide a 24x7 helpdesk with a response
+         time of 30 minutes for Priority 1 incidents."
+
+EXPECTED OUTPUT   one row of the compliance checklist
+        id:         R-112
+        page:       37
+        mandatory:  yes   ("shall" means mandatory in this RFP's definitions)
+        category:   Support service levels
+        suggested:  Proposal_2025_HealthAgency.docx, section 4.2 (approved Nov 2025)
+        flag:       commitment, needs legal review</code></pre>
+  <p>When the build starts on Tuesday 17 November, these examples become your evaluation set: twenty good ones collected in discovery are half your test.</p>
+
+  <h3>Prioritise, and set pass marks across a test set</h3>
+  <p>Sort requirements into <strong>must</strong> (the project fails without it), <strong>should</strong> (important, with a workaround), <strong>could</strong> (if time allows) and <strong>won&rsquo;t, for now</strong> (agreed as out, perhaps to add later): MoSCoW prioritisation. Every &ldquo;must&rdquo; costs build and test time, so keep the list short and agree it with the client.</p>
+  <p>An LLM can answer the same input differently each time, so write acceptance criteria as <strong>rates across a test set</strong> (&ldquo;at least 90% of 50 test questions answered correctly with a valid source&rdquo;), never as promises about single cases. Set each pass mark with the client from what a mistake costs: a missed mandatory requirement can lose a bid; a weak suggestion costs a minute of reading. Add a rule for <strong>abstaining</strong>: when the system can&rsquo;t find support for an answer, it says so and passes the case to a person.</p>
+
+  <div class="callout yellow">
+    <span class="callout-title">Common mistake</span>
+    <p>Words that hide untestable requirements: <em>accurate, fast, user-friendly, robust, secure, intelligent, seamless</em>. Each needs a number, a test and an owner before it belongs in a scope.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Rewrite &ldquo;The system should give accurate answers about leave policy&rdquo; as a testable requirement.</summary>
+    <div class="answer">
+      <p>For example: &ldquo;Given an employee&rsquo;s question about leave, answer using only the current HR leave policy and cite the clause used. On 40 test questions written by HR, at least 36 answers are correct and cite the right clause, and 8 further questions the policy doesn&rsquo;t cover are all passed to an HR officer. Owner: HR policy lead. Phase: PoC.&rdquo; It now has an input, an expected output, a check with a threshold, an owner and a phase.</p>
+    </div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Why collect examples that the system should refuse?</summary>
+    <div class="answer">
+      <p>They test the boundaries. A system that answers everything can look excellent on answerable questions while confidently inventing answers to the ones it should have passed on. Should-refuse cases measure whether it knows when to stop, which is often where the costliest mistakes are.</p>
+    </div>
+  </details>
+
+  <p class="source-note">Adapted from AISG&rsquo;s project-scoping curriculum (business needs and testable requirements, learning outcome LO3).</p>
+</section>
+
+<section id="s1-feasibility" class="lesson-section" data-title="Feasibility" data-num="04">
+  <div class="section-label">04 / Feasibility</div>
+  <h2>Feasibility: data, access, privacy and constraints</h2>
+  <p class="question-line">Can this actually be built with this data, these permissions, this time and these rules?</p>
+
+  <p>Almost anything works in a demo on three hand-picked examples. Feasibility asks whether a useful system can be built and run with the client&rsquo;s <em>actual</em> data, access, time, rules and people. Most failed proofs of concept fail on ordinary things: unmentioned scans, a system with no way in, a privacy rule found in week three.</p>
+
+  <h3>Build a data inventory</h3>
+  <p>For every data source the system needs, record the owner, format and volume, freshness, access, sensitivity and known problems.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Orchid's data inventory">
+    <table class="compare">
+      <thead><tr><th>Source</th><th>Owner</th><th>Format and volume</th><th>Freshness</th><th>Access</th><th>Sensitivity</th><th>Known problems</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Past RFPs</strong> (5, with final checklists: 3 to develop on, 2 held back)</td><td>Bid manager</td><td>PDF, 60&ndash;140 pages each</td><td>Fixed: past bids</td><td>Email export</td><td>Client confidential</td><td>Two include scanned annexes</td></tr>
+        <tr><td><strong>Past proposals</strong></td><td>Bid manager</td><td>About 300 Word files in SharePoint</td><td>Many out of date</td><td>Needs IT approval</td><td>Client confidential; some contain staff CVs</td><td>No &ldquo;approved&rdquo; flag; duplicates and old versions</td></tr>
+        <tr><td><strong>Certification list</strong></td><td>Quality team</td><td>Excel, one sheet</td><td>Updated yearly</td><td>Email</td><td>Internal</td><td>Expiry dates not always updated</td></tr>
+        <tr><td><strong>Pricing</strong></td><td>Finance</td><td>Finance system</td><td>Live</td><td>Not available</td><td>Commercially sensitive</td><td>Out of scope for the PoC</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The inventory surfaced two problems early: nothing marks which past proposals are approved and current, and text extraction alone will miss scanned annexes.</p>
+
+  <h3>Look at the data, and check access early</h3>
+  <p>Ask for about ten representative samples, including the ugliest, and open them yourself: a quick text extraction can silently drop tables and scanned pages. Then find out how you will connect: read-only or with changes, a test environment (a sandbox) or only the live system, an interface for programs (an API) or only file exports, and how long approval takes. Waiting for access uses calendar time, so plan around it.</p>
+
+  <h3>Privacy and data protection: questions to ask, not legal advice</h3>
+  <p>Singapore&rsquo;s Personal Data Protection Act (PDPA) governs how organisations collect, use and disclose personal data. You are not the client&rsquo;s lawyer: raise the questions early and design around the answers.</p>
+  <ul>
+    <li>What personal data is involved, and does this task actually need it? Can it be removed or masked before anything reaches a model?</li>
+    <li>Where will data be processed and stored: which provider, which region?</li>
+    <li>Does the provider keep the data, or use it to train its models?</li>
+    <li>Who can see the outputs and the logs, and for how long are logs kept?</li>
+    <li>Has the client&rsquo;s data protection officer agreed?</li>
+  </ul>
+  <p>Orchid&rsquo;s old proposals include staff CVs, which are personal data. The team left CVs out of the proof of concept: that removed the risk and cost nothing, because the riskiest assumption had nothing to do with CVs. The Personal Data Protection Commission (PDPC) has published advisory guidelines on using personal data in AI recommendation and decision systems (2024) and in generative AI (July 2026); both are in the sidebar.</p>
+
+  <h3>Constraints beyond the data</h3>
+  <p>Check five more: <strong>time</strong> (the deadline, and what must be true by then), <strong>people</strong> (who can label examples and review outputs, for how many hours?), <strong>money</strong> (cloud budget, during and after), <strong>ownership</strong> (a system nobody owns quietly stops working) and <strong>policies</strong> (approved providers and regions, security reviews).</p>
+
+  <h3>The feasibility call: proceed, narrow, investigate or stop</h3>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  A{"Real data and<br/>access available<br/>in time?"} -->|yes| B{"Can the full scope<br/>be tested properly<br/>in the time?"}
+  A -->|"not known yet"| I["INVESTIGATE<br/>a short, time-boxed check<br/>before committing"]
+  A -->|"only a sample<br/>or an export"| N["NARROW<br/>test the riskiest part<br/>on the sample; make<br/>access a dependency<br/>with an owner"]
+  A -->|"no, and no way<br/>to test at all"| S["STOP<br/>or rethink the approach"]
+  B -->|yes| P["PROCEED<br/>with the agreed scope"]
+  B -->|no| N
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">The feasibility call is a recommendation, not a yes or no.</span> Make it for each part of the scope. Narrowing is common: a smaller part tested properly beats a large one that can&rsquo;t be tested in the time.</figcaption>
+  </figure>
+
+  <div class="worked-example">
+    <div class="we-label">Worked example</div>
+    <h4>Orchid&rsquo;s feasibility call</h4>
+    <ul>
+      <li><strong>Writing full tender responses in one month: narrow.</strong> There is no library of current approved answers, legal must review every commitment, and drafted prose is hard to judge quickly. Drafting is left out for now, and can be added later if the evidence supports it.</li>
+      <li><strong>Extracting requirements and finding approved wording: proceed.</strong> Five past RFPs with final checklists give a ready-made answer key, and the bid manager can pick out and export 50 approved, current proposals by hand.</li>
+      <li><strong>Scanned annexes: investigate.</strong> Nobody knows how well text recognition reads them, so the team spends two days testing it on the scanned pages of the development RFPs before committing to an approach, leaving the two held back untouched.</li>
+      <li><strong>Live connection to SharePoint: narrow.</strong> IT needs about two weeks to approve read-only access, so the proof of concept uses the export, and the live connection becomes a dependency for the project, owned by the IT manager.</li>
+      <li><strong>Staff CVs: narrow.</strong> Left out; the data protection officer will advise before the project includes them.</li>
+    </ul>
+    <p>The result is smaller than the request but tests what matters most: can requirements, including those in scanned annexes, be found reliably? If not, Orchid learns that in a month, not after paying for a full build.</p>
+  </div>
+
+  <div class="callout yellow">
+    <span class="callout-title">Watch out</span>
+    <p>A demo on three clean, hand-picked documents proves nothing about feasibility. Test on representative data, including the ugly cases, or say clearly that you haven&rsquo;t.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>IT says access to the live system will take six weeks, but your proof of concept lasts four. What do you do?</summary>
+    <div class="answer">
+      <p>Don&rsquo;t wait, and don&rsquo;t pretend. Narrow: run the proof of concept on an approved export or a sandbox with representative samples, record live access as a dependency for the project, with an owner and a date, and tell the sponsor plainly what the proof of concept will and won&rsquo;t show.</p>
+    </div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A client&rsquo;s support tickets include customers&rsquo; NRIC numbers. Name three questions you would raise before sending any ticket to a cloud LLM.</summary>
+    <div class="answer">
+      <p>Does the task need the NRIC at all? (Usually not, so mask it first.) Which provider and region would process the data, and does the provider keep it or train on it? Has the data protection officer approved this use, and who can read the logs that contain ticket text, and for how long?</p>
+    </div>
+  </details>
+
+  <p class="source-note">Adapted from AISG&rsquo;s project-scoping curriculum (feasibility, the data inventory and privacy questions, learning outcome LO4). See the sidebar for the PDPC&rsquo;s guidance on personal data in AI systems.</p>
+</section>

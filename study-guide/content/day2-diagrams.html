@@ -1,0 +1,296 @@
+<section id="s2-diagrams" class="lesson-section" data-title="Drawing architecture diagrams" data-num="03">
+  <div class="section-label">03 / Diagrams</div>
+  <h2>Drawing architecture diagrams people can check</h2>
+  <p class="question-line">How do you draw your system so that a mentor or a client can check it in a minute?</p>
+
+  <p>Your architecture diagram is the most-read page of your design. It is slide 6 of your deck, you walk your mentors through it in your final presentation, and reviewers scan it for what is missing. A good one lets someone outside your team explain the system back to you, including where people decide and where the data goes.</p>
+
+  <h3>Pick the question and the level of detail</h3>
+  <p>Every diagram answers one question for one audience. The C4 model, created by Simon Brown, gives you four levels of zoom, like maps at different scales:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="The four C4 levels">
+    <table class="compare">
+      <thead><tr><th>Level</th><th>What it shows</th><th>Who it is for</th><th>This week</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 &middot; System context</strong></td><td>Your system as one box, the people who use it and the systems it talks to</td><td>Everyone, including the sponsor</td><td>Draw it first, and show it before your container diagram when you present</td></tr>
+        <tr><td><strong>2 &middot; Container</strong></td><td>The separately running parts you build (apps, services, data stores; nothing to do with Docker containers) and the outside services they call, such as model APIs</td><td>Engineers and technical client staff</td><td>Your main diagram, and deck slide 6</td></tr>
+        <tr><td><strong>3 &middot; Component</strong></td><td>The parts inside one container</td><td>Your team</td><td>Only where it helps, such as the retrieval step</td></tr>
+        <tr><td><strong>4 &middot; Code</strong></td><td>Classes and functions</td><td>Developers</td><td>Skip it; generate it from code if you ever need it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Don&rsquo;t mix levels in one picture. If a diagram needs the client&rsquo;s HR system as one box and also the JSON parser inside your own service, it is two diagrams.</p>
+
+  <h3>What a good architecture diagram shows</h3>
+  <ul class="checklist">
+    <li><strong>A title</strong> that names the system and the level, plus a date or version.</li>
+    <li><strong>A key</strong> that explains every shape, colour and line style. Use colour as a second cue, never the only one, so the diagram still works in black and white.</li>
+    <li><strong>A name, a job and, where it matters, the technology for every box.</strong> &ldquo;LLM&rdquo; is not a box. &ldquo;LLM call: extract requirements into JSON&rdquo; is.</li>
+    <li><strong>A label on every arrow</strong> saying what it carries or does: &ldquo;question + staff group&rdquo; or &ldquo;reads this customer&rsquo;s orders&rdquo;, never just &ldquo;uses&rdquo; or &ldquo;API&rdquo;. Draw one direction per arrow.</li>
+    <li><strong>The order of the main flow:</strong> number its arrows, or draw it as a sequence diagram beside the container diagram (Example 1 does this).</li>
+    <li><strong>People drawn as people:</strong> users, reviewers and approvers.</li>
+    <li><strong>Data stores drawn as data stores</strong>, with every connection marked as a read or a write.</li>
+    <li><strong>Boundaries:</strong> what you build, what you call (a model provider, a third party) and the client&rsquo;s existing systems, plus the region where data is processed.</li>
+    <li><strong>The control points:</strong> checks on output, human review, step and spending limits, traces and the evaluation loop.</li>
+    <li><strong>Seven to fifteen boxes.</strong> If you need more, split it into two diagrams.</li>
+  </ul>
+
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart LR
+  U["User"] --> L["LLM"]
+  D[("Database")] --> L
+  L --> A["Answer"]
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">A diagram that hides the design.</span> There is no title or key. Nobody can tell what the arrows carry, what the &ldquo;database&rdquo; holds or who may read it, where data is processed, who checks the answer, or what happens when the model is wrong.</figcaption>
+  </figure>
+
+  <h3>Tools</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Diagram tools">
+    <table class="compare">
+      <thead><tr><th>Tool</th><th>Best for</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>draw.io</strong> (diagrams.net)</td><td>The diagrams you present and hand in</td><td>
+          <ul>
+            <li>Free, in the browser or as a desktop app for Windows, macOS and Linux. The desktop app works offline and keeps files on your machine.</li>
+            <li>Cloud icon libraries are under <em>More Shapes</em>.</li>
+            <li>Keep the <code>.drawio</code> file in your repository, and export PNG or SVG for slides. Tick &ldquo;Include a copy of my diagram&rdquo; so that the PNG stays editable.</li>
+            <li>A third-party extension, Draw.io Integration, opens and edits the files in VS Code.</li>
+          </ul></td></tr>
+        <tr><td><strong>Excalidraw</strong></td><td>Quick sketches while you discuss</td><td>Free and open source, with a hand-drawn style and live collaboration on excalidraw.com.</td></tr>
+        <tr><td><strong>Mermaid</strong></td><td>Diagrams written as text, next to your code</td><td>
+          <ul>
+            <li>Renders in GitHub and GitLab Markdown and in many documentation tools, and changes are easy to review in Git.</li>
+            <li>Coding agents write it well, and every diagram in these notes is Mermaid.</li>
+            <li>For slides, export PNG or SVG from the Mermaid Live Editor at mermaid.live.</li>
+            <li>You get less control over layout.</li>
+          </ul></td></tr>
+        <tr><td><strong>Paper or a whiteboard</strong></td><td>The first sketch</td><td>Photograph it, then redraw it properly.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A good routine for this week:</p>
+  <ul>
+    <li>Sketch on paper or in Excalidraw while you discuss.</li>
+    <li>Draw the version you present in draw.io or Mermaid.</li>
+    <li>Keep the source file in your repository, so the diagram changes when the design does.</li>
+    <li>On a real project, use only tools your client has approved for their material.</li>
+  </ul>
+
+  <h3>A routine for drawing one</h3>
+  <ol>
+    <li>Write the question and the audience into the title.</li>
+    <li>List the people, the parts you build, the model calls, the data stores and the existing systems.</li>
+    <li>Lay out the main flow in one direction, top to bottom or left to right. Number it, or draw it as a sequence diagram.</li>
+    <li>Label every arrow with what it carries or does.</li>
+    <li>Draw the boundaries, and mark reads, writes and the processing region.</li>
+    <li>Add the control points (checks, human review, limits), then traces and evaluation.</li>
+    <li>Add the key.</li>
+    <li>Test it: someone outside your team explains it back to you in a minute. Fix whatever they get wrong.</li>
+  </ol>
+
+  <h3>Example 1: a retrieval-augmented (RAG) assistant</h3>
+  <p><strong>Ask HR</strong> (fictional) answers staff questions about leave and benefits from the company&rsquo;s current HR policies. It must cite the clause it relied on. Some policies differ by staff group. When the policies don&rsquo;t answer a question, it passes the question to an HR officer instead of guessing.</p>
+  <p>It is drawn twice. The container diagram shows the parts and who calls whom. The sequence diagram shows the order of the steps for one question.</p>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  U(["Employee"])
+  H(["HR officer"])
+  subgraph SVC ["Our service: client's cloud, Singapore region"]
+    W["Ask HR web app:<br/>signs staff in"]
+    V["Evaluation runner:<br/>replays the test set<br/>on every change"]
+    subgraph ANS ["Answer service (one app)"]
+      R["Retriever: applies<br/>staff-group and<br/>version filters"]
+      C["Checks: each claim<br/>cites a passage,<br/>else abstain"]
+    end
+    X[("Search index")]
+    T[("Traces")]
+  end
+  subgraph PRV ["Model provider: approved region, no training"]
+    E{{"Embedding model"}}
+    M{{"LLM: answer only<br/>from the passages"}}
+  end
+  subgraph NIGHT ["Our service: nightly indexing job"]
+    I["Indexer, nightly:<br/>split by clause, label<br/>version, staff group"]
+  end
+  subgraph CL ["Client's existing systems"]
+    P[("HR policy library")]
+  end
+  U -->|"asks questions"| W
+  V -->|"test questions"| W
+  W -->|"question +<br/>staff group"| R
+  R -->|"embeds question"| E
+  R -->|"search with<br/>filters (read)"| X
+  R -->|"prompt +<br/>passages"| M
+  R -->|"draft +<br/>passages"| C
+  C -->|"hands over<br/>unsupported questions"| H
+  C -->|"writes traces"| T
+  I -.->|"reads changes<br/>(read-only)"| P
+  I -.->|"embeds passages"| E
+  I -.->|"writes passages<br/>+ vectors"| X
+  classDef person fill:#e3efe6,stroke:#5d8a69,color:#2f3b33
+  classDef model fill:#f6dccb,stroke:#c4734f,color:#3b2a22
+  classDef existing fill:#f7f5f0,stroke:#8a8a8a,stroke-dasharray:5 3,color:#343330
+  class U,H person
+  class E,M model
+  class P existing
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Container diagram: Ask HR policy assistant (fictional), proof of concept, version 1.</span> Arrows point from the part that acts. Dotted arrows are the nightly indexing job. The answer service is one app; its retriever and checks are drawn inside it because that is where the controls sit.</figcaption>
+  </figure>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as Employee
+  participant W as Ask HR app
+  participant R as Answer service
+  participant E as Embedding model
+  participant X as Search index
+  participant M as LLM
+  U->>W: question
+  W->>R: question + staff group
+  R->>E: question text
+  E-->>R: question vector
+  R->>X: vector + filters (staff group, version)
+  X-->>R: top 5 passages
+  R->>M: prompt + passages
+  M-->>R: draft with citations
+  R->>R: checks: every claim cites a passage
+  alt every claim is supported
+    R-->>W: answer + sources
+  else no support
+    R-->>W: passed to an HR officer
+  end
+  W-->>U: answer, or "HR will reply"
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Sequence diagram: one question to Ask HR.</span> Time runs downwards. Solid arrows are requests and dashed arrows are replies; the numbers give the order. C4 calls a diagram like this a dynamic diagram.</figcaption>
+  </figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Key for both example diagrams">
+    <table class="compare">
+      <thead><tr><th>Key (container diagrams)</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Rounded ends, green</td><td>A person</td></tr>
+        <tr><td>Rectangle, solid border</td><td>A part your team builds</td></tr>
+        <tr><td>Hexagon, orange</td><td>A model, called through a provider&rsquo;s API</td></tr>
+        <tr><td>Cylinder</td><td>A data store</td></tr>
+        <tr><td>Dashed border (any shape)</td><td>An existing system you don&rsquo;t own</td></tr>
+        <tr><td>Shaded group</td><td>A boundary: who runs it, and where data is processed</td></tr>
+        <tr><td>Thin arrow</td><td>Points from the part that acts, labelled with what it does: calls, reads, writes, hand-offs</td></tr>
+        <tr><td>Thick numbered arrow</td><td>One step of the main path, in order, including replies (Example 2)</td></tr>
+        <tr><td>Dotted arrow</td><td>A scheduled background job</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>What to notice.</strong></p>
+  <ul>
+    <li>The staff-group and version filters are applied in the retriever&rsquo;s code (step 5), not in the prompt.</li>
+    <li>The checks receive the passages as well as the draft, so they can test every citation (step 9). When there is no support, the question goes to a person, and the employee is told.</li>
+    <li>Both model calls sit inside an approved-region boundary, and the policy library is only ever read.</li>
+    <li>Every answer leaves a trace. The evaluation runner replays the test set on every change, and failures found in the traces become new test cases.</li>
+  </ul>
+
+  <h3>Example 2: a tool-using agent</h3>
+  <p>An <strong>order-support agent</strong> for an online shop (fictional) answers &ldquo;where is my order?&rdquo; and handles return requests. It can look up the customer&rsquo;s orders, check the courier&rsquo;s tracking service and search the returns policy. It may draft a refund, but only a person can approve one.</p>
+  <p>It is an agent rather than a fixed workflow because what to look up next depends on what the last lookup showed. A delayed parcel needs the tracking status; a damaged one needs the returns policy and a refund draft.</p>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  U(["Customer"])
+  S(["Support officer"])
+  subgraph SVC ["Our service: shop's cloud, Singapore region"]
+    W["Chat widget:<br/>customer signed in"]
+    O["Agent loop: at most<br/>6 model turns and<br/>S$0.50 per chat"]
+    G["Tool gateway: holds<br/>the credentials, uses<br/>the session's customer ID"]
+    K[("Returns policy<br/>search index")]
+    Q[("Refund drafts<br/>awaiting approval")]
+    RC["Reply checks: only<br/>this customer's data,<br/>no refund promised"]
+    T[("Traces")]
+  end
+  subgraph PRV ["Model provider: approved region"]
+    M{{"LLM: choose the<br/>next step or reply"}}
+  end
+  subgraph SHOP ["Shop's existing systems"]
+    D[("Orders database")]
+    P["Payments system"]
+  end
+  subgraph CO ["Courier (third party)"]
+    CR["Tracking API"]
+  end
+  U ==>|"1 · message"| W
+  W ==>|"2 · message +<br/>customer ID"| O
+  O ==>|"3 · conversation +<br/>tool list"| M
+  M ==>|"4 · next step: a<br/>tool call or a reply"| O
+  O ==>|"5 · tool call"| G
+  G -->|"reads this customer's<br/>orders (read-only)"| D
+  G -->|"sends tracking number,<br/>gets status (read-only)"| CR
+  G -->|"searches the<br/>returns policy"| K
+  G -->|"writes a refund draft"| Q
+  G ==>|"6 · tool result"| O
+  O ==>|"7 · draft reply"| RC
+  RC ==>|"8 · checked reply"| W
+  W ==>|"9 · reply"| U
+  S -->|"reviews refund drafts"| Q
+  Q ~~~ S
+  S -->|"approves a refund"| P
+  O -->|"writes trace: steps,<br/>tool calls, cost"| T
+  classDef person fill:#e3efe6,stroke:#5d8a69,color:#2f3b33
+  classDef model fill:#f6dccb,stroke:#c4734f,color:#3b2a22
+  classDef existing fill:#f7f5f0,stroke:#8a8a8a,stroke-dasharray:5 3,color:#343330
+  class U,S person
+  class M model
+  class D,P,CR existing
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Container diagram: order-support agent (fictional), version 1.</span> Steps 3 to 6 repeat until the model replies or a limit is reached.</figcaption>
+  </figure>
+  <p><strong>What to notice.</strong></p>
+  <ul>
+    <li><strong>The loop is visible:</strong> the agent code and the model take turns, with the turn and spending limits written on the box.</li>
+    <li><strong>The tool gateway holds the only credentials.</strong> It takes the customer ID from the signed-in session, never from the model&rsquo;s tool call, so every lookup stays within that customer&rsquo;s orders whatever the model asks for.</li>
+    <li><strong>Refunds stay out of the model&rsquo;s reach.</strong> The agent can only write a draft. A person approves it, and the existing payments system pays.</li>
+    <li><strong>Replies are checked before the customer sees them</strong>, and the tracking number leaving for a third party is drawn, not hidden.</li>
+    <li><strong>Every step and its cost are traced</strong>, so a bad conversation can be replayed and added to the evaluation set.</li>
+  </ul>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A teammate&rsquo;s diagram has 28 boxes, arrows crossing everywhere, and six arrows labelled only &ldquo;API&rdquo;. What do you change first?</summary>
+    <div class="answer">
+      <p>Split it by level. Draw a context diagram for the sponsor, and a container diagram of seven to fifteen boxes for engineers, with detail moved into a component diagram only where it helps. Then:</p>
+      <ul>
+        <li>Lay the main flow out in one direction and number it.</li>
+        <li>Replace each &ldquo;API&rdquo; with what the arrow carries or does, such as &ldquo;question + staff group&rdquo; or &ldquo;reads this customer&rsquo;s orders&rdquo;.</li>
+        <li>Add the boundaries and a key.</li>
+      </ul>
+      <p>Most crossings disappear once the flow runs one way.</p>
+    </div>
+  </details>
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Your mentor looks at your diagram for ten seconds. What three things should they be able to find?</summary>
+    <div class="answer">
+      <ul>
+        <li>Where a person checks or approves.</li>
+        <li>Where the data goes, including which provider and region.</li>
+        <li>What the system may do on its own, as opposed to only suggest.</li>
+      </ul>
+      <p>These are the questions reviewers ask first, because they decide the risk.</p>
+    </div>
+  </details>
+
+  <div class="callout">
+    <span class="callout-title">Discuss with your team</span>
+    <p>Draw your use case at two levels: a context diagram for the sponsor and a container diagram for your mentor. Swap with another team, and ask them to explain your system back to you.</p>
+  </div>
+
+  <p class="source-note">Levels and review checklist adapted from the C4 model (c4model.com: notation and diagram review checklist). Tool notes from the draw.io, Excalidraw and Mermaid documentation. Both example systems are fictional.</p>
+</section>

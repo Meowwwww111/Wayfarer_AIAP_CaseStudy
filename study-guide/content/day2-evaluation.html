@@ -1,0 +1,142 @@
+<section id="s2-evaluation" class="lesson-section" data-title="Evaluation" data-num="04">
+  <div class="section-label">04 / Evaluation</div>
+  <h2>Evaluation: how you will know it works</h2>
+  <p class="question-line">How will we prove, to ourselves and to the client, that it works well enough?</p>
+
+  <p>A wrong LLM answer looks just as fluent as a right one, so &ldquo;it looked good in the demo&rdquo; isn&rsquo;t evidence. Evaluation means testing on a fixed set of realistic cases with known good answers, and repeating the same test after every change. Teams that build the test set first (evaluation-driven development) know whether they are improving the system or just changing it.</p>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  A["Real examples from<br/>discovery: typical,<br/>hard, should-refuse"] --> B["Evaluation set:<br/>development cases<br/>and held-out cases"]
+  B --> C["Simplest baseline,<br/>then a first version"]
+  C --> D["Run on the development<br/>cases and measure"]
+  D --> E{"Meets the<br/>pass marks?"}
+  E -->|"not yet"| F["Read the failures,<br/>group them by type,<br/>fix the biggest group"]
+  F --> D
+  E -->|yes| G["Report once on<br/>the held-out cases"]
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Evaluation-driven development.</span> The held-out cases are used once, at the end, so the reported result reflects inputs the system was not tuned on.</figcaption>
+  </figure>
+
+  <h3>Build the evaluation set from discovery</h3>
+  <p>Use the examples from discovery, confirmed by the client&rsquo;s expert, plus hard, should-refuse and, where misuse is possible, attack cases (<a href="#s2-risk">Chapter 05</a>). Split them into <strong>development cases</strong>, which you tune on, and <strong>held-out cases</strong>, which you don&rsquo;t touch until you report: once you tune on them, they stop predicting performance on new inputs. A proof of concept often needs 30 to 100 cases, enough for a decision about whether to proceed with the project, not a claim of production reliability.</p>
+  <p>With only 30 to 100 cases, it&rsquo;s easy to <strong>overfit the prompt</strong>. A few development RFPs use &ldquo;should&rdquo; for optional items, so you add &ldquo;treat &lsquo;should&rsquo; as optional&rdquo;, and those cases pass. But another client writes &ldquo;should&rdquo; for requirements that are mandatory, and the system now misses them. Each fix looks sensible, but together they describe your test cases rather than the task. Warning signs: the prompt keeps growing with rules that each fix one or two cases, and the held-out score comes out well below the development score. Before adding a rule, ask whether a new document from a different client would follow it too. Keep the examples in your prompt different from your test cases. Treat a big gap between development and held-out scores as a warning, not bad luck.</p>
+  <p>When the client can&rsquo;t provide enough examples, you can <strong>generate synthetic cases</strong> to fill the development set. Two common methods:</p>
+  <ul>
+    <li><strong>Vary real examples.</strong> Ask a model to rewrite a real case with different wording, layout or length, keeping what the right answer should be.</li>
+    <li><strong>Generate from a list of variations.</strong> Write down what varies in real inputs (client type, document length, how requirements are phrased, edge cases) and generate cases for combinations that discovery didn&rsquo;t cover.</li>
+  </ul>
+  <p>Some rules keep synthetic cases honest:</p>
+  <ul>
+    <li>Have the client&rsquo;s expert check a sample, both that the inputs are realistic and that the expected answers are right.</li>
+    <li>Keep the held-out cases real. Synthetic cases go only into the development set, so the result you report still reflects genuine inputs.</li>
+    <li>Where you can, generate them with a different model from the ones you&rsquo;re testing. Otherwise the model&rsquo;s mistakes end up in the expected answers, and in a comparison the model that wrote the cases has an unfair advantage.</li>
+    <li>Tag each case as real or synthetic, and report scores for each group separately.</li>
+    <li>Watch for cases that all look alike. Generated cases tend to be cleaner and more similar to each other than real ones, so they make a poor substitute for messy, real inputs.</li>
+  </ul>
+
+  <h3>What to measure depends on the pattern</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="What to measure for each pattern">
+    <table class="compare">
+      <thead><tr><th>Pattern</th><th>What can go wrong</th><th>What to measure</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Extraction</strong> (fields or items from documents)</td><td>Missed items, wrong values</td><td>Precision and recall per field or item; share of documents needing correction</td></tr>
+        <tr><td><strong>Classification and triage</strong></td><td>Wrong category, missed urgent case</td><td>Precision and recall per class, especially the critical one; which classes get confused</td></tr>
+        <tr><td><strong>Retrieval</strong></td><td>The right passage isn&rsquo;t found</td><td>Whether the right passage is in the top few results (recall at k)</td></tr>
+        <tr><td><strong>Generated answers</strong> (RAG, drafts)</td><td>Unsupported claims, wrong or missing sources</td><td>Correctness against a reference; whether every claim is supported by its cited source (faithfulness); declining when it should</td></tr>
+        <tr><td><strong>Agents, and question-to-SQL assistants</strong></td><td>Wrong answer, wrong tool, unsafe action</td><td>Task success; valid tool calls; steps taken; rule violations</td></tr>
+        <tr><td><strong>Always</strong></td><td>Slow, expensive, flaky</td><td>Time, cost and failure rate per request</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Precision and recall</h3>
+  <p>Of the things the system returned, how many were right? That is <strong>precision</strong>. Of the things it should have found, how many did it find? That is <strong>recall</strong>.</p>
+  <div class="word-formula"><strong>Readable equations</strong>
+    \[\text{precision}=\frac{\text{items correctly found}}{\text{all items the system returned}}\qquad \text{recall}=\frac{\text{items correctly found}}{\text{all items it should have found}}\]
+  </div>
+  <div class="formula-symbolic">\[\text{precision}=\frac{TP}{TP+FP}\qquad\qquad \text{recall}=\frac{TP}{TP+FN}\]</div>
+  <div class="formula-help">
+    <p><strong>Symbols.</strong> \(TP\) (true positives): items returned that were correct. \(FP\) (false positives): items returned that were wrong. \(FN\) (false negatives): items it should have returned but missed.</p>
+    <p><strong>Use.</strong> Precision says how far you can trust the output; recall, how much of what matters was caught. Raising one usually lowers the other, so report both and agree with the client which matters more.</p>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-label">Worked example</div>
+    <h4>Orchid: checking extraction on one development RFP</h4>
+    <p><strong>Given.</strong> The bid manager&rsquo;s final checklist for one development RFP lists 120 requirements, 40 of them mandatory. The system returned 125 items: 116 match real requirements and 9 aren&rsquo;t requirements at all. It missed 4 real requirements, one of them mandatory. So \(TP = 116\), \(FP = 9\), \(FN = 4\).</p>
+    \[\text{precision}=\frac{116}{116+9}=\frac{116}{125}=0.928=92.8\%\qquad \text{recall}=\frac{116}{116+4}=\frac{116}{120}\approx 0.967=96.7\%\]
+    <p><strong>The number that matters most.</strong> For mandatory requirements alone, the system found \(40-1=39\) of 40:</p>
+    \[\text{recall}_{\text{mandatory}}=\frac{39}{40}=0.975=97.5\%\]
+    <p><strong>What it means.</strong> Precision beats the 90% target: deleting nine junk rows takes minutes. But mandatory recall misses the 98% target, and a missed mandatory requirement is exactly what disqualified two bids, so this version fails. The miss sat in a table on a scanned annex page that plain text extraction skipped. The fix (text recognition for scanned pages) goes in, and the same test runs again.</p>
+    <p><strong>A caution.</strong> One RFP is a single data point, now used for tuning; the team reports once, on the two held-back RFPs.</p>
+  </div>
+
+  <h3>The cost of each kind of error decides the cut-off</h3>
+  <p>Many systems produce a score and apply a cut-off (a threshold) to decide what to flag. The two kinds of error almost never cost the same, so the right cut-off is not the one with the fewest errors but the one with the lowest total cost.</p>
+  <div class="word-formula"><strong>Readable equation</strong>
+    \[\text{total cost of errors}=\text{misses}\times\text{cost per miss}+\text{false alarms}\times\text{cost per false alarm}\]
+  </div>
+  <div class="formula-symbolic">\[C = FN\times c_{FN}+FP\times c_{FP}\]</div>
+  <div class="formula-help">
+    <p><strong>Symbols.</strong> \(FN\): misses. \(FP\): false alarms. \(c_{FN}\) and \(c_{FP}\): the cost of one miss and of one false alarm, in dollars or hours, agreed with the client.</p>
+    <p><strong>Use.</strong> Compare settings on the same test set, pick the lowest total, and check that people can handle the flag volume.</p>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-label">Worked example</div>
+    <h4>Orchid: how strict should the commitment check be?</h4>
+    <p><strong>Given.</strong> The commitment check marks requirements whose answers would commit Orchid (a service level, a price, a certification) for legal review. During the project, the team compared two settings on a quarter&rsquo;s bids: about 1,200 requirements, 150 of them labelled commitments by legal.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Two flagger settings compared">
+      <table class="compare">
+        <thead><tr><th>Setting</th><th>Misses (FN)</th><th>False alarms (FP)</th></tr></thead>
+        <tbody>
+          <tr><td>Strict</td><td>2</td><td>120</td></tr>
+          <tr><td>Lenient</td><td>10</td><td>30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Costs, agreed with legal as rough assumptions.</strong> A missed commitment: about S$2,000 in rework or a dispute over a promise Orchid can&rsquo;t keep. A false alarm: about S$15, three minutes of a lawyer&rsquo;s time at S$300 an hour.</p>
+    <p><strong>Pass mark check.</strong> Strict finds \(150-2=148\) of 150 commitments (98.7%) and meets the 95% pass mark; lenient finds \(150-10=140\) (93.3%) and doesn&rsquo;t.</p>
+    \[\begin{aligned}
+      C_{\text{strict}} &amp;= 2\times 2{,}000+120\times 15=4{,}000+1{,}800=\text{S\$}5{,}800\\
+      C_{\text{lenient}} &amp;= 10\times 2{,}000+30\times 15=20{,}000+450=\text{S\$}20{,}450
+    \end{aligned}\]
+    <p><strong>What it means.</strong> Strict makes more mistakes (122 against 40) but costs less than a third as much, because it avoids the expensive kind. The team chose it, after checking with legal that about nine false alarms a week is manageable.</p>
+  </div>
+
+  <h3>Using an LLM as a judge, carefully</h3>
+  <p>Qualities such as &ldquo;supported by its source&rdquo; are slow for people to check at scale, so teams often have another LLM call grade outputs against a rubric (an LLM-as-judge). But the judge is a model too: it can be lenient or share the blind spots of the model it grades. Before trusting it, have people grade 20 to 30 outputs with the same rubric and measure agreement. Prefer narrow pass-or-fail questions (&ldquo;Does every number appear in the cited passage?&rdquo;) to scores out of ten.</p>
+  <p>For a PoC with 50 cases, you don&rsquo;t need an evaluation platform. A short script that runs each case, applies your checks and writes the results to a spreadsheet is enough, and it&rsquo;s easy for the client&rsquo;s expert to read. It&rsquo;s still worth knowing what&rsquo;s out there for when the system grows. These open-source tools are popular:</p>
+  <ul>
+    <li><strong>DeepEval:</strong> write evaluations like unit tests (in the style of pytest), with ready-made metrics such as answer relevance and hallucination, plus custom ones from your own rubric, so they run automatically on every change.</li>
+    <li><strong>Ragas:</strong> focused on RAG. It checks whether answers are faithful to the retrieved passages and whether the right passages were retrieved.</li>
+    <li><strong>promptfoo:</strong> runs a set of test cases against several prompts or models and compares the results side by side.</li>
+    <li><strong>Inspect:</strong> a framework from the UK AI Security Institute, suited to multi-step and agent evaluations.</li>
+  </ul>
+  <p>If you do use one, remember that built-in scores such as &ldquo;faithfulness&rdquo; are usually LLM judges, so check them against people&rsquo;s grades just as you would your own judge.</p>
+
+  <h3>Baselines, error analysis and honest reporting</h3>
+  <p>Compare with a <strong>baseline</strong>, the simplest alternative (keyword search, a few rules, a single prompt): if your system barely beats it, the complexity isn&rsquo;t paying for itself. <strong>Read the failures yourself,</strong> group them by type, and fix the largest group first. If outputs vary between runs, run more than once and report the range. And <strong>report counts and limits</strong>: &ldquo;39 of 40 mandatory requirements found, on one RFP&rdquo; says more than &ldquo;97.5% accurate&rdquo;.</p>
+  <div class="callout yellow">
+    <span class="callout-title">Watch out</span>
+    <p>Tuning on held-out cases, even by peeking at their failures, quietly turns them into development cases and inflates your reported score. Keep the held-out set sealed until you report.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A summariser passes 48 of 50 test cases, but both failures invented a medication dose. Is it ready?</summary>
+    <div class="answer">
+      <p>Not on that evidence: the headline rate hides a severe type of failure. Add a targeted check (every dose or number in the summary must appear in the source), add more cases of that kind, and agree with the client what rate of such errors, if any, is acceptable. In a clinical setting it may need to be zero, with a person checking every dose.</p>
+    </div>
+  </details>
+
+  <div class="callout">
+    <span class="callout-title">Discuss with your team</span>
+    <p>Which error is costlier in your use case, and roughly by how much? Which measure, pass mark and cut-off follow? Which examples did your client give you, and how will you split them into development and held-out cases? If there aren&rsquo;t enough, how will you fill the development set while keeping the held-out cases real?</p>
+  </div>
+
+  <p class="source-note">Metric choice, pass marks and cut-offs, the cost of errors and guarding against leakage adapted from AISG&rsquo;s ML-systems design notebooks (the evaluation and economics lenses). The held-out evaluation pattern follows AISG&rsquo;s scoping curriculum (the risk experiment).</p>
+</section>

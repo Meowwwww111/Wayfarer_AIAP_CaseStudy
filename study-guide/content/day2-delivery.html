@@ -1,0 +1,160 @@
+<section id="s2-delivery" class="lesson-section" data-title="Plan, build and present" data-num="07">
+  <div class="section-label">07 / Delivery</div>
+  <h2>From proof of concept to full use: your plan, build and presentation</h2>
+  <p class="question-line">What exactly will we prove first, and what has to be true before we go further?</p>
+
+  <p>Clients rarely go from idea to full use in one step, and they shouldn&rsquo;t. Each phase answers a different question and needs evidence before the next begins. Being clear about the phases lets you keep the proof of concept small without making the project look small. This week is the first phase: scoping, including a proof of concept that tests whether the project is feasible.</p>
+  <figure class="diagram">
+    <div class="diagram-shell">
+<pre class="mermaid">
+flowchart TD
+  S["Scoping and proof<br/>of concept, this week:<br/>is the project<br/>feasible?"] -->|"gate: measured results,<br/>known limits,<br/>agreed scope"| P["Project, usually<br/>3 to 6 months:<br/>build the solution<br/>with the sponsor"]
+  P -->|"gate: acceptance<br/>criteria met,<br/>system handed over"| L["Pilot: the sponsor<br/>deploys it to real<br/>users. Does it help<br/>them in their work?"]
+  L -->|"gate: measured benefit,<br/>access approved,<br/>controls work"| R["Full use: can it<br/>be run and supported<br/>safely over time?"]
+  R -.->|"monitoring and feedback<br/>shape the next version"| S
+</pre>
+      <button type="button" class="expand-btn">Expand diagram</button>
+    </div>
+    <figcaption><span class="fig-tag">Diagram</span><span class="cap-title">Four phases, each with its own question and its own gate.</span> This week is the first. Each gate is a decision based on evidence, not just a date.</figcaption>
+  </figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Phases and gates">
+    <table class="compare">
+      <thead><tr><th>Phase</th><th>Who, and how long</th><th>Purpose</th><th>Evidence needed before moving on</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scoping and proof of concept (PoC)</strong></td><td>Your team, this week</td><td>Agree the scope, and test the riskiest assumption on real data: is the project feasible?</td><td>Measured results on representative data, known limits, an agreed scope</td></tr>
+        <tr><td><strong>Project</strong></td><td>The project team with the sponsor; at AISG, usually 3 to 6 months</td><td>Build the solution the scope describes</td><td>Acceptance criteria met on the client&rsquo;s data, and the system handed over</td></tr>
+        <tr><td><strong>Pilot</strong></td><td>The sponsor, after deploying the system</td><td>Test with a small group of real users, in their real work</td><td>Measured benefit, approved access, controls that work, user feedback</td></tr>
+        <tr><td><strong>Full use</strong></td><td>The sponsor</td><td>Run and support the service for everyone</td><td>Monitoring, recovery plans, a named support owner, approval to go live</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Test the riskiest assumption first</h3>
+  <p>The riskiest assumption is the one that sinks the project if it is wrong, so test it first, while changing course is cheap. That makes the proof of concept a test of whether the project is feasible at all. For Orchid it wasn&rsquo;t &ldquo;Can an LLM write good prose?&rdquo; (it can) but &ldquo;Can we find every mandatory requirement in real RFPs, including scanned annexes?&rdquo; A proof of concept that answers that honestly is worth more than a polished demonstration of the easy parts.</p>
+
+  <h3>When time or access changes, cut scope and protect the next decision</h3>
+  <p>Deadlines move, access is delayed, stakeholders add requests. Don&rsquo;t stretch the plan: cut scope while protecting the evidence the next decision depends on. A shorter proof of concept might cover one RFP type on sample documents, and still measure the riskiest assumption properly.</p>
+
+  <h3>Your plan for the build: Tuesday 17 to Thursday 19 November</h3>
+  <p>Before the build starts, revise your scoping document and agree your final scope as a team (<a href="#s1-meeting">Section 1, Chapter 08</a>). Then:</p>
+  <ol class="week-path">
+    <li><span class="wp-day">Tuesday 17 November &middot; Evidence first</span><span class="wp-title">Build the evaluation set from the data your client shared, then the simplest baseline.</span> Then a thin version that runs end to end on your development cases.</li>
+    <li><span class="wp-day">Wednesday 18 November &middot; Improve, and keep what you learned</span><span class="wp-title">Read the failures and make one or two improvements driven by error analysis.</span> Draft your scoping skill while discovery is still fresh: write down the process your team actually followed (<a href="#s2-build">Chapter 08</a>).</li>
+    <li><span class="wp-day">Thursday 19 November &middot; Measure, freeze and prepare to defend</span><span class="wp-title">Measure cost and response time, freeze the code, then run the held-out cases once.</span> Write the deck, test your skill on another use case&rsquo;s brief, and rehearse the presentation and a live demonstration on cases from the data your client shared, so that everyone can explain every slide.</li>
+  </ol>
+  <p>Build a user interface only if it adds value for your sponsor, and keep it minimal: it doesn&rsquo;t need to be polished. Spend the time you save on evaluation.</p>
+
+  <h3>The 10-slide deck</h3>
+  <p>Build your deck in Google Slides. It is the backbone of your presentation on Friday 20 November, and each slide should survive the question &ldquo;why?&rdquo;</p>
+  <ol>
+    <li><strong>Title and one-line value:</strong> what changes for the client if it works.</li>
+    <li><strong>The problem as you found it:</strong> what you were asked for, what discovery revealed, the baseline numbers.</li>
+    <li><strong>Scope agreement:</strong> in, out and later; the main assumptions; what changed after discovery.</li>
+    <li><strong>Requirements and acceptance criteria:</strong> three to five, each with a test, a threshold and an owner.</li>
+    <li><strong>Approach:</strong> the rung for each requirement, and the alternatives you rejected.</li>
+    <li><strong>Architecture:</strong> your container diagram, with human review, boundaries and data flows (<a href="#s2-diagrams">Chapter 03</a>).</li>
+    <li><strong>Proof of concept and evidence:</strong> your evaluation set, results against pass marks and baseline, and what the failures taught you.</li>
+    <li><strong>Risks, safety and privacy:</strong> top risks, with responses and owners.</li>
+    <li><strong>Value and cost:</strong> your estimate, its assumptions, and the one that matters most.</li>
+    <li><strong>Roadmap and recommendation:</strong> proceed, narrow, investigate or stop; then the route through the project, pilot and full use, with the gate before each.</li>
+  </ol>
+
+  <h3 id="s2-presentation">The final presentation</h3>
+  <p>On Friday 20 November each team presents to its mentors for 15 minutes, with a hard stop, then has 5 minutes for their questions (<a href="#s0-assessment">Section 0, Chapter 04</a>). Your team&rsquo;s slot is on the <a href="https://claude.ai/artifact/6sXe3JJQkW6SR2fYWSPqf1?sk=JhxMVXCoG0OyyFuSHhEnJA#presentations" target="_blank" rel="noopener">groups and timings page</a>. Come ready with:</p>
+  <ul class="checklist">
+    <li>Your 10 slides, which everyone in the team can explain</li>
+    <li>Your proof of concept, ready to run live end to end on cases from the data your client shared</li>
+    <li>Your evaluation results: counts against your pass marks and the baseline, including the held-out cases you ran once</li>
+    <li>Your SKILL.md, ready to walk through, with what you changed after testing it on another use case&rsquo;s brief</li>
+    <li>Your scoping document as it stood when the build started, and any changes since, with the reasons</li>
+  </ul>
+  <p>In the questions, your mentors may ask any one of you to answer alone, so make sure everyone understands every decision, including the decisions in code that a coding agent wrote.</p>
+  <div class="callout green">
+    <span class="callout-title">Key point</span>
+    <p>A proof of concept that shows honestly &ldquo;this doesn&rsquo;t work yet, and here is why&rdquo; is a success: it saves the client from a bad investment. A polished demonstration with no evidence isn&rsquo;t.</p>
+  </div>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>A sponsor asks you to add &ldquo;a quick chatbot for the sales team&rdquo; to the proof of concept. How do you respond?</summary>
+    <div class="answer">
+      <p>Take it seriously, but don&rsquo;t silently grow the scope. Ask what problem the chatbot would solve and how it relates to the riskiest assumption. If it doesn&rsquo;t help test that assumption, propose putting it under &ldquo;later&rdquo; with the evidence that would justify it. If the sponsor insists, make the trade-off explicit (what comes out to make room, and how that weakens the evidence), and record the agreed change in the scope document.</p>
+    </div>
+  </details>
+
+  <p class="source-note">Phases and gates adapted from AISG&rsquo;s scoping curriculum (PoC, pilot and deployment, and rescoping when time or access changes).</p>
+</section>
+
+<section id="s2-build" class="lesson-section" data-title="Coding agents and your skill" data-num="08">
+  <div class="section-label">08 / Build</div>
+  <h2>Building with coding agents, and your team&rsquo;s scoping skill</h2>
+  <p class="question-line">How do we build quickly with coding agents without shipping silent mistakes, and how do we keep what we learned?</p>
+
+  <p>From Tuesday 17 to Thursday 19 November you will build with coding agents, which can produce a working pipeline in minutes. The design decisions in your scope are yours; the agent is the implementer. Left to its own judgement, an agent writes plausible code that quietly breaks the very things you decided mattered. Your value is noticing.</p>
+
+  <h3>Give the agent a specification, not a wish</h3>
+  <p>&ldquo;Build a tender assistant&rdquo; gets you a throwaway script; your scoping document, sketch and evaluation plan get you a system. Specify the structure (Python modules, a configuration file for model names, prompts and cut-offs, one command that runs end to end, an evaluation script, a README) and the checks you want. Then verify against your design, not against &ldquo;it runs&rdquo;: read the code that touches your evaluation and data boundaries yourself.</p>
+
+  <h3>Silent failures to look for</h3>
+  <p>The dangerous bugs in generated code don&rsquo;t crash. The code runs, prints a good score, and is quietly wrong. Turn each risk into a check that fails loudly:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Silent failures and the checks that catch them">
+    <table class="compare">
+      <thead><tr><th>Silent failure</th><th>What it costs</th><th>The check that catches it</th></tr></thead>
+      <tbody>
+        <tr><td>Retrieval returns nothing, and the model answers from its own memory</td><td>Plausible answers with no support</td><td>Require citations; abstain when nothing is retrieved; test with unanswerable questions</td></tr>
+        <tr><td>JSON parsing fails, and the code quietly substitutes an empty result</td><td>Missing fields that look like &ldquo;nothing found&rdquo;</td><td>Validate against the schema and fail loudly; count parse failures in every run</td></tr>
+        <tr><td>Long documents are cut off to fit the context window</td><td>Requirements on later pages vanish</td><td>Log token counts; assert nothing was truncated; split documents deliberately</td></tr>
+        <tr><td>Example answers in the prompt are copied from held-out cases</td><td>Scores that look better than reality</td><td>Keep held-out cases in a separate file; check automatically for overlap</td></tr>
+        <tr><td>An LLM judge with a lenient prompt</td><td>Everything &ldquo;passes&rdquo;</td><td>Calibrate the judge against people&rsquo;s grades on a sample</td></tr>
+        <tr><td>Credentials that allow changes to data</td><td>A bad call changes or deletes records</td><td>Read-only credentials; tests that attempt forbidden actions</td></tr>
+        <tr><td>Retries without limits, or an agent loop</td><td>Runaway cost and time</td><td>Step limits, timeouts and a spending cap; log the cost of every run</td></tr>
+        <tr><td>A prompt edited without re-running the evaluation</td><td>Quality drops unnoticed</td><td>Evaluate on every change; keep prompts under version control</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Your team&rsquo;s scoping skill</h3>
+  <p>By the time the build starts, your team will know which questions surfaced the hidden facts, which you wish you had asked, and what your client really cared about. A <strong>skill</strong> keeps that knowledge in a form you, and a coding agent, can reuse: a folder with a <code>SKILL.md</code> file (instructions an agent loads when a task matches the skill&rsquo;s description) and optional reference files, templates and scripts. The format, Agent Skills, is an open specification supported by many coding agents.</p>
+<pre class="code"><code>llm-project-scoping/
+├── SKILL.md                   instructions, and when to use them
+├── references/                documentation the agent reads when needed
+│   ├── question-bank.md       discovery questions that worked, by topic
+│   └── red-flags.md           warning signs, and what to ask next
+└── assets/                    templates the agent fills in
+    ├── scoping-document.md    an outline built from the scoping questions
+    └── evidence-log.md        a blank evidence log</code></pre>
+  <p><code>SKILL.md</code> starts with a short YAML header (the frontmatter), followed by plain Markdown instructions:</p>
+<pre class="code"><code>---
+name: llm-project-scoping
+description: Prepares and runs discovery for a new LLM client project. Drafts a
+  stakeholder map, ranked discovery questions, an evidence log and a scoping
+  document from a client brief. Use when starting a client project, preparing
+  a discovery meeting or reviewing a scoping document.
+---
+
+# LLM project scoping
+
+## When you are given a client brief
+1. ...</code></pre>
+  <div class="local-help">
+    <p><strong>Format rules.</strong> <code>name</code>: up to 64 characters of lowercase letters, numbers and hyphens, not starting or ending with a hyphen or containing two in a row, and matching the folder&rsquo;s name. <code>description</code>: up to 1,024 characters, saying what the skill does and when to use it. Agents read only these two until a task calls for the skill, so the description is what makes it trigger.</p>
+    <p><strong>Size.</strong> Keep <code>SKILL.md</code> under about 500 lines; move detail into reference files, which agents load only when needed.</p>
+  </div>
+  <h4>What makes a scoping skill good</h4>
+  <ul>
+    <li><strong>Specific to your experience:</strong> the questions that actually surfaced hidden facts, and the ones you wish you had asked.</li>
+    <li><strong>Steps in order:</strong> what to do first, second and third when a new brief arrives.</li>
+    <li><strong>Templates and examples:</strong> an outline of your scoping document and a blank evidence log (in <code>assets/</code>), plus strong and weak answers so the agent can tell the difference.</li>
+    <li><strong>Red flags,</strong> such as no baseline, no data owner or &ldquo;fully automatic&rdquo;, each with the question to ask.</li>
+  </ul>
+  <h4>How to test it</h4>
+  <p>By Thursday 19 November, ask your coding agent to use the skill on <strong>another use case&rsquo;s brief</strong>, and compare what it produces with what you would expect. Does it ask about the cost of errors, data access, examples of good outputs? Fix the gaps and try again: a skill that only works on the case it was built from isn&rsquo;t reusable yet. On Friday 20 November you walk your mentors through your SKILL.md, including what this test made you change.</p>
+
+  <details class="self-check">
+    <summary><span class="sc-kicker">Self-check</span>Your agent-built pipeline scores 96% on its first run. What do you check before celebrating?</summary>
+    <div class="answer">
+      <p>That the score is real: held-out cases weren&rsquo;t used in the prompt or its examples; the scoring isn&rsquo;t lenient or comparing the wrong fields; parse failures aren&rsquo;t counted as passes; no documents were truncated; outputs really came from the model, not a cache or a mock; and a sample looks right when you read it yourself.</p>
+    </div>
+  </details>
+
+  <p class="source-note">Silent-failure checks adapted from AISG&rsquo;s ML-systems design notebook (building with an LLM while keeping the judgement yours). SKILL.md format: the Agent Skills specification, linked in the sidebar.</p>
+</section>
