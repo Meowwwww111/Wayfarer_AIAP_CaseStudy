@@ -1,0 +1,16 @@
+{
+  "mode": "fixture",
+  "checkKind": "Person 1 read-only consumer contract simulation",
+  "actualPerson2Integration": "not run",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "schemaVersion": "1.0",
+  "checks": {
+    "matchingRequestIdentity": true,
+    "strictCandidateSchema": true,
+    "citationsResolve": true,
+    "staleCitationRejected": true,
+    "approvalFieldRejected": true
+  },
+  "passed": true,
+  "nextIntegrationStep": "Person 2 reviews this projection, issues authoritative broker scope and independently validates candidates before business calculation/review. This check creates no financial state."
+}

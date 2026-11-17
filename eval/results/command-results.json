@@ -1,0 +1,53 @@
+{
+  "mode": "fixture",
+  "commands": [
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/normal.json",
+      "exitCode": 0,
+      "outcome": "ExtractedUnverified",
+      "facts": 11
+    },
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/missing.json",
+      "exitCode": 0,
+      "outcome": "NeedsInformation",
+      "facts": 1
+    },
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/conflicting.json",
+      "exitCode": 0,
+      "outcome": "NeedsInformation",
+      "facts": 4
+    },
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/scheduled-actual.json",
+      "exitCode": 0,
+      "outcome": "ExtractedUnverified",
+      "facts": 3
+    },
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/injection.json",
+      "exitCode": 0,
+      "outcome": "ExtractedUnverified",
+      "facts": 11
+    },
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/unknown.json",
+      "exitCode": 0,
+      "outcome": "NeedsInformation",
+      "facts": 2
+    },
+    {
+      "command": "python -m poc.wayfarer_ai --input eval/fixtures/normal.json --mode actual",
+      "exitCode": 2,
+      "outcome": "PolicyBlocked",
+      "errorCode": "PROVIDER_DISABLED",
+      "expectedFailure": true
+    },
+    {
+      "command": "python -m eval.smoke_person2",
+      "exitCode": 0,
+      "actualPerson2Integration": "not run"
+    }
+  ]
+}

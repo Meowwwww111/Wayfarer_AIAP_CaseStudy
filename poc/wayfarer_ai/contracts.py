@@ -1,0 +1,264 @@
+"""Strict concrete API-01/02/03 projection of WAYFARER-POC-SHARED-v0.1.
+
+This projection awaits Person 2 review. All facts remain unverified candidates.
+Only synthetic section text is admitted by this development implementation.
+"""
+from __future__ import annotations
+
+from datetime import date, datetime
+import re
+from typing import Annotated, Literal, Self
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+SCHEMA_VERSION = "1.0"
+CONTRACT_VERSION = "WAYFARER-POC-SHARED-v0.1"
+FOUNDATION_SHA256 = "551afc3730b4be5f412da6abebfff954bddaf9534f41cbf954eb5d80bb7cd412"
+PROMPT_VERSION = "fixture-prompt-v1"
+CONFIGURATION_VERSION = "local-fixture-v1"
+EXTRACTOR_VERSION = "fixture-extractor-v1"
+
+Identifier = Annotated[str, StringConstraints(strict=True, min_length=1, max_length=80, pattern=r"^[A-Za-z][A-Za-z0-9_.-]*$")]
+Digest = Annotated[str, StringConstraints(strict=True, pattern=r"^[0-9a-f]{64}$")]
+FieldName = Literal["leaderRef", "tourRef", "tripStartDate", "tripEndDate", "scheduledDeparture", "actualDeparture", "timeZone", "passengerCount", "staffStatus", "claimedAmount", "currency"]
+FIELD_UNITS = {
+    "leaderRef": "reference", "tourRef": "reference",
+    "tripStartDate": "date", "tripEndDate": "date",
+    "scheduledDeparture": "datetime", "actualDeparture": "datetime",
+    "timeZone": "timeZone", "passengerCount": "persons",
+    "staffStatus": "status", "claimedAmount": "decimal", "currency": "currency",
+}
+ReasonCode = Literal["MISSING", "UNREADABLE", "CONFLICTING", "AMBIGUOUS", "POLICY_MISSING"]
+Unit = Literal["reference", "date", "datetime", "timeZone", "persons", "status", "decimal", "currency"]
+PositiveInt = Annotated[int, Field(strict=True, ge=1)]
+NonnegativeInt = Annotated[int, Field(strict=True, ge=0)]
+DecimalText = Annotated[str, StringConstraints(strict=True, max_length=30, pattern=r"^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$")]
+
+
+class ContractModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, validate_default=True)
+
+
+class Limits(ContractModel):
+    maxAttempts: Annotated[int, Field(ge=1, le=3)] = 2
+    timeoutSeconds: Annotated[float, Field(gt=0, le=30, allow_inf_nan=False)] = 5.0
+    maxPages: Annotated[int, Field(ge=1, le=50)] = 20
+    maxInputTokens: Annotated[int, Field(ge=1, le=50000)] = 10000
+    maxOutputTokens: Annotated[int, Field(ge=1, le=50000)] = 10000
+    maxCostUsd: DecimalText = "0"
+
+
+class EvidenceReference(ContractModel):
+    evidenceId: Identifier
+    claimId: Identifier
+    artifactId: Identifier
+    version: Identifier
+    digest: Digest
+    documentType: Literal["claim", "manifest", "rooming_list", "boarding_pass", "policy", "hr"]
+    origin: Literal["synthetic"] = "synthetic"
+    attestationRef: Identifier
+    validationState: Literal["permitted"] = "permitted"
+    pages: Annotated[list[PositiveInt], Field(min_length=1, max_length=50)]
+    policyId: Identifier | None = None
+    authorityRef: Identifier | None = None
+    policyStatus: Literal["approved"] | None = None
+
+    @model_validator(mode="after")
+    def valid_policy_and_pages(self) -> Self:
+        if len(set(self.pages)) != len(self.pages):
+            raise ValueError("duplicate pages")
+        policy_values = (self.policyId, self.authorityRef, self.policyStatus)
+        if self.documentType == "policy" and any(v is None for v in policy_values):
+            raise ValueError("policy authority required")
+        if self.documentType != "policy" and any(v is not None for v in policy_values):
+            raise ValueError("policy metadata on non-policy evidence")
+        return self
+
+
+class ExtractionRequestV1(ContractModel):
+    schemaVersion: Literal["1.0"] = SCHEMA_VERSION
+    contractVersion: Literal["WAYFARER-POC-SHARED-v0.1"] = CONTRACT_VERSION
+    operationId: Identifier
+    correlationId: Identifier
+    claimId: Identifier
+    claimVersion: PositiveInt
+    evidenceRefs: Annotated[list[EvidenceReference], Field(max_length=50)]
+    policyRefs: Annotated[list[EvidenceReference], Field(max_length=20)] = Field(default_factory=list)
+    hrRefs: Annotated[list[EvidenceReference], Field(max_length=20)] = Field(default_factory=list)
+    allowedFields: Annotated[list[FieldName], Field(min_length=1, max_length=11)]
+    promptVersion: Literal["fixture-prompt-v1"] = PROMPT_VERSION
+    configurationVersion: Literal["local-fixture-v1"] = CONFIGURATION_VERSION
+    limits: Limits = Field(default_factory=Limits)
+
+    @model_validator(mode="after")
+    def scoped_lists(self) -> Self:
+        if len(set(self.allowedFields)) != len(self.allowedFields):
+            raise ValueError("duplicate fields")
+        all_refs = self.evidenceRefs + self.policyRefs + self.hrRefs
+        if len({r.evidenceId for r in all_refs}) != len(all_refs):
+            raise ValueError("duplicate evidence IDs")
+        if any(r.claimId != self.claimId for r in all_refs):
+            raise ValueError("claim scope mismatch")
+        if any(r.documentType in ("policy", "hr") for r in self.evidenceRefs):
+            raise ValueError("wrong reference category")
+        if any(r.documentType != "policy" for r in self.policyRefs):
+            raise ValueError("wrong policy category")
+        if any(r.documentType != "hr" for r in self.hrRefs):
+            raise ValueError("wrong HR category")
+        return self
+
+
+class Citation(ContractModel):
+    evidenceId: Identifier
+    version: Identifier
+    digest: Digest
+    page: PositiveInt
+    section: Identifier
+    anchor: Identifier
+
+
+class Fact(ContractModel):
+    factId: Identifier
+    claimId: Identifier
+    field: FieldName
+    value: Annotated[str, Field(max_length=120)] | int | None
+    unit: Unit
+    citations: Annotated[list[Citation], Field(max_length=100)]
+    status: Literal["unverified"] = "unverified"
+
+    @model_validator(mode="after")
+    def field_type_and_unit(self) -> Self:
+        if self.unit != FIELD_UNITS[self.field]:
+            raise ValueError("unit does not match field")
+        value = self.value
+        if value is None:
+            return self
+        if self.field == "passengerCount":
+            if type(value) is not int or value < 0 or value > 100000:
+                raise ValueError("invalid count candidate")
+            return self
+        if not isinstance(value, str):
+            raise ValueError("text candidate required")
+        if self.field in ("leaderRef", "tourRef") and not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,79}", value):
+            raise ValueError("invalid permitted reference")
+        if self.field in ("tripStartDate", "tripEndDate"):
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+                raise ValueError("ISO date required")
+            date.fromisoformat(value)
+        if self.field in ("scheduledDeparture", "actualDeparture"):
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:Z|[+-][0-9]{2}:[0-9]{2})", value):
+                raise ValueError("offset ISO datetime required")
+            dt = datetime.fromisoformat(value)
+            if dt.utcoffset() is None:
+                raise ValueError("offset required")
+        if self.field == "timeZone":
+            try:
+                ZoneInfo(value)
+            except (ZoneInfoNotFoundError, ValueError):
+                raise ValueError("known timezone required") from None
+        if self.field == "staffStatus" and value not in ("staff", "freelancer", "unknown"):
+            raise ValueError("invalid status candidate")
+        if self.field == "claimedAmount" and not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", value):
+            raise ValueError("exact nonnegative decimal text required")
+        if self.field == "currency" and not re.fullmatch(r"[A-Z]{3}", value):
+            raise ValueError("currency code required")
+        return self
+
+
+class Issue(ContractModel):
+    field: FieldName | None
+    reason: ReasonCode
+    citations: Annotated[list[Citation], Field(max_length=100)] = Field(default_factory=list)
+
+
+class Usage(ContractModel):
+    mode: Literal["fixture"] = "fixture"
+    attempts: Annotated[int, Field(ge=0, le=3)] = 0
+    retries: Annotated[int, Field(ge=0, le=2)] = 0
+    pagesRead: NonnegativeInt = 0
+    inputTokensEstimated: NonnegativeInt = 0
+    outputTokensEstimated: NonnegativeInt = 0
+    elapsedMs: Annotated[float, Field(ge=0, allow_inf_nan=False)] = 0.0
+    externalCalls: Literal[0] = 0
+    modelInputTokens: None = None
+    modelOutputTokens: None = None
+    modelCostUsd: None = None
+
+
+class ExtractionCandidateV1(ContractModel):
+    schemaVersion: Literal["1.0"] = SCHEMA_VERSION
+    contractVersion: Literal["WAYFARER-POC-SHARED-v0.1"] = CONTRACT_VERSION
+    operationId: Identifier
+    correlationId: Identifier
+    claimId: Identifier
+    claimVersion: PositiveInt
+    facts: Annotated[list[Fact], Field(max_length=200)]
+    missingInformation: Annotated[list[Issue], Field(max_length=100)]
+    discrepancies: Annotated[list[Issue], Field(max_length=100)]
+    policyPassages: Annotated[list[Citation], Field(max_length=100)]
+    explanation: Literal["UNVERIFIED_CANDIDATES", "REVIEW_REQUIRED"]
+    outcome: Literal["ExtractedUnverified", "NeedsInformation"]
+    extractorVersion: Identifier
+    promptVersion: Literal["fixture-prompt-v1"] = PROMPT_VERSION
+    configurationVersion: Literal["local-fixture-v1"] = CONFIGURATION_VERSION
+    usage: Usage = Field(default_factory=Usage)
+
+    @model_validator(mode="after")
+    def valid_fact_identity(self) -> Self:
+        if len({f.factId for f in self.facts}) != len(self.facts):
+            raise ValueError("duplicate fact IDs")
+        if any(f.claimId != self.claimId for f in self.facts):
+            raise ValueError("fact claim mismatch")
+        return self
+
+
+BoundaryCode = Literal[
+    "INVALID_SCHEMA", "INVALID_PROVENANCE", "UNAUTHORIZED_SCOPE",
+    "PRIVACY_BLOCKED", "POLICY_BLOCKED", "BUDGET_EXHAUSTED",
+    "TRANSIENT_PROVIDER_FAILURE", "PROVIDER_FAILURE", "PROVIDER_DISABLED",
+    "STALE_VERSION", "TIMEOUT", "UNSUPPORTED_VERSION",
+]
+
+
+class FailureReason(ContractModel):
+    code: BoundaryCode
+    # Orchestration has exhausted or safely stopped this attempt. A caller may
+    # begin another authorized operation; the response never requests auto-retry.
+    retryable: Literal[False] = False
+
+
+class ExtractionFailureV1(ContractModel):
+    """Safe API-02 failure envelope; never document/provider exception prose."""
+    schemaVersion: Literal["1.0"] = SCHEMA_VERSION
+    contractVersion: Literal["WAYFARER-POC-SHARED-v0.1"] = CONTRACT_VERSION
+    operationId: Identifier | None
+    correlationId: Identifier | None
+    claimId: Identifier | None
+    claimVersion: PositiveInt | None
+    outcome: Literal["Failed", "PolicyBlocked"]
+    error: FailureReason
+    usage: Usage = Field(default_factory=Usage)
+
+
+class EvidenceSection(ContractModel):
+    section: Identifier
+    anchor: Identifier
+    text: Annotated[str, Field(max_length=20000)]
+    readable: bool = True
+
+
+class EvidencePage(ContractModel):
+    page: PositiveInt
+    sections: Annotated[list[EvidenceSection], Field(min_length=1, max_length=100)]
+
+
+class SyntheticArtifact(ContractModel):
+    reference: EvidenceReference
+    pages: Annotated[list[EvidencePage], Field(min_length=1, max_length=50)]
+
+
+class SyntheticBundle(ContractModel):
+    dataClassification: Literal["synthetic"]
+    request: ExtractionRequestV1
+    artifacts: Annotated[list[SyntheticArtifact], Field(max_length=90)]

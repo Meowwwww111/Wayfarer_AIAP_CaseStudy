@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-NORMAL",
+  "correlationId": "COR-SYN-NORMAL",
+  "claimId": "CLM-SYN-NORMAL",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "leaderRef",
+      "value": "TL-SYN-001",
+      "unit": "reference",
+      "citations": [
+        {
+          "evidenceId": "normal-claim",
+          "version": "v1",
+          "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-2",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "tourRef",
+      "value": "TOUR-SYN-001",
+      "unit": "reference",
+      "citations": [
+        {
+          "evidenceId": "normal-claim",
+          "version": "v1",
+          "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-3",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "tripStartDate",
+      "value": "2026-11-10",
+      "unit": "date",
+      "citations": [
+        {
+          "evidenceId": "normal-claim",
+          "version": "v1",
+          "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-4",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "tripEndDate",
+      "value": "2026-11-14",
+      "unit": "date",
+      "citations": [
+        {
+          "evidenceId": "normal-claim",
+          "version": "v1",
+          "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-5",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "claimedAmount",
+      "value": "420.00",
+      "unit": "decimal",
+      "citations": [
+        {
+          "evidenceId": "normal-claim",
+          "version": "v1",
+          "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-6",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "currency",
+      "value": "SGD",
+      "unit": "currency",
+      "citations": [
+        {
+          "evidenceId": "normal-claim",
+          "version": "v1",
+          "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-7",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "passengerCount",
+      "value": 12,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "normal-manifest",
+          "version": "v1",
+          "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-8",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "scheduledDeparture",
+      "value": "2026-11-10T10:00:00+08:00",
+      "unit": "datetime",
+      "citations": [
+        {
+          "evidenceId": "normal-boarding",
+          "version": "v1",
+          "digest": "100e4db4f840f0b2e8406ddff1b9663214e4024bd0b78d74ff8fb95470067099",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-9",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "actualDeparture",
+      "value": "2026-11-10T10:15:00+08:00",
+      "unit": "datetime",
+      "citations": [
+        {
+          "evidenceId": "normal-boarding",
+          "version": "v1",
+          "digest": "100e4db4f840f0b2e8406ddff1b9663214e4024bd0b78d74ff8fb95470067099",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-10",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "timeZone",
+      "value": "Asia/Singapore",
+      "unit": "timeZone",
+      "citations": [
+        {
+          "evidenceId": "normal-boarding",
+          "version": "v1",
+          "digest": "100e4db4f840f0b2e8406ddff1b9663214e4024bd0b78d74ff8fb95470067099",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-11",
+      "claimId": "CLM-SYN-NORMAL",
+      "field": "staffStatus",
+      "value": "staff",
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "normal-hr",
+          "version": "v1",
+          "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [],
+  "discrepancies": [],
+  "policyPassages": [
+    {
+      "evidenceId": "normal-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "UNVERIFIED_CANDIDATES",
+  "outcome": "ExtractedUnverified",
+  "extractorVersion": "fixture-extractor-v1",
+  "promptVersion": "fixture-prompt-v1",
+  "configurationVersion": "local-fixture-v1",
+  "usage": {
+    "mode": "fixture",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 5,
+    "inputTokensEstimated": 1312,
+    "outputTokensEstimated": 1078,
+    "elapsedMs": 8.444,
+    "externalCalls": 0,
+    "modelInputTokens": null,
+    "modelOutputTokens": null,
+    "modelCostUsd": null
+  }
+}

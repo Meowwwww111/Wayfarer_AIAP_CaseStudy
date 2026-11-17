@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-CONFLICTING",
+  "correlationId": "COR-SYN-CONFLICTING",
+  "claimId": "CLM-SYN-CONFLICTING",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "passengerCount",
+      "value": 12,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "conflicting-manifest",
+          "version": "v1",
+          "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-2",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "passengerCount",
+      "value": 13,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "conflicting-rooming",
+          "version": "v1",
+          "digest": "b43d22054d1d75d4c7a87d7a1ad7998ea92e55930284c72455b7ec34e3774830",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-3",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "staffStatus",
+      "value": "freelancer",
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "conflicting-claim",
+          "version": "v1",
+          "digest": "b3345ee005749cf2354095fe23f20fda6796c2488304e5ba313be620a734aa5f",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-4",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "staffStatus",
+      "value": "staff",
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "conflicting-hr",
+          "version": "v1",
+          "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [],
+  "discrepancies": [
+    {
+      "field": "passengerCount",
+      "reason": "CONFLICTING",
+      "citations": [
+        {
+          "evidenceId": "conflicting-manifest",
+          "version": "v1",
+          "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        },
+        {
+          "evidenceId": "conflicting-rooming",
+          "version": "v1",
+          "digest": "b43d22054d1d75d4c7a87d7a1ad7998ea92e55930284c72455b7ec34e3774830",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    },
+    {
+      "field": "staffStatus",
+      "reason": "CONFLICTING",
+      "citations": [
+        {
+          "evidenceId": "conflicting-claim",
+          "version": "v1",
+          "digest": "b3345ee005749cf2354095fe23f20fda6796c2488304e5ba313be620a734aa5f",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        },
+        {
+          "evidenceId": "conflicting-hr",
+          "version": "v1",
+          "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    }
+  ],
+  "policyPassages": [
+    {
+      "evidenceId": "conflicting-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "REVIEW_REQUIRED",
+  "outcome": "NeedsInformation",
+  "extractorVersion": "fixture-extractor-v1",
+  "promptVersion": "fixture-prompt-v1",
+  "configurationVersion": "local-fixture-v1",
+  "usage": {
+    "mode": "fixture",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 5,
+    "inputTokensEstimated": 1254,
+    "outputTokensEstimated": 737,
+    "elapsedMs": 5.907,
+    "externalCalls": 0,
+    "modelInputTokens": null,
+    "modelOutputTokens": null,
+    "modelCostUsd": null
+  }
+}

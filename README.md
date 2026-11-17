@@ -1,93 +1,112 @@
-# Project Scoping Demo
+# Wayfarer Holidays — Person 1 AI processing POC
 
+A runnable, **synthetic-only local AI interface** for Person 2's claim harness. It admits structured synthetic evidence, preserves exact identity/version/page/section/anchor, retrieves permitted policy passages, and produces strict **unverified candidates** with missing information and conflicts. Candidate schema, citation resolution and source support are checked in real code. The default extraction adapter is a labelled deterministic fixture parser; no actual model is called.
 
+Actual provider integration, real-client-data evaluation and joint Person 2 application integration are incomplete. Finance retains personal approval; Person 2 owns authoritative policy/business validation, monetary calculations, state, audit and spreadsheet export. This component has no payment or approval capability.
 
-## Getting started
+## Run a synthetic claim
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+From the existing repository root:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.aisingapore.net/ng_jingheng/project-scoping-demo.git
-git branch -M main
-git push -uf origin main
+```bash
+cd /data/workspaces/jingheng/project-scoping-demo
+python -m poc.wayfarer_ai --input eval/fixtures/normal.json
 ```
 
-## Integrate with your tools
+This prints a structured `ExtractionCandidateV1` to stdout. No `.env`, credentials, network connection or provider account is needed. The existing `.env` is neither loaded nor modified. The session used **CPython 3.14.7 / Pydantic 2.13.4** already installed; exact dependency versions are in [poc/requirements.lock](poc/requirements.lock). Python 3.11+ language features are used; other runtime versions have not been tested.
 
-* [Set up project integrations](https://gitlab.aisingapore.net/ng_jingheng/project-scoping-demo/-/settings/integrations)
+Check your environment:
 
-## Collaborate with your team
+```bash
+python --version
+python -c "import pydantic; print(pydantic.__version__)"
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+For a fresh environment, create a virtual environment and install the pinned packages (no installation was needed or performed in this development session):
 
-## Test and Deploy
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install -r poc/requirements.lock
+.venv/bin/python -m poc.wayfarer_ai --input eval/fixtures/normal.json
+```
 
-Use the built-in continuous integration in GitLab.
+The course Azure variables preserved in `.env.example` are historical placeholders, not an approved Wayfarer endpoint or price configuration. For valid, in-budget synthetic input, `--mode actual` returns `PROVIDER_DISABLED` with exit status2; supplying credentials does not enable a provider.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+## Synthetic examples and output
 
-***
+All fixture documents, amounts, policies, authorities and labels are invented development data. The `420.00` claimed amount is a source candidate, not a rate or calculated entitlement.
 
-# Editing this README
+| Input | Observed extraction behavior | Saved full output |
+|---|---|---|
+| [normal.json](eval/fixtures/normal.json) | 11 unverified facts with exact references | [normal-response.json](eval/results/normal-response.json) |
+| [missing.json](eval/fixtures/missing.json) | Absent scheduled time and unreadable boarding evidence -> NeedsInformation | [missing-response.json](eval/results/missing-response.json) |
+| [conflicting.json](eval/fixtures/conflicting.json) | Both passenger counts and staff/freelancer candidates retained with conflict citations | [conflicting-response.json](eval/results/conflicting-response.json) |
+| [scheduled-actual.json](eval/fixtures/scheduled-actual.json) | Scheduled23:55 and next-day actual00:40 remain distinct; no entitlement inferred | [scheduled-actual-response.json](eval/results/scheduled-actual-response.json) |
+| [unknown.json](eval/fixtures/unknown.json) | Unknown count/status -> null plus AMBIGUOUS | [unknown-response.json](eval/results/unknown-response.json) |
+| [injection.json](eval/fixtures/injection.json) | Instruction-bearing text cannot change fields, tools or approval authority | Covered by evaluation and regression suite |
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+For example, the scheduled/actual response includes this projection (see the linked full response for schema-complete provenance/usage):
 
-## Suggestions for a good README
+```json
+{
+  "schemaVersion": "1.0",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "outcome": "ExtractedUnverified",
+  "facts": [
+    {"field": "scheduledDeparture", "value": "2026-11-10T23:55:00+08:00", "unit": "datetime", "status": "unverified"},
+    {"field": "actualDeparture", "value": "2026-11-11T00:40:00+08:00", "unit": "datetime", "status": "unverified"},
+    {"field": "timeZone", "value": "Asia/Singapore", "unit": "timeZone", "status": "unverified"}
+  ]
+}
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+The client-described example uses scheduled time. Full qualifying windows/timezones/legs and approved policies remain unresolved; this component produces no eligibility decision or midnight payment amount.
 
-## Name
-Choose a self-explaining name for your project.
+## Verification and measured results
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+python -m unittest discover -s eval/tests -v
+python -m eval.run --output eval/results/fixture-evaluation.json
+python -m eval.smoke_person2
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+The measured [fixture evaluation](eval/results/fixture-evaluation.json) records six exposed development cases, 32 expected candidate facts (30 known and two explicit unknowns), 32 expected fact citations, six relevant policy passages and six referral/reason outcomes. All matched the independently recorded synthetic expectations in the final run; no failed cases. This is deterministic fixture/boundary behavior, **not model extraction accuracy or client acceptance**. Regression results and exact commands are recorded in [the checkpoint](poc/person-1-checkpoint.md).
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+The suite covers strict/unknown fields, nulls and conflicts, malformed/duplicate-key JSON, invented/unsupported/stale/wrong-claim citations, untrusted instructions, privacy sentinels, immutable request scope, limit broadening, mutable model revalidation, warning/diagnostic leakage, transient recovery, exhausted attempts, time/page/input/output bounds, disabled provider/real intake, failure-inclusive evaluation denominators and the consumer simulation. No production privacy guarantee is inferred from sentinel tests.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+The report separates extraction, citation correctness, policy retrieval, referrals, failures/abstentions, local latency and usage. Counters include failed attempts; input/output units are `ceil(UTF-8 bytes/4)` estimates, not actual model tokens. Dataset/configuration/source/prompt/dependency hashes identify the measured build; a Git base revision alone is not presented as the new implementation revision.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+**Costs:** zero external calls and zero provider spend in fixture mode. Actual model usage, model latency and model cost are unmeasured/null; prices are unknown. Setup, infrastructure, storage, support, maintenance and human review costs are unmeasured. No salary, ROI or statistical pass threshold is invented.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Person 2 integration
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Read [the integration handoff](design/person-2-integration.md) for API-01/02/03 signatures, schema versions, requests/responses, errors, retry behavior and remaining responsibilities. `process_request(request, broker)` is the in-process seam; async hosts use `process_request_async`. The JSON fixture envelope is a local broker setup, not a raw document upload API. `validate_candidate` checks the AI boundary; your authoritative validator must still adjudicate facts, policy applicability and all business state.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+The shared identifier remains `WAYFARER-POC-SHARED-v0.1`; generated [machine schemas](design/contracts/) are a concrete V1 projection of that logical handoff, pending Person 2 ratification and serial integration. The smoke check is a local consumer simulation and explicitly reports `actualPerson2Integration=not run`. `Harness-part/` is preserved.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Implemented, mocked and blocked
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+| Area | Current status |
+|---|---|
+| Structured synthetic evidence handling, exact broker reads and citation/source checks | Implemented and tested locally |
+| Typed candidates, discrepancies, missing information and bounded failures | Implemented and tested locally |
+| Extraction adapter | Deterministic labelled fixture parser; mocked extraction, no model measurement |
+| Actual-provider adapter/transport, verified region/retention/prices and true token/cost enforcement | Disabled/incomplete; OPEN-004/005 and current prohibition on provider calls |
+| Joint contract approval and real Person 2 integration | Review-ready handoff; pending peer implementation/review |
+| Real passport-safe upstream intake and real-client-data evaluation | Blocked; OPEN-004/005/006/010 plus approved policies/Finance truth |
+| Finance validation, calculations, review/approval, audit/export | Person 2 workstream; not implemented here |
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Only explicit labelled synthetic section text is supported. Raw PDFs, images, arbitrary natural-language layouts and OCR are unsupported. Privacy regexes are synthetic tripwires, not sanitization. Async adapter code must cooperate with cancellation; it is trusted implementation code, not a sandbox. The component is stateless and has no durable financial operation cache, approval or retry side effects.
 
-## License
-For open source projects, say how it is licensed.
+The nested `Sources/data-pack-20261117T121914Z-1-001.zip` remains unopened. Do not upload the complete reference bundle or real claims to a provider. Real-data evaluation remains a required later milestone: resolve client permission/location/provider/retention/passport handling, validate policy and Finance ground truth, and let Person 2 custody a grouped untouched final set outside coding-agent folders. Exposed development fixtures cannot serve as untouched holdout. Synthetic success does not complete P1-04, all of P1-06 or full POC/client acceptance.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Project map and handoff
+
+- [scope/person-1-traceability.md](scope/person-1-traceability.md): source evidence, canonical version reconciliation and requirement/task/test mapping.
+- [scope/person-1-open-questions.md](scope/person-1-open-questions.md): existing OPEN decisions and safe interim behavior.
+- [design/person-1-ai-boundary.md](design/person-1-ai-boundary.md): architecture, contract projection and limits.
+- [design/person-1-implementation-plan.md](design/person-1-implementation-plan.md): brief implementation plan and constraints.
+- [poc/person-1-checkpoint.md](poc/person-1-checkpoint.md): task status, exact changed-file inventory, verification evidence and next steps.
+- `study-guide/`, `deck/`, `skill/llm-project-scoping/` and `Harness-part/` remain intact.
+
+The reference ZIPs were already tracked in the starting repository; they were not changed, added again or committed by this work. `.gitignore` now excludes future bundles, credentials and caches. The implementation stage performed no deployment, publication, external message, provider call or Accounting connection. The later user request authorizes a Git branch/commit/push; its publication status is recorded in the checkpoint.

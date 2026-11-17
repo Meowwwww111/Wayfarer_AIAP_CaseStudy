@@ -1,0 +1,7 @@
+# Exact versions already installed and used for this synthetic local run.
+# Python runtime tested: CPython 3.14.7. No installation occurred in this session.
+annotated-types==0.7.0
+pydantic==2.13.4
+pydantic-core==2.46.4
+typing-extensions==4.16.0
+typing-inspection==0.4.3

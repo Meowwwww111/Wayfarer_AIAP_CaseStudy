@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-UNKNOWN",
+  "correlationId": "COR-SYN-UNKNOWN",
+  "claimId": "CLM-SYN-UNKNOWN",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-UNKNOWN",
+      "field": "passengerCount",
+      "value": null,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "101e5fa8479d299ce9b91efb2570fb1119cb64a260c778b102911830f7f0a408",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-2",
+      "claimId": "CLM-SYN-UNKNOWN",
+      "field": "staffStatus",
+      "value": null,
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "101e5fa8479d299ce9b91efb2570fb1119cb64a260c778b102911830f7f0a408",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [
+    {
+      "field": "passengerCount",
+      "reason": "AMBIGUOUS",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "101e5fa8479d299ce9b91efb2570fb1119cb64a260c778b102911830f7f0a408",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    },
+    {
+      "field": "staffStatus",
+      "reason": "AMBIGUOUS",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "101e5fa8479d299ce9b91efb2570fb1119cb64a260c778b102911830f7f0a408",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    }
+  ],
+  "discrepancies": [],
+  "policyPassages": [
+    {
+      "evidenceId": "unknown-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "REVIEW_REQUIRED",
+  "outcome": "NeedsInformation",
+  "extractorVersion": "fixture-extractor-v1",
+  "promptVersion": "fixture-prompt-v1",
+  "configurationVersion": "local-fixture-v1",
+  "usage": {
+    "mode": "fixture",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 2,
+    "inputTokensEstimated": 768,
+    "outputTokensEstimated": 477,
+    "elapsedMs": 3.044,
+    "externalCalls": 0,
+    "modelInputTokens": null,
+    "modelOutputTokens": null,
+    "modelCostUsd": null
+  }
+}
