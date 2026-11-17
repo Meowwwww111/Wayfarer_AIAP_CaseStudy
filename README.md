@@ -2,7 +2,7 @@
 
 A runnable, **synthetic-only local AI interface** for Person 2's claim harness. It admits structured synthetic evidence, preserves exact identity/version/page/section/anchor, retrieves permitted policy passages, and produces strict **unverified candidates** with missing information and conflicts. Candidate schema, citation resolution and source support are checked in real code. The default extraction adapter is a labelled deterministic fixture parser; no actual model is called.
 
-The Azure provider adapter is implemented and tested with offline HTTP responses. Live Azure extraction, real-client-data evaluation and joint Person 2 application integration remain unverified/incomplete. Finance retains personal approval; Person 2 owns authoritative policy/business validation, monetary calculations, state, audit and spreadsheet export. This component has no payment or approval capability.
+The Azure adapter is now connected and tested against the configured live deployment using synthetic prose. Real-client-data evaluation and joint Person 2 application integration remain incomplete. Finance retains personal approval; Person 2 owns authoritative policy/business validation, monetary calculations, state, audit and spreadsheet export. This component has no payment or approval capability.
 
 ## Run a synthetic claim
 
@@ -91,20 +91,33 @@ The shared identifier remains `WAYFARER-POC-SHARED-v0.1`; generated [machine sch
 | Structured synthetic evidence handling, exact broker reads and citation/source checks | Implemented and tested locally |
 | Typed candidates, discrepancies, missing information and bounded failures | Implemented and tested locally |
 | Extraction adapter | Deterministic labelled fixture parser; mocked extraction, no model measurement |
-| Azure adapter/transport and bounded local accounting | Implemented with offline HTTP tests; live authentication/model behavior, reviewed pricing and live evaluation pending |
+| Azure adapter/transport | Live synthetic integration verified; 146 local regression tests pass; production/client-data qualification pending |
 | Joint contract approval and real Person 2 integration | Review-ready handoff; pending peer implementation/review |
 | Real passport-safe upstream intake and real-client-data evaluation | Blocked; OPEN-004/005/006/010 plus approved policies/Finance truth |
 | Finance validation, calculations, review/approval, audit/export | Person 2 workstream; not implemented here |
 
 Only explicit labelled synthetic section text is supported. Raw PDFs, images, general document-layout parsing and OCR remain unsupported. Azure mode can propose facts from admitted synthetic prose; every non-null value must appear literally in its cited section. This proves literal/coordinate resolution, not semantic truth or completeness. Privacy regexes are synthetic tripwires, not sanitization. Async adapter code must cooperate with cancellation; it is trusted implementation code, not a sandbox. The component is stateless and has no durable financial operation cache, approval or retry side effects.
 
-The nested `Sources/data-pack-20261117T121914Z-1-001.zip` remains unopened. Do not upload the complete reference bundle or real claims to a provider. Real-data evaluation remains a required later milestone: resolve client permission/location/provider/retention/passport handling, validate policy and Finance ground truth, and let Person 2 custody a grouped untouched final set outside coding-agent folders. Exposed development fixtures cannot serve as untouched holdout. Synthetic success does not complete P1-04, all of P1-06 or full POC/client acceptance.
+The nested `Sources/data-pack-20261117T121914Z-1-001.zip` remains unopened. Do not upload the complete reference bundle or real claims to a provider. Real-data evaluation remains a required later milestone: resolve client permission/location/provider/retention/passport handling, validate policy and Finance ground truth, and let Person 2 custody a grouped untouched final set outside coding-agent folders. Exposed development fixtures cannot serve as untouched holdout. Live synthetic results verify the provider development path; they do not complete client-data qualification, shared integration or full POC acceptance.
 
-## Azure integration update
+## Live Azure baseline and lower-token variant
 
-The adapter uses the configured chat deployment (`AZURE_OPENAI_MODEL`, or `AZURE_OPENAI_DEPLOYMENT`), endpoint and key. It supports Azure v1 and an explicitly supplied HTTPS OpenAI-compatible v1 gateway; there is no automatic provider/model fallback. The embedding deployment is unused. Review [the Azure design and compatibility notes](design/azure-provider-integration.md).
+The user explicitly authorized live synthetic baseline/tests without a dollar cap, while asking for the cheapest approach. The adapter uses the configured `AZURE_OPENAI_MODEL` (or deployment alternative), endpoint and key. It makes one chat request per claim, with no embeddings, vector database, agent loop or automatic retries. No cheaper provider/model was silently substituted.
 
-These commands make **no live call**:
+The same six synthetic **prose** cases were tested against the original full-citation wire format and an optimized short-handle format. The latter lets the model emit `C1` references and expands them to the exact broker-issued document/version/digest/page/section/anchor in code. Person 2 still receives complete citations. Unknown handles and unsupported facts fail closed.
+
+| Variant | Correct expected facts | Failed cases | Input tokens | Output tokens | Combined tokens |
+|---|---:|---:|---:|---:|---:|
+| Full-citation live baseline | 20/32 | 2/6 | 4,505 | 3,190 | 7,695 |
+| Compact-citation live run | 32/32 | 0/6 | 2,910 | 1,109 | 4,019 |
+
+The compact run matched all32 expected fact citations, all6 policy passages and all6 referral/reason outcomes. It used **47.8% fewer combined tokens**, including **65.2% fewer output tokens**. Reported mean end-to-end latency was5.874s versus3.229s in these individual runs; this is not a latency guarantee. Dollar prices remain unverified, so actual USD cost is null and token reduction is not presented as verified dollar savings or proof of the cheapest available model.
+
+The zero-call labelled-line parser extracted0/32 facts from the SAME prose cases; it still passes its original structured fixture suite. This shows the parser's format limitation, not a measured real-client benefit. Each live variant used one run per case on the same visible development set. A missing-value normalization fix and citation format change occurred between runs; correctness gains cannot be attributed to one isolated change. The initial two failures are preserved in the baseline.
+
+Evidence: [paired comparison and complete call ledger](eval/results/azure-token-baseline-comparison.json), [original live baseline](eval/results/azure-live-baseline/live-report.json), [compact live results](eval/results/azure-live-compact/live-report.json), [normal live response](eval/results/azure-live-compact/normal-response.json), [146-test log](eval/results/azure-live-unittest-results.txt). Development used15 actual requests in total: one flight qualification, six baseline cases, two targeted diagnostics, and six optimized cases; service-reported totals are9,612 input and5,931 output tokens. No raw provider response or `.env` value is logged; structured outputs and fixtures are synthetic.
+
+Readiness and offline checks make no live request:
 
 ```bash
 python -m poc.wayfarer_ai --mode azure --check-config
@@ -112,19 +125,20 @@ python -m eval.smoke_azure
 python -m unittest discover -v
 ```
 
-The updated local regression suite passes **118 tests**; evidence is in [the Azure test log](eval/results/azure-update-unittest-results.txt) and [offline HTTP smoke report](eval/results/azure-offline-smoke.json). The readiness check prints boolean presence/readiness only. The smoke uses a clearly labelled canned response through the real adapter's HTTP request/response code with `httpx.MockTransport`; it does not measure model extraction. The prose example is [azure-narrative.json](eval/fixtures/azure-narrative.json), schema1.1, one attempt, 1,200 completion tokens, default zero cost budget.
-
-Once a live request is specifically authorized and a reviewed positive `WAYFARER_AZURE_TOKEN_PRICE_CEILING_PER_M` and `WAYFARER_AZURE_PRICING_REFERENCE` are configured, the operator can run:
+The following commands make live requests and explicitly accept unverified USD cost under the user-approved policy. Attempt, time, page and token bounds remain enforced:
 
 ```bash
-python -m poc.wayfarer_ai --mode azure --allow-external \
-  --input eval/fixtures/azure-narrative.json \
-  --budget-usd <approved-budget> --max-output-tokens 1200
+python -m poc.wayfarer_ai --mode azure --allow-external --allow-unpriced \
+  --citation-handles --input eval/fixtures/azure-narrative.json \
+  --max-output-tokens 1200
+
+python -m eval.run_azure --live --allow-unpriced \
+  --wire-format citation-handles-v1 --output-dir eval/results/new-live-run
 ```
 
-`<approved-budget>` is a placeholder, not an approved amount. The original no-provider-call instruction and unresolved pricing are why no live test is represented as completed. Zero course prices are never treated as free usage. A pre-send reservation bounds each attempt against the configured ceiling, including allowance for cache writes; reported provider tokens remain distinct from local estimates. It is a conservative configured reservation, not proof of invoice pricing or a verified tokenizer bound. Timeouts retain uncertainty and are not blindly replayed.
+The batch runner refuses an existing output directory to prevent accidental paid repeats. Use a fresh directory only for a deliberate new run. CLI unpriced conversion issues one attempt. The batch runner caps each case at30s and2,000 completion tokens, including reasoning.
 
-Fixture requests/candidates retain schema1.0. Azure uses the explicit schema1.1 projection with `mode=azure`, observed token counts when available, `reservedCostUsd` and `billingUnknown`; actual `modelCostUsd` stays null. The model supplies cited facts only. Code supplies identity, units, versions and review flags, then validates citations and literal support. Unknown/missing/conflicting facts remain unverified. There is no fallback to fixture results on model failure. Person 2 review of the schema extension and full harness integration remain pending.
+Fixture schema1.0 and priced Azure schema1.1 remain unchanged. Explicit unpriced schema1.2 requires `spendPolicy=user_approved_unpriced`, a null USD cap/reservation and both provider opt-in flags; `pricingStatus=unverified` and `modelCostUsd=null` keep missing prices visible. Without this opt-in, the original reviewed-price/positive-budget gates remain. Prompt text and public full-citation contract stay the same between wire variants; each live report records the wire-format version separately. Person 2 ratification of the extension remains pending. See [Azure design](design/azure-provider-integration.md).
 
 ## Project map and handoff
 

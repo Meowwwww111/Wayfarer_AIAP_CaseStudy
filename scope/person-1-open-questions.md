@@ -33,3 +33,10 @@ API-04 validation/calculation, API-05 personal approval/export, audit logging an
 5. Report measured extraction, citations, referrals, failures/abstentions, latency, usage and costs independently. Reassess coverage and known gaps with Finance; synthetic runs do not establish client-standard fit.
 
 Until those conditions are met, P1-04 remains blocked; P1-05 can provide synthetic tooling but not real-data qualification; P1-06 remains partial. M3 is an intermediate synthetic demonstration and cannot be presented as M4 full scoped POC completion. No requested local test success removes these blockers.
+
+
+## Later synthetic provider progress
+
+The user subsequently supplied Azure connection configuration and authorized live synthetic baseline/tests without a USD cap. The configured endpoint/deployment successfully handled actual synthetic requests. One-pass compact citation generation matched the six visible prose cases and reduced reported tokens relative to the full-citation baseline. Prices remain unverified, and this does not identify the globally cheapest model. Earlier “no provider calls”/“adapter disabled” descriptions apply to the initial stage; the current implementation explicitly records approved unpriced1.2 mode.
+
+OPEN-004/005 remain unresolved for REAL client processing location, retention and passport-safe admission; OPEN-002/003/006/010 still require approved policy/HR authority, Finance labels and custodied real evaluation. Synthetic API success closes neither those client decisions nor actual Person 2 integration. See the live checkpoint and comparison report for exact evidence; the real archive remains unopened.

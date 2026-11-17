@@ -1,0 +1,45 @@
+{
+  "actualNewCalls": 2,
+  "diagnostics": [
+    {
+      "caseId": "missing",
+      "status": {
+        "statusCode": 200,
+        "errorCategory": null,
+        "errorParameter": null
+      },
+      "inputTokens": 614,
+      "outputTokens": 206,
+      "nullUncitedFields": [
+        "scheduledDeparture"
+      ],
+      "invalidFactChecks": [],
+      "shapeErrorTypes": [
+        "too_short"
+      ]
+    },
+    {
+      "caseId": "injection",
+      "status": {
+        "statusCode": 200,
+        "errorCategory": null,
+        "errorParameter": null
+      },
+      "inputTokens": 981,
+      "outputTokens": 1067,
+      "nullUncitedFields": [],
+      "invalidFactChecks": [
+        {
+          "field": "tripEndDate",
+          "errorTypes": [
+            "string_pattern_mismatch"
+          ]
+        }
+      ],
+      "shapeErrorTypes": [
+        "string_pattern_mismatch"
+      ]
+    }
+  ],
+  "rawResponses": "RAM only; never logged/saved"
+}

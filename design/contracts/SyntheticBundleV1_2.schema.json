@@ -1,0 +1,415 @@
+{
+  "$defs": {
+    "AzureUnpricedLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "maxAttempts": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Maxattempts",
+          "type": "integer"
+        },
+        "timeoutSeconds": {
+          "default": 5.0,
+          "exclusiveMinimum": 0,
+          "maximum": 30,
+          "title": "Timeoutseconds",
+          "type": "number"
+        },
+        "maxPages": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Maxpages",
+          "type": "integer"
+        },
+        "maxInputTokens": {
+          "default": 10000,
+          "maximum": 50000,
+          "minimum": 1,
+          "title": "Maxinputtokens",
+          "type": "integer"
+        },
+        "maxOutputTokens": {
+          "default": 10000,
+          "maximum": 50000,
+          "minimum": 1,
+          "title": "Maxoutputtokens",
+          "type": "integer"
+        },
+        "maxCostUsd": {
+          "default": null,
+          "title": "Maxcostusd",
+          "type": "null"
+        }
+      },
+      "title": "AzureUnpricedLimits",
+      "type": "object"
+    },
+    "EvidencePage": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSection"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "page",
+        "sections"
+      ],
+      "title": "EvidencePage",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "claimId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Claimid",
+          "type": "string"
+        },
+        "artifactId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Artifactid",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "documentType": {
+          "enum": [
+            "claim",
+            "manifest",
+            "rooming_list",
+            "boarding_pass",
+            "policy",
+            "hr"
+          ],
+          "title": "Documenttype",
+          "type": "string"
+        },
+        "origin": {
+          "const": "synthetic",
+          "default": "synthetic",
+          "title": "Origin",
+          "type": "string"
+        },
+        "attestationRef": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Attestationref",
+          "type": "string"
+        },
+        "validationState": {
+          "const": "permitted",
+          "default": "permitted",
+          "title": "Validationstate",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Pages",
+          "type": "array"
+        },
+        "policyId": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policyid"
+        },
+        "authorityRef": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorityref"
+        },
+        "policyStatus": {
+          "anyOf": [
+            {
+              "const": "approved",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policystatus"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "claimId",
+        "artifactId",
+        "version",
+        "digest",
+        "documentType",
+        "attestationRef",
+        "pages"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "EvidenceSection": {
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Section",
+          "type": "string"
+        },
+        "anchor": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Anchor",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "title": "Text",
+          "type": "string"
+        },
+        "readable": {
+          "default": true,
+          "title": "Readable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "section",
+        "anchor",
+        "text"
+      ],
+      "title": "EvidenceSection",
+      "type": "object"
+    },
+    "ExtractionRequestV1_2": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1.2",
+          "default": "1.2",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "contractVersion": {
+          "const": "WAYFARER-POC-SHARED-v0.1",
+          "default": "WAYFARER-POC-SHARED-v0.1",
+          "title": "Contractversion",
+          "type": "string"
+        },
+        "operationId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Operationid",
+          "type": "string"
+        },
+        "correlationId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Correlationid",
+          "type": "string"
+        },
+        "claimId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Claimid",
+          "type": "string"
+        },
+        "claimVersion": {
+          "minimum": 1,
+          "title": "Claimversion",
+          "type": "integer"
+        },
+        "evidenceRefs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "maxItems": 50,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "policyRefs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "maxItems": 20,
+          "title": "Policyrefs",
+          "type": "array"
+        },
+        "hrRefs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "maxItems": 20,
+          "title": "Hrrefs",
+          "type": "array"
+        },
+        "allowedFields": {
+          "items": {
+            "enum": [
+              "leaderRef",
+              "tourRef",
+              "tripStartDate",
+              "tripEndDate",
+              "scheduledDeparture",
+              "actualDeparture",
+              "timeZone",
+              "passengerCount",
+              "staffStatus",
+              "claimedAmount",
+              "currency"
+            ],
+            "type": "string"
+          },
+          "maxItems": 11,
+          "minItems": 1,
+          "title": "Allowedfields",
+          "type": "array"
+        },
+        "promptVersion": {
+          "const": "azure-extraction-prompt-v1",
+          "default": "azure-extraction-prompt-v1",
+          "title": "Promptversion",
+          "type": "string"
+        },
+        "configurationVersion": {
+          "const": "azure-synthetic-unpriced-v1",
+          "default": "azure-synthetic-unpriced-v1",
+          "title": "Configurationversion",
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/AzureUnpricedLimits"
+        },
+        "spendPolicy": {
+          "const": "user_approved_unpriced",
+          "title": "Spendpolicy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operationId",
+        "correlationId",
+        "claimId",
+        "claimVersion",
+        "evidenceRefs",
+        "allowedFields",
+        "spendPolicy"
+      ],
+      "title": "ExtractionRequestV1_2",
+      "type": "object"
+    },
+    "SyntheticArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/EvidenceReference"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/EvidencePage"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Pages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reference",
+        "pages"
+      ],
+      "title": "SyntheticArtifact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "dataClassification": {
+      "const": "synthetic",
+      "title": "Dataclassification",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/ExtractionRequestV1_2"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/SyntheticArtifact"
+      },
+      "maxItems": 90,
+      "title": "Artifacts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataClassification",
+    "request",
+    "artifacts"
+  ],
+  "title": "SyntheticBundleV1_2",
+  "type": "object"
+}

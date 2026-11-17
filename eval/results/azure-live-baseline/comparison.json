@@ -1,0 +1,28 @@
+{
+  "data": "Six exposed development cases, synthetic prose v1; no holdout/client qualification",
+  "parser": {
+    "correctFacts": 0,
+    "expectedFacts": 32,
+    "externalCalls": 0
+  },
+  "azure": {
+    "correctFacts": 20,
+    "expectedFacts": 32,
+    "failedCases": 2,
+    "calls": 6,
+    "modelTokenUsage": {
+      "knownInputTokens": 4505,
+      "knownOutputTokens": 3190,
+      "unknownInputCases": 0,
+      "unknownOutputCases": 0,
+      "unknownUsageCases": 0
+    }
+  },
+  "cost": "Azure USD price unverified; no cheapest-model claim. Parser has zero provider calls; embeddings, vector store and retries unused.",
+  "limitations": [
+    "Small visible development sample, one run per case.",
+    "Literal citation support is not semantic or monetary validation.",
+    "Configured deployment only; no comparison with other priced deployments.",
+    "Required approved client-data/Finance evaluation and Person 2 integration remain incomplete."
+  ]
+}

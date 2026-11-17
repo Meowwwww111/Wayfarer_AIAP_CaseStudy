@@ -181,3 +181,81 @@ Exact Azure-update files (preexisting modified fixture report excluded):
 - `poc/wayfarer_ai/azure_provider.py`
 - `poc/wayfarer_ai/contracts.py`
 - `poc/wayfarer_ai/evidence.py`
+
+
+## Authorized live baseline and lower-token implementation — 17 November 2026
+
+The user's later answer explicitly authorizes synthetic provider baseline/tests and states “there is no cap,” with a preference for the cheapest solution. This replaces the earlier provider-call/spend gate for this synthetic development work. It does not authorize real-client data, ZIP processing, passport extraction, another provider, deployment, payment or Accounting. No price was invented and `.env` was read only locally without display/modification.
+
+Implemented an explicit1.2 unpriced contract instead of inserting a fake high budget/rate. Required request `spendPolicy=user_approved_unpriced`, null maxCostUsd/reservedCostUsd, unverified pricing and actual usage make that choice visible. Both provider opt-ins are mandatory. Default priced1.1 and fixture1.0 remain intact; original eight schemas unchanged. One-attempt CLI conversion and all token/time/page limits remain. Twelve generated request/candidate/failure/bundle schemas now cover1.0/1.1/1.2; joint Person 2 ratification is still pending.
+
+Actual provider sequence and evidence:
+
+1. Live flight qualification succeeded:3 cited facts, scheduled23:55 and next-day actual00:40 separate;602 input/359 output tokens. `eval/results/azure-live-flight-smoke.json`.
+2. Full-citation baseline ran six synthetic PROSE cases once, without retries. It matched20/32 expected facts; missing and injection cases stopped safely with INVALID_SCHEMA.4505 input/3190 output tokens. Original responses/reports remain in `eval/results/azure-live-baseline/`, including failures in denominators.
+3. Two targeted diagnostics used2 further actual requests. Sanitized shape diagnostics identified uncited null absence and invalid copied citation metadata. Raw model content stayed only in temporary process memory and was never logged/saved. The same returned responses were revalidated locally after the absence fix, with no extra HTTP replay: missing became NeedsInformation, injection still failed citation shape. Summary and targeted-retest files describe the SAME2 calls and must not be double counted.
+4. Lower-token wire format uses short issued citation handles instead of model-copied long digests/coordinates. Code expands handles to exact issued citations before strict checks; unknown handles and non-null uncited facts remain invalid. Prompt text/public logical output stay unchanged, and wire version is recorded separately. An uncited null becomes MISSING information; a cited explicit unknown remains a null candidate/AMBIGUOUS.
+5. Compact live run used the EXACT SAME six-case inputs/dataset fingerprint, one call per case, no automatic retries. All32 expected facts/citations,6 policy passages and6 referral/reason outcomes matched, with zero failures.2910 input/1109 output tokens; combined4019 versus7695, a47.8% token reduction, output reduction65.2%. Mean observed latency3229.075ms versus5874.184ms for these individual runs, not a guarantee. `eval/results/azure-live-compact/` contains all validated outputs and input fixtures.
+
+Complete development ledger:15 actual calls (1+6+2+6),9612 input/5931 output tokens. Prices and USD charges remain unverified/null. No embeddings, vector database, runtime agents, model/provider substitution or automatic retries. The lowest-token working variant tested is compact citations; this is not proof of the cheapest available deployment. The zero-call parser was evaluated on the same prose and matched0/32 facts; its original structured fixtures still pass. No ROI/salary or client-standard claim is made.
+
+`eval/results/azure-token-baseline-comparison.json` records the paired comparison, all development calls, uncertainty and limitations. Both null normalization and wire projection changed before the optimized run, so correctness improvement is not isolated to one change. Cases are visible synthetic development data; no untouched holdout or real-client/Finance label is inferred. Original failures remain preserved. The optimized report records its as-run source fingerprints; subsequent counts-only provider diagnostics, error-accounting handling and corresponding tests changed four source/test files without changing the recorded requests. Final code is separately regression-verified.
+
+Fresh final local suite: `python -m unittest discover -v` =>146 tests passed,1.121s, no failures/errors/warnings, saved in `eval/results/azure-live-unittest-results.txt`. Coverage now includes opt-in unpriced version separation, partial usage limits, malformed upgrade inputs, uncited-null normalization, compact handles/fabrication/authority rejection, safe actual token recovery after rejected model replies and one-attempt defaults. Independent review replayed saved responses OFFLINE and reproduced the report metrics/ledger; no further live requests were made by reviewers.
+
+Current qualification: actual synthetic provider authentication/structured generation/extraction path works and is measured. P1-04's local synthetic integration path is verified; real-client processing location/retention/privacy approval and validated policies remain unresolved. P1-05/06 have actual synthetic model/evaluation evidence but cannot qualify client standards without Finance truth, permitted data, custody and Person 2 integration. The client archive and other workstream remain untouched. The initial offline-only status above is historical. The preexisting modified `eval/results/fixture-evaluation.json` remains outside this change.
+
+Publish the current code, synthetic fixtures/reports and docs on the existing AI-Processing-part branch under the earlier Git authorization. Preserve all prior baseline artifacts and the unrelated fixture-report modification; do not stage credentials or bundles. Next permitted work is Person 2 contract/harness review and approved policy/Finance/sample decisions, not another broad provider sweep.
+
+Exact live-baseline/optimization update paths (preexisting modified fixture report excluded):
+
+- `.env.example`
+- `README.md`
+- `design/azure-provider-integration.md`
+- `design/contracts/ExtractionCandidateV1_2.schema.json`
+- `design/contracts/ExtractionFailureV1_2.schema.json`
+- `design/contracts/ExtractionRequestV1_2.schema.json`
+- `design/contracts/SyntheticBundleV1_2.schema.json`
+- `design/person-2-integration.md`
+- `eval/prose_cases.py`
+- `eval/results/azure-live-baseline/comparison.json`
+- `eval/results/azure-live-baseline/conflicting-response.json`
+- `eval/results/azure-live-baseline/injection-response.json`
+- `eval/results/azure-live-baseline/input-cases.json`
+- `eval/results/azure-live-baseline/live-report.json`
+- `eval/results/azure-live-baseline/missing-response.json`
+- `eval/results/azure-live-baseline/normal-response.json`
+- `eval/results/azure-live-baseline/parser-report.json`
+- `eval/results/azure-live-baseline/scheduled-actual-response.json`
+- `eval/results/azure-live-baseline/unknown-response.json`
+- `eval/results/azure-live-code-verification.json`
+- `eval/results/azure-live-compact/comparison.json`
+- `eval/results/azure-live-compact/conflicting-response.json`
+- `eval/results/azure-live-compact/injection-response.json`
+- `eval/results/azure-live-compact/input-cases.json`
+- `eval/results/azure-live-compact/live-report.json`
+- `eval/results/azure-live-compact/missing-response.json`
+- `eval/results/azure-live-compact/normal-response.json`
+- `eval/results/azure-live-compact/parser-report.json`
+- `eval/results/azure-live-compact/scheduled-actual-response.json`
+- `eval/results/azure-live-compact/unknown-response.json`
+- `eval/results/azure-live-diagnostic-summary.json`
+- `eval/results/azure-live-flight-smoke.json`
+- `eval/results/azure-live-targeted-retests.json`
+- `eval/results/azure-live-unittest-results.txt`
+- `eval/results/azure-token-baseline-comparison.json`
+- `eval/run.py`
+- `eval/run_azure.py`
+- `eval/tests/test_azure_cli.py`
+- `eval/tests/test_azure_contracts.py`
+- `eval/tests/test_azure_pipeline.py`
+- `eval/tests/test_azure_provider.py`
+- `eval/tests/test_eval.py`
+- `poc/person-1-checkpoint.md`
+- `poc/wayfarer_ai/__main__.py`
+- `poc/wayfarer_ai/azure_pipeline.py`
+- `poc/wayfarer_ai/azure_provider.py`
+- `poc/wayfarer_ai/contracts.py`
+- `poc/wayfarer_ai/evidence.py`
+- `scope/person-1-open-questions.md`
+- `scope/person-1-traceability.md`

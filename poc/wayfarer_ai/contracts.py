@@ -314,20 +314,60 @@ class SyntheticBundleV1_1(SyntheticBundle):
     request: ExtractionRequestV1_1
 
 
-def _request_model(value: object) -> type[ExtractionRequestV1] | type[ExtractionRequestV1_1]:
+AZURE_UNPRICED_SCHEMA_VERSION = "1.2"
+AZURE_UNPRICED_CONFIGURATION_VERSION = "azure-synthetic-unpriced-v1"
+
+
+class AzureUnpricedLimits(Limits):
+    maxAttempts: Annotated[int, Field(ge=1, le=3)] = 1
+    maxCostUsd: None = None
+
+
+class ExtractionRequestV1_2(ExtractionRequestV1_1):
+    schemaVersion: Literal["1.2"] = AZURE_UNPRICED_SCHEMA_VERSION
+    configurationVersion: Literal["azure-synthetic-unpriced-v1"] = AZURE_UNPRICED_CONFIGURATION_VERSION
+    limits: AzureUnpricedLimits = Field(default_factory=AzureUnpricedLimits)
+    spendPolicy: Literal["user_approved_unpriced"]
+
+
+class AzureUnpricedUsage(AzureUsage):
+    reservedCostUsd: None = None
+    spendPolicy: Literal["user_approved_unpriced"] = "user_approved_unpriced"
+    pricingStatus: Literal["unverified"] = "unverified"
+
+
+class ExtractionCandidateV1_2(ExtractionCandidateV1_1):
+    schemaVersion: Literal["1.2"] = AZURE_UNPRICED_SCHEMA_VERSION
+    configurationVersion: Literal["azure-synthetic-unpriced-v1"] = AZURE_UNPRICED_CONFIGURATION_VERSION
+    usage: AzureUnpricedUsage = Field(default_factory=AzureUnpricedUsage)
+
+
+class ExtractionFailureV1_2(ExtractionFailureV1_1):
+    schemaVersion: Literal["1.2"] = AZURE_UNPRICED_SCHEMA_VERSION
+    configurationVersion: Literal["azure-synthetic-unpriced-v1"] = AZURE_UNPRICED_CONFIGURATION_VERSION
+    usage: AzureUnpricedUsage = Field(default_factory=AzureUnpricedUsage)
+
+
+class SyntheticBundleV1_2(SyntheticBundleV1_1):
+    request: ExtractionRequestV1_2
+
+
+def _request_model(value: object) -> type[ExtractionRequestV1] | type[ExtractionRequestV1_1] | type[ExtractionRequestV1_2]:
     version = value.get("schemaVersion", SCHEMA_VERSION) if isinstance(value, dict) else SCHEMA_VERSION
     if version == SCHEMA_VERSION:
         return ExtractionRequestV1
     if version == AZURE_SCHEMA_VERSION:
         return ExtractionRequestV1_1
+    if version == AZURE_UNPRICED_SCHEMA_VERSION:
+        return ExtractionRequestV1_2
     raise BoundaryError("UNSUPPORTED_VERSION")
 
 
-def validate_request(value: object) -> ExtractionRequestV1 | ExtractionRequestV1_1:
+def validate_request(value: object) -> ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2:
     """Select a supported projection and revalidate mutable in-process models."""
     instance_type = type(value) if isinstance(value, BaseModel) else None
     if instance_type is not None:
-        if instance_type not in (ExtractionRequestV1, ExtractionRequestV1_1):
+        if instance_type not in (ExtractionRequestV1, ExtractionRequestV1_1, ExtractionRequestV1_2):
             raise BoundaryError("INVALID_SCHEMA")
         value = value.model_dump(warnings=False)
     model = _request_model(value)
@@ -337,18 +377,20 @@ def validate_request(value: object) -> ExtractionRequestV1 | ExtractionRequestV1
     return model.model_validate(parsed.model_dump(warnings=False))
 
 
-def validate_bundle(value: object) -> SyntheticBundle | SyntheticBundleV1_1:
+def validate_bundle(value: object) -> SyntheticBundle | SyntheticBundleV1_1 | SyntheticBundleV1_2:
     """Admit only versioned synthetic bundles; never infer a real intake path."""
     instance_type = type(value) if isinstance(value, BaseModel) else None
     if instance_type is not None:
         expected_request = {SyntheticBundle: ExtractionRequestV1,
-                            SyntheticBundleV1_1: ExtractionRequestV1_1}.get(instance_type)
+                            SyntheticBundleV1_1: ExtractionRequestV1_1,
+                            SyntheticBundleV1_2: ExtractionRequestV1_2}.get(instance_type)
         if expected_request is None or type(value.request) is not expected_request:
             raise BoundaryError("INVALID_SCHEMA")
         value = value.model_dump(warnings=False)
     request = value.get("request") if isinstance(value, dict) else None
     request_model = _request_model(request)
-    model = SyntheticBundleV1_1 if request_model is ExtractionRequestV1_1 else SyntheticBundle
+    model = {ExtractionRequestV1: SyntheticBundle, ExtractionRequestV1_1: SyntheticBundleV1_1,
+             ExtractionRequestV1_2: SyntheticBundleV1_2}[request_model]
     if instance_type is not None and instance_type is not model:
         raise BoundaryError("INVALID_SCHEMA")
     parsed = model.model_validate(value)

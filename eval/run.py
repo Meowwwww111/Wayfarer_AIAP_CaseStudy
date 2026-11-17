@@ -1,4 +1,4 @@
-"""Offline development evaluation. Fixture measurements are not model accuracy."""
+"""Synthetic development evaluation for explicit fixture or configured Azure processors."""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +27,7 @@ def _safe_error_code(result):
 def _safe_usage(result):
     usage = result.get("usage", {})
     return {name: value if type(value := usage.get(name)) is int and value >= 0 else None
-            for name in ("attempts", "retries", "pagesRead", "inputTokensEstimated", "outputTokensEstimated", "externalCalls")}
+            for name in ("attempts", "retries", "pagesRead", "inputTokensEstimated", "outputTokensEstimated", "externalCalls", "modelInputTokens", "modelOutputTokens")}
 
 
 def _canonical(value):
@@ -66,10 +66,10 @@ def _issues_key(issues):
 
 
 def _citation_resolver(bundle):
-    from poc.wayfarer_ai.contracts import ExtractionRequestV1, SyntheticBundle
+    from poc.wayfarer_ai.contracts import validate_bundle, validate_request
     from poc.wayfarer_ai.evidence import EvidenceBroker
-    request = ExtractionRequestV1.model_validate(bundle["request"])
-    broker = EvidenceBroker(SyntheticBundle.model_validate(bundle))
+    request = validate_request(bundle["request"])
+    broker = EvidenceBroker(validate_bundle(bundle))
 
     def resolves(citation):
         from poc.wayfarer_ai.contracts import Citation
@@ -81,13 +81,17 @@ def _citation_resolver(bundle):
     return resolves
 
 
-def evaluate(cases, processor=None):
+def evaluate(cases, processor=None, *, mode="fixture"):
     """Evaluate every labelled case, preserving failed cases in denominators.
 
     Tests inject processors to exercise evaluator behavior. Production evaluation
     uses the real fixture pipeline. No labels are passed into that pipeline.
     """
+    if mode not in ("fixture", "azure"):
+        raise ValueError("UNSUPPORTED_EVALUATION_MODE")
     if processor is None:
+        if mode != "fixture":
+            raise ValueError("EXPLICIT_AZURE_PROCESSOR_REQUIRED")
         from poc.wayfarer_ai.pipeline import process_bundle
         processor = process_bundle
     totals = Counter()
@@ -152,11 +156,32 @@ def evaluate(cases, processor=None):
         case_results.append(row)
     def ratio(numerator, denominator):
         return numerator / denominator if denominator else None
-    models = {"extractorVersion": "fixture-extractor-v1", "mode": "fixture", "actualProvider": "disabled", "modelEvaluation": "not run"}
+    models = ({"extractorVersion": "fixture-extractor-v1", "mode": "fixture", "actualProvider": "disabled", "modelEvaluation": "not run"}
+              if mode == "fixture" else
+              {"extractorVersion": "azure-extractor-v1", "mode": "azure", "actualProvider": "configured", "modelEvaluation": "live-synthetic"})
     configuration = [{name: case["bundle"]["request"][name] for name in ("schemaVersion", "contractVersion", "promptVersion", "configurationVersion", "limits")} for case in cases]
+    cost = {"externalCalls": sum(row["usage"].get("externalCalls") or 0 for row in case_results), "externalProviderSpendUsd": "0", "actualModelCostUsd": None, "modelTokenUsage": None, "prices": "unknown/unverified; no paid calls", "otherCosts": {"setup": "unmeasured", "infrastructure": "unmeasured", "storage": "unmeasured", "support": "unmeasured", "maintenance": "unmeasured", "humanReview": "unmeasured"}}
+    limitations = ["All cases are exposed development fixtures; no untouched holdout or statistical acceptance threshold.", "Deterministic labelled field parsing is a mock extraction adapter, not an actual model.", "Null labels count as correctly represented unknowns and remain separately counted as abstentions.", "Failures retain expected facts, citations, policy passages and referral cases in denominators.", "Real provider and client-data evaluation remain blocked by OPEN-004/005/006 and policy/Finance ground truth."]
+    if mode == "azure":
+        usage_rows = [row["usage"] for row in case_results]
+        user_approved_unpriced = bool(cases) and all(case["bundle"]["request"].get("schemaVersion") == "1.2" and case["bundle"]["request"].get("spendPolicy") == "user_approved_unpriced" for case in cases)
+        cost.update(
+            externalProviderSpendUsd=None,
+            modelTokenUsage={
+                "knownInputTokens": sum(row["modelInputTokens"] or 0 for row in usage_rows),
+                "knownOutputTokens": sum(row["modelOutputTokens"] or 0 for row in usage_rows),
+                "unknownInputCases": sum(row["modelInputTokens"] is None for row in usage_rows),
+                "unknownOutputCases": sum(row["modelOutputTokens"] is None for row in usage_rows),
+                "unknownUsageCases": sum(row["modelInputTokens"] is None or row["modelOutputTokens"] is None for row in usage_rows),
+            },
+            unknownExternalCallCases=sum(row["externalCalls"] is None for row in usage_rows),
+            prices="unverified; user-approved unpriced synthetic calls with no user dollar ceiling" if user_approved_unpriced else "unverified; monetary spend is unknown",
+            spendPolicy="user_approved_unpriced" if user_approved_unpriced else "request_enforced",
+        )
+        limitations = ["Live configured Azure chat calls cover exposed synthetic development cases only; no client acceptance or untouched holdout.", "Usage counters report only known provider token counts; unknown case counts remain explicit and dollar spend is unverified.", "Null labels count as correctly represented unknowns and remain separately counted as abstentions.", "Failures retain expected facts, citations, policy passages and referral cases in denominators.", "Real client-data evaluation remains blocked by the approved data/passport/retention boundary and Finance-confirmed policies and ground truth."]
     return {
-        "reportVersion": REPORT_VERSION, "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
-        "measurementKind": "Deterministic fixture adapter and boundary checks; not measured model extraction performance or client acceptance",
+        "reportVersion": REPORT_VERSION if mode == "fixture" else "azure-synthetic-evaluation-v1", "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
+        "measurementKind": "Deterministic fixture adapter and boundary checks; not measured model extraction performance or client acceptance" if mode == "fixture" else "Actual configured Azure chat live synthetic extraction and boundary checks; not client acceptance",
         "dataset": {"version": "synthetic-development-v1", "classification": "synthetic", "split": "development", "caseCount": len(cases), "caseFamilies": sorted({case["family"] for case in cases}), "heldOutCaseCount": 0, "fingerprint": _fingerprint(cases), "labelAuthority": "Developer-authored synthetic truth; no Finance/client ground truth"},
         "configuration": dict(models, fingerprint=_fingerprint(configuration), promptVersions=sorted({row["promptVersion"] for row in configuration}), configurationVersions=sorted({row["configurationVersion"] for row in configuration})),
         "metrics": {
@@ -165,10 +190,10 @@ def evaluate(cases, processor=None):
             "citations": {key: totals[key] for key in ("expectedFactCitations", "correctExpectedFactCitations", "emittedFactCitations", "resolvedEmittedCitations", "correctEmittedFactCitations")} | {"expectedCitationRecall": ratio(totals["correctExpectedFactCitations"], totals["expectedFactCitations"]), "emittedCitationPrecision": ratio(totals["correctEmittedFactCitations"], totals["emittedFactCitations"])},
             "policyRetrieval": {"expectedPassages": totals["expectedPolicyPassages"], "correctPassages": totals["correctPolicyPassages"], "recall": ratio(totals["correctPolicyPassages"], totals["expectedPolicyPassages"])},
             "referral": {"denominator": len(cases), "correctCases": totals["correctReferralCases"], "accuracyIncludingFailures": ratio(totals["correctReferralCases"], len(cases)), "confusion": {key: confusion[key] for key in ("truePositive", "trueNegative", "falsePositive", "falseNegative", "failedUnclassified")}},
-            "latency": {"unit": "milliseconds", "scope": "local fixture processing; no provider latency", "sampleCount": len(latencies), "mean": round(statistics.mean(latencies), 3) if latencies else None, "max": round(max(latencies), 3) if latencies else None},
+            "latency": {"unit": "milliseconds", "scope": "local fixture processing; no provider latency" if mode == "fixture" else "provider HTTP calls plus validation; end-to-end processor wall time", "sampleCount": len(latencies), "mean": round(statistics.mean(latencies), 3) if latencies else None, "max": round(max(latencies), 3) if latencies else None},
         },
-        "cost": {"externalCalls": sum(row["usage"].get("externalCalls") or 0 for row in case_results), "externalProviderSpendUsd": "0", "actualModelCostUsd": None, "modelTokenUsage": None, "prices": "unknown/unverified; no paid calls", "otherCosts": {"setup": "unmeasured", "infrastructure": "unmeasured", "storage": "unmeasured", "support": "unmeasured", "maintenance": "unmeasured", "humanReview": "unmeasured"}},
-        "limitations": ["All cases are exposed development fixtures; no untouched holdout or statistical acceptance threshold.", "Deterministic labelled field parsing is a mock extraction adapter, not an actual model.", "Null labels count as correctly represented unknowns and remain separately counted as abstentions.", "Failures retain expected facts, citations, policy passages and referral cases in denominators.", "Real provider and client-data evaluation remain blocked by OPEN-004/005/006 and policy/Finance ground truth."],
+        "cost": cost,
+        "limitations": limitations,
         "cases": case_results,
     }
 

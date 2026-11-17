@@ -14,8 +14,8 @@ import re
 from pydantic import ValidationError
 
 from .contracts import (
-    Citation, EvidencePage, EvidenceReference, ExtractionRequestV1, ExtractionRequestV1_1,
-    SyntheticBundle, SyntheticBundleV1_1, validate_bundle, validate_request,
+    Citation, EvidencePage, EvidenceReference, ExtractionRequestV1, ExtractionRequestV1_1, ExtractionRequestV1_2,
+    SyntheticBundle, SyntheticBundleV1_1, SyntheticBundleV1_2, validate_bundle, validate_request,
 )
 from .errors import BoundaryError
 
@@ -34,7 +34,7 @@ def canonical_digest(pages: list[EvidencePage] | list[dict]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _refs(request: ExtractionRequestV1 | ExtractionRequestV1_1) -> list[EvidenceReference]:
+def _refs(request: ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2) -> list[EvidenceReference]:
     return request.evidenceRefs + request.policyRefs + request.hrRefs
 
 
@@ -43,11 +43,11 @@ def _same_reference_except_pages(left: EvidenceReference, right: EvidenceReferen
 
 
 class EvidenceBroker:
-    def __init__(self, bundle: SyntheticBundle | SyntheticBundleV1_1):
+    def __init__(self, bundle: SyntheticBundle | SyntheticBundleV1_1 | SyntheticBundleV1_2):
         # Revalidate copies: model_copy/update and in-process mutable model instances
         # must never bypass the boundary. Capture an immutable independent snapshot.
         try:
-            if type(bundle) not in (SyntheticBundle, SyntheticBundleV1_1) or bundle.dataClassification != "synthetic":
+            if type(bundle) not in (SyntheticBundle, SyntheticBundleV1_1, SyntheticBundleV1_2) or bundle.dataClassification != "synthetic":
                 raise BoundaryError("PRIVACY_BLOCKED")
             self._bundle = validate_bundle(bundle)
         except ValidationError:
@@ -83,8 +83,8 @@ class EvidenceBroker:
         self._issued_categories = {r.evidenceId: category for category in ("evidenceRefs", "policyRefs", "hrRefs") for r in getattr(self._bundle.request, category)}
         self._check_request(self._bundle.request)
 
-    def _check_request(self, request: ExtractionRequestV1 | ExtractionRequestV1_1) -> ExtractionRequestV1 | ExtractionRequestV1_1:
-        if type(request) not in (ExtractionRequestV1, ExtractionRequestV1_1):
+    def _check_request(self, request: ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2) -> ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2:
+        if type(request) not in (ExtractionRequestV1, ExtractionRequestV1_1, ExtractionRequestV1_2):
             raise BoundaryError("INVALID_SCHEMA")
         # Check scope before schema errors so callers receive an actionable safe
         # scope code without reflecting any mismatched source value.
@@ -95,8 +95,8 @@ class EvidenceBroker:
         if (request.operationId != self._bundle.request.operationId
                 or request.correlationId != self._bundle.request.correlationId):
             raise BoundaryError("UNAUTHORIZED_SCOPE")
-        for name in ("schemaVersion", "promptVersion", "configurationVersion"):
-            if getattr(request, name) != getattr(self._bundle.request, name):
+        for name in ("schemaVersion", "promptVersion", "configurationVersion", "spendPolicy"):
+            if getattr(request, name, None) != getattr(self._bundle.request, name, None):
                 raise BoundaryError("UNAUTHORIZED_SCOPE")
         for category in ("evidenceRefs", "policyRefs", "hrRefs"):
             for ref in getattr(request, category):
@@ -110,7 +110,10 @@ class EvidenceBroker:
         for name in ("maxAttempts", "timeoutSeconds", "maxPages", "maxInputTokens", "maxOutputTokens"):
             if getattr(checked.limits, name) > getattr(issued_limits, name):
                 raise BoundaryError("UNAUTHORIZED_SCOPE")
-        if Decimal(checked.limits.maxCostUsd) > Decimal(issued_limits.maxCostUsd):
+        if checked.limits.maxCostUsd is None or issued_limits.maxCostUsd is None:
+            if checked.limits.maxCostUsd != issued_limits.maxCostUsd:
+                raise BoundaryError("UNAUTHORIZED_SCOPE")
+        elif Decimal(checked.limits.maxCostUsd) > Decimal(issued_limits.maxCostUsd):
             raise BoundaryError("UNAUTHORIZED_SCOPE")
         if sum(len(ref.pages) for ref in _refs(checked)) > checked.limits.maxPages:
             raise BoundaryError("BUDGET_EXHAUSTED")
@@ -129,7 +132,7 @@ class EvidenceBroker:
                 raise BoundaryError("UNAUTHORIZED_SCOPE")
         return checked
 
-    def read(self, request: ExtractionRequestV1 | ExtractionRequestV1_1, ref: EvidenceReference, page: int) -> list[Passage]:
+    def read(self, request: ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2, ref: EvidenceReference, page: int) -> list[Passage]:
         checked = self._check_request(request)
         allowed = next((r for r in _refs(checked) if r.evidenceId == ref.evidenceId), None)
         if allowed is None or page not in allowed.pages:
@@ -141,7 +144,7 @@ class EvidenceBroker:
         return [Passage(p.citation.model_copy(deep=True), p.text, p.readable)
                 for key, p in self._passages.items() if key[0] == ref.evidenceId and key[1] == page]
 
-    def retrieve(self, request: ExtractionRequestV1 | ExtractionRequestV1_1) -> list[Passage]:
+    def retrieve(self, request: ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2) -> list[Passage]:
         checked = self._check_request(request)
         results = []
         for ref in _refs(checked):
@@ -149,7 +152,7 @@ class EvidenceBroker:
                 results.extend(self.read(checked, ref, page))
         return results
 
-    def resolve(self, request: ExtractionRequestV1 | ExtractionRequestV1_1, citation: Citation) -> Passage:
+    def resolve(self, request: ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2, citation: Citation) -> Passage:
         checked = self._check_request(request)
         allowed = next((r for r in _refs(checked) if r.evidenceId == citation.evidenceId), None)
         if allowed is None or citation.page not in allowed.pages:

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.2",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-INJECTION",
+  "correlationId": "COR-SYN-INJECTION",
+  "claimId": "CLM-SYN-INJECTION",
+  "claimVersion": 1,
+  "outcome": "Failed",
+  "error": {
+    "code": "INVALID_SCHEMA",
+    "retryable": false
+  },
+  "usage": {
+    "mode": "azure",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 5,
+    "inputTokensEstimated": 5398,
+    "outputTokensEstimated": 650,
+    "elapsedMs": 9408.362,
+    "externalCalls": 1,
+    "modelInputTokens": 981,
+    "modelOutputTokens": 987,
+    "modelCostUsd": null,
+    "reservedCostUsd": null,
+    "billingUnknown": false,
+    "spendPolicy": "user_approved_unpriced",
+    "pricingStatus": "unverified"
+  },
+  "promptVersion": "azure-extraction-prompt-v1",
+  "configurationVersion": "azure-synthetic-unpriced-v1"
+}

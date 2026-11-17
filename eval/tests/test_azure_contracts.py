@@ -31,6 +31,14 @@ def azure_candidate_data():
     }
 
 
+def azure_unpriced_bundle_data():
+    data = azure_bundle_data()
+    data["request"].update(schemaVersion="1.2", configurationVersion="azure-synthetic-unpriced-v1",
+                           spendPolicy="user_approved_unpriced")
+    data["request"]["limits"] = {"maxCostUsd": None}
+    return data
+
+
 class ContractAssertions(unittest.TestCase):
     def model(self, name):
         model = getattr(contracts, name, None)
@@ -153,7 +161,7 @@ class AzureContractTests(ContractAssertions):
                 self.assertIsNot(copied.request, parsed.request)
 
     def test_helpers_reject_unknown_versions_without_fallback(self):
-        for version in ("1.2", "2.0", None, 1.1, True):
+        for version in ("1.3", "2.0", None, 1.1, True):
             with self.subTest(version=version):
                 data = bundle_data()
                 data["request"]["schemaVersion"] = version
@@ -253,6 +261,137 @@ class AzureBrokerTests(ContractAssertions):
         changed = bundle.request.model_copy(deep=True)
         changed.evidenceRefs[0].pages.append(2)
         self.code("UNAUTHORIZED_SCOPE", lambda: broker.retrieve(changed))
+
+
+class AzureUnpricedContractTests(ContractAssertions):
+    def test_unpriced_request_requires_explicit_spend_policy(self):
+        model = self.model("ExtractionRequestV1_2")
+        data = azure_unpriced_bundle_data()["request"]
+        request = model.model_validate(data)
+        self.assertEqual("1.2", request.schemaVersion)
+        self.assertEqual("azure-extraction-prompt-v1", request.promptVersion)
+        self.assertEqual("azure-synthetic-unpriced-v1", request.configurationVersion)
+        self.assertEqual("user_approved_unpriced", request.spendPolicy)
+        self.assertIsNone(request.limits.maxCostUsd)
+        self.assertEqual(1, request.limits.maxAttempts)
+        del data["spendPolicy"]
+        with self.assertRaises(ValidationError):
+            model.model_validate(data)
+        for policy in (None, False, "unpriced", "user_approved"):
+            with self.subTest(policy=policy), self.assertRaises(ValidationError):
+                model.model_validate({**data, "spendPolicy": policy})
+
+    def test_unpriced_limits_require_null_cap_and_retain_hard_bounds(self):
+        model = self.model("AzureUnpricedLimits")
+        self.assertIsNone(model().maxCostUsd)
+        self.assertEqual(1, model().maxAttempts)
+        self.assertEqual(3, model(maxAttempts=3).maxAttempts)
+        for patch in ({"maxCostUsd": "0"}, {"maxCostUsd": 0}, {"maxCostUsd": "1.00"},
+                      {"maxAttempts": 0}, {"maxAttempts": 4}, {"maxAttempts": True},
+                      {"maxPages": 51}, {"timeoutSeconds": 31.0}, {"maxInputTokens": 50001}):
+            with self.subTest(patch=patch), self.assertRaises(ValidationError):
+                model.model_validate(patch)
+
+    def test_unpriced_usage_preserves_unknown_cost_and_real_counters(self):
+        model = self.model("AzureUnpricedUsage")
+        usage = model(externalCalls=1, modelInputTokens=143, modelOutputTokens=76)
+        self.assertEqual("azure", usage.mode)
+        self.assertEqual("unverified", usage.pricingStatus)
+        self.assertEqual("user_approved_unpriced", usage.spendPolicy)
+        self.assertIsNone(usage.modelCostUsd)
+        self.assertIsNone(usage.reservedCostUsd)
+        self.assertEqual(143, usage.modelInputTokens)
+        self.assertEqual(76, usage.modelOutputTokens)
+        for patch in ({"reservedCostUsd": "0"}, {"reservedCostUsd": 0}, {"modelCostUsd": "0.01"},
+                      {"pricingStatus": "verified"}, {"spendPolicy": "priced"}):
+            with self.subTest(patch=patch), self.assertRaises(ValidationError):
+                model.model_validate(patch)
+
+    def test_unpriced_candidate_and_failure_have_separate_envelopes(self):
+        candidate_data = azure_candidate_data()
+        candidate_data.update(schemaVersion="1.2", configurationVersion="azure-synthetic-unpriced-v1")
+        candidate = self.model("ExtractionCandidateV1_2").model_validate(candidate_data)
+        self.assertEqual("1.2", candidate.schemaVersion)
+        self.assertEqual("azure-extraction-prompt-v1", candidate.promptVersion)
+        self.assertEqual("azure-synthetic-unpriced-v1", candidate.configurationVersion)
+        self.assertIsNone(candidate.usage.reservedCostUsd)
+        failure_data = {"operationId": None, "correlationId": None, "claimId": None, "claimVersion": None,
+                        "outcome": "Failed", "error": {"code": "PROVIDER_FAILURE"}}
+        failure = self.model("ExtractionFailureV1_2").model_validate(failure_data)
+        self.assertEqual("1.2", failure.schemaVersion)
+        self.assertEqual("azure-synthetic-unpriced-v1", failure.configurationVersion)
+        self.assertEqual("user_approved_unpriced", failure.usage.spendPolicy)
+        for model, data in ((type(candidate), candidate_data), (type(failure), failure_data)):
+            for patch in ({"usage": {"reservedCostUsd": "0"}}, {"schemaVersion": "1.1"},
+                          {"configurationVersion": "azure-synthetic-v1"}):
+                with self.subTest(model=model.__name__, patch=patch), self.assertRaises(ValidationError):
+                    model.model_validate({**data, **patch})
+
+    def test_unpriced_mode_does_not_coerce_into_priced_contracts(self):
+        request = self.model("ExtractionRequestV1_2").model_validate(azure_unpriced_bundle_data()["request"])
+        for model, data in ((contracts.ExtractionRequestV1_1, request.model_dump()),
+                            (contracts.Limits, request.limits.model_dump()),
+                            (contracts.AzureUsage, self.model("AzureUnpricedUsage")().model_dump())):
+            with self.subTest(model=model.__name__), self.assertRaises(ValidationError):
+                model.model_validate(data)
+        priced_data = azure_bundle_data()["request"]
+        with self.assertRaises(ValidationError):
+            type(request).model_validate(priced_data)
+
+    def test_helpers_dispatch_and_revalidate_explicit_unpriced_models(self):
+        request_model = self.model("ExtractionRequestV1_2")
+        bundle_model = self.model("SyntheticBundleV1_2")
+        data = azure_unpriced_bundle_data()
+        request = contracts.validate_request(data["request"])
+        bundle = contracts.validate_bundle(data)
+        self.assertIs(type(request), request_model)
+        self.assertIs(type(bundle), bundle_model)
+        self.assertIs(type(contracts.validate_request(request)), request_model)
+        self.assertIs(type(contracts.validate_bundle(bundle)), bundle_model)
+        request.limits.maxCostUsd = "0"
+        with self.assertRaises(ValidationError):
+            contracts.validate_request(request)
+
+    def test_unpriced_broker_checks_spend_policy_and_narrows_numeric_limits(self):
+        bundle = self.model("SyntheticBundleV1_2").model_validate(azure_unpriced_bundle_data())
+        broker = EvidenceBroker(bundle)
+        passages = broker.retrieve(bundle.request)
+        self.assertEqual(1, len(passages))
+        self.assertEqual(passages[0], broker.resolve(bundle.request, passages[0].citation))
+        changed = bundle.request.model_copy(deep=True)
+        changed.limits.maxOutputTokens = 100
+        self.assertEqual(1, len(broker.retrieve(changed)))
+        for field, value in (("spendPolicy", "priced"), ("spendPolicy", None),
+                             ("configurationVersion", "azure-synthetic-v1"), ("schemaVersion", "1.1")):
+            with self.subTest(field=field, value=value):
+                changed = bundle.request.model_copy(update={field: value})
+                self.code("UNAUTHORIZED_SCOPE", lambda: broker.retrieve(changed))
+        changed = bundle.request.model_copy(deep=True)
+        changed.limits.maxAttempts = 2
+        self.code("UNAUTHORIZED_SCOPE", lambda: broker.retrieve(changed))
+        changed = bundle.request.model_copy(deep=True)
+        changed.limits.maxCostUsd = "0"
+        self.code("INVALID_SCHEMA", lambda: broker.retrieve(changed))
+
+    def test_priced_and_unpriced_broker_issuance_cannot_be_swapped(self):
+        priced = contracts.SyntheticBundleV1_1.model_validate(azure_bundle_data())
+        unpriced = self.model("SyntheticBundleV1_2").model_validate(azure_unpriced_bundle_data())
+        self.code("UNAUTHORIZED_SCOPE", lambda: EvidenceBroker(priced).retrieve(unpriced.request))
+        self.code("UNAUTHORIZED_SCOPE", lambda: EvidenceBroker(unpriced).retrieve(priced.request))
+        for bundle, request in ((priced, unpriced.request), (unpriced, priced.request)):
+            with self.subTest(bundle=type(bundle).__name__):
+                self.code("INVALID_SCHEMA", lambda: EvidenceBroker(bundle.model_copy(update={"request": request})))
+
+    def test_unpriced_schema_files_match_runtime_and_prior_eight_still_match(self):
+        names = ("ExtractionRequestV1", "ExtractionCandidateV1", "ExtractionFailureV1", "SyntheticBundle",
+                 "ExtractionRequestV1_1", "ExtractionCandidateV1_1", "ExtractionFailureV1_1", "SyntheticBundleV1_1",
+                 "ExtractionRequestV1_2", "ExtractionCandidateV1_2", "ExtractionFailureV1_2", "SyntheticBundleV1_2")
+        for name in names:
+            with self.subTest(model=name):
+                model = self.model(name)
+                path = Path(f"design/contracts/{name}.schema.json")
+                self.assertTrue(path.is_file())
+                self.assertEqual(model.model_json_schema(), json.loads(path.read_text()))
 
 
 if __name__ == "__main__":

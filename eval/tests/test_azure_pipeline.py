@@ -183,3 +183,106 @@ class AzureAccountingRegressions(unittest.TestCase):
         self.assertEqual(result['usage']['externalCalls'], 1)
         self.assertEqual(result['usage']['modelInputTokens'], 300)
         self.assertGreater(Decimal(result['usage']['reservedCostUsd']), 0)
+
+
+class UserApprovedUnpricedTests(unittest.TestCase):
+    def unpriced_case(self):
+        case = azure_case('scheduled-actual')
+        case['bundle']['request'].update(schemaVersion='1.2', configurationVersion='azure-synthetic-unpriced-v1', spendPolicy='user_approved_unpriced')
+        case['bundle']['request']['limits'].update(maxCostUsd=None, maxAttempts=1)
+        return case
+
+    def test_explicit_unpriced_mode_reports_no_fabricated_reservation(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        case = self.unpriced_case()
+        provider = LocalProvider(case)
+        provider.allow_unpriced = True
+        provider.config.tokenPriceCeilingUsdPerMillion = None
+        provider.config.pricingReference = None
+        result = process_azure_bundle(case['bundle'], provider)
+        self.assertEqual(result['schemaVersion'], '1.2')
+        self.assertEqual(result['outcome'], 'ExtractedUnverified')
+        self.assertEqual(result['usage']['pricingStatus'], 'unverified')
+        self.assertIsNone(result['usage']['modelCostUsd'])
+        self.assertIsNone(result['usage']['reservedCostUsd'])
+        self.assertEqual(result['usage']['externalCalls'], 1)
+        self.assertEqual(result['usage']['modelInputTokens'], 300)
+
+    def test_unpriced_request_alone_cannot_enable_a_provider(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        case = self.unpriced_case()
+        result = process_azure_bundle(case['bundle'], LocalProvider(case))
+        self.assertEqual(result['error']['code'], 'PROVIDER_DISABLED')
+        self.assertEqual(result['usage']['externalCalls'], 0)
+
+    def test_unpriced_mode_still_enforces_token_bounds(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        case = self.unpriced_case()
+        case['bundle']['request']['limits']['maxInputTokens'] = 1
+        provider = LocalProvider(case)
+        provider.allow_unpriced = True
+        provider.config.tokenPriceCeilingUsdPerMillion = None
+        result = process_azure_bundle(case['bundle'], provider)
+        self.assertEqual(result['error']['code'], 'BUDGET_EXHAUSTED')
+        self.assertEqual(result['usage']['externalCalls'], 0)
+
+
+class PartialUsageTests(unittest.TestCase):
+    def test_each_available_token_count_is_checked(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        from poc.wayfarer_ai.azure_provider import AzureReply
+        for input_count, output_count in [(None, 100000), (100000, None)]:
+            with self.subTest(input=input_count, output=output_count):
+                case = UserApprovedUnpricedTests().unpriced_case()
+                provider = LocalProvider(case)
+                provider.allow_unpriced = True
+                async def complete(request, passages, **kwargs):
+                    return AzureReply(content=json.dumps({'facts': provider.facts}), inputTokens=input_count, outputTokens=output_count)
+                provider.complete = complete
+                result = process_azure_bundle(case['bundle'], provider)
+                self.assertEqual(result['error']['code'], 'BUDGET_EXHAUSTED')
+                self.assertEqual(result['usage']['externalCalls'], 1)
+
+
+class AbsentEvidenceNormalizationTests(unittest.TestCase):
+    def test_null_without_citations_is_missing_information_not_a_fact(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        case = UserApprovedUnpricedTests().unpriced_case()
+        # Reuse missing fixture with the explicitly authorized 1.2 envelope.
+        case = azure_case('missing')
+        case['bundle']['request'].update(schemaVersion='1.2', configurationVersion='azure-synthetic-unpriced-v1', spendPolicy='user_approved_unpriced')
+        case['bundle']['request']['limits'].update(maxCostUsd=None, maxAttempts=1)
+        provider = LocalProvider(case)
+        provider.allow_unpriced = True
+        provider.facts.append({'field':'scheduledDeparture','value':None,'citations':[]})
+        result = process_azure_bundle(case['bundle'], provider)
+        self.assertEqual(result['outcome'], 'NeedsInformation')
+        self.assertFalse(any(f['field']=='scheduledDeparture' for f in result['facts']))
+        self.assertTrue(any(i['field']=='scheduledDeparture' and i['reason']=='MISSING' for i in result['missingInformation']))
+
+    def test_non_null_without_citations_remains_invalid(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        case = UserApprovedUnpricedTests().unpriced_case()
+        provider = LocalProvider(case)
+        provider.allow_unpriced = True
+        provider.facts[0]['citations'] = []
+        result = process_azure_bundle(case['bundle'], provider)
+        self.assertEqual(result['error']['code'], 'INVALID_SCHEMA')
+
+
+class RejectedReplyUsageTests(unittest.TestCase):
+    def test_rejected_handle_response_keeps_service_token_counts(self):
+        from poc.wayfarer_ai.azure_pipeline import process_azure_bundle
+        from poc.wayfarer_ai.errors import BoundaryError
+        case = UserApprovedUnpricedTests().unpriced_case()
+        provider = LocalProvider(case)
+        provider.allow_unpriced = True
+        async def complete(request, passages, **kwargs):
+            provider.last_usage = {'inputTokens': 300, 'outputTokens': 200, 'cacheWriteTokens': None}
+            raise BoundaryError('INVALID_PROVENANCE')
+        provider.complete = complete
+        result = process_azure_bundle(case['bundle'], provider)
+        self.assertEqual(result['error']['code'], 'INVALID_PROVENANCE')
+        self.assertEqual(result['usage']['externalCalls'], 1)
+        self.assertEqual(result['usage']['modelInputTokens'], 300)
+        self.assertEqual(result['usage']['modelOutputTokens'], 200)

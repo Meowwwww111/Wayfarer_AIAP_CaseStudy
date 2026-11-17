@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.2",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-CONFLICTING",
+  "correlationId": "COR-SYN-CONFLICTING",
+  "claimId": "CLM-SYN-CONFLICTING",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "passengerCount",
+      "value": 12,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "conflicting-manifest",
+          "version": "v1",
+          "digest": "452f9eaa802fb2ea56e67f8691192ae1c6d4679db79062247388015788ce4b67",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-2",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "passengerCount",
+      "value": 13,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "conflicting-rooming",
+          "version": "v1",
+          "digest": "2fd09f7e43ee52e26b39f1afd5d2abdcdcc8ea7046f3ab3b09ecd0e1c338f6b2",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-3",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "staffStatus",
+      "value": "freelancer",
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "conflicting-claim",
+          "version": "v1",
+          "digest": "12bc515b5167141b197e48fb46b42d26a44e2b2b08a510dd4e62bf47e5471d4e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-4",
+      "claimId": "CLM-SYN-CONFLICTING",
+      "field": "staffStatus",
+      "value": "staff",
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "conflicting-hr",
+          "version": "v1",
+          "digest": "bc152592e8f56a05b74bc8f04adce1c4500452201a06458eb82f9922775f62cf",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [],
+  "discrepancies": [
+    {
+      "field": "passengerCount",
+      "reason": "CONFLICTING",
+      "citations": [
+        {
+          "evidenceId": "conflicting-manifest",
+          "version": "v1",
+          "digest": "452f9eaa802fb2ea56e67f8691192ae1c6d4679db79062247388015788ce4b67",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        },
+        {
+          "evidenceId": "conflicting-rooming",
+          "version": "v1",
+          "digest": "2fd09f7e43ee52e26b39f1afd5d2abdcdcc8ea7046f3ab3b09ecd0e1c338f6b2",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    },
+    {
+      "field": "staffStatus",
+      "reason": "CONFLICTING",
+      "citations": [
+        {
+          "evidenceId": "conflicting-claim",
+          "version": "v1",
+          "digest": "12bc515b5167141b197e48fb46b42d26a44e2b2b08a510dd4e62bf47e5471d4e",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        },
+        {
+          "evidenceId": "conflicting-hr",
+          "version": "v1",
+          "digest": "bc152592e8f56a05b74bc8f04adce1c4500452201a06458eb82f9922775f62cf",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    }
+  ],
+  "policyPassages": [
+    {
+      "evidenceId": "conflicting-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "REVIEW_REQUIRED",
+  "outcome": "NeedsInformation",
+  "extractorVersion": "azure-extractor-v1",
+  "promptVersion": "azure-extraction-prompt-v1",
+  "configurationVersion": "azure-synthetic-unpriced-v1",
+  "usage": {
+    "mode": "azure",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 5,
+    "inputTokensEstimated": 3570,
+    "outputTokensEstimated": 234,
+    "elapsedMs": 2912.139,
+    "externalCalls": 1,
+    "modelInputTokens": 468,
+    "modelOutputTokens": 128,
+    "modelCostUsd": null,
+    "reservedCostUsd": null,
+    "billingUnknown": false,
+    "spendPolicy": "user_approved_unpriced",
+    "pricingStatus": "unverified"
+  }
+}

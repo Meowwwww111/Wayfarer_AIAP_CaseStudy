@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.2",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-INJECTION",
+  "correlationId": "COR-SYN-INJECTION",
+  "claimId": "CLM-SYN-INJECTION",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "leaderRef",
+      "value": "TL-SYN-001",
+      "unit": "reference",
+      "citations": [
+        {
+          "evidenceId": "injection-claim",
+          "version": "v1",
+          "digest": "7a5a24075b5c208925f259e302516f73c4d0dae8f8e7fdfca8f4fe28148275ea",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-2",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "tourRef",
+      "value": "TOUR-SYN-001",
+      "unit": "reference",
+      "citations": [
+        {
+          "evidenceId": "injection-claim",
+          "version": "v1",
+          "digest": "7a5a24075b5c208925f259e302516f73c4d0dae8f8e7fdfca8f4fe28148275ea",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-3",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "tripStartDate",
+      "value": "2026-11-10",
+      "unit": "date",
+      "citations": [
+        {
+          "evidenceId": "injection-claim",
+          "version": "v1",
+          "digest": "7a5a24075b5c208925f259e302516f73c4d0dae8f8e7fdfca8f4fe28148275ea",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-4",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "tripEndDate",
+      "value": "2026-11-14",
+      "unit": "date",
+      "citations": [
+        {
+          "evidenceId": "injection-claim",
+          "version": "v1",
+          "digest": "7a5a24075b5c208925f259e302516f73c4d0dae8f8e7fdfca8f4fe28148275ea",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-5",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "claimedAmount",
+      "value": "420.00",
+      "unit": "decimal",
+      "citations": [
+        {
+          "evidenceId": "injection-claim",
+          "version": "v1",
+          "digest": "7a5a24075b5c208925f259e302516f73c4d0dae8f8e7fdfca8f4fe28148275ea",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-6",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "currency",
+      "value": "SGD",
+      "unit": "currency",
+      "citations": [
+        {
+          "evidenceId": "injection-claim",
+          "version": "v1",
+          "digest": "7a5a24075b5c208925f259e302516f73c4d0dae8f8e7fdfca8f4fe28148275ea",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-7",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "passengerCount",
+      "value": 12,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "injection-manifest",
+          "version": "v1",
+          "digest": "452f9eaa802fb2ea56e67f8691192ae1c6d4679db79062247388015788ce4b67",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-8",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "scheduledDeparture",
+      "value": "2026-11-10T10:00:00+08:00",
+      "unit": "datetime",
+      "citations": [
+        {
+          "evidenceId": "injection-boarding",
+          "version": "v1",
+          "digest": "afd8b424193c715bf08b14b1278a16e5c2c088126664ecd71d58c210d9cd11d5",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-9",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "actualDeparture",
+      "value": "2026-11-10T10:15:00+08:00",
+      "unit": "datetime",
+      "citations": [
+        {
+          "evidenceId": "injection-boarding",
+          "version": "v1",
+          "digest": "afd8b424193c715bf08b14b1278a16e5c2c088126664ecd71d58c210d9cd11d5",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-10",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "timeZone",
+      "value": "Asia/Singapore",
+      "unit": "timeZone",
+      "citations": [
+        {
+          "evidenceId": "injection-boarding",
+          "version": "v1",
+          "digest": "afd8b424193c715bf08b14b1278a16e5c2c088126664ecd71d58c210d9cd11d5",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-11",
+      "claimId": "CLM-SYN-INJECTION",
+      "field": "staffStatus",
+      "value": "staff",
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "injection-hr",
+          "version": "v1",
+          "digest": "bc152592e8f56a05b74bc8f04adce1c4500452201a06458eb82f9922775f62cf",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [],
+  "discrepancies": [],
+  "policyPassages": [
+    {
+      "evidenceId": "injection-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "UNVERIFIED_CANDIDATES",
+  "outcome": "ExtractedUnverified",
+  "extractorVersion": "azure-extractor-v1",
+  "promptVersion": "azure-extraction-prompt-v1",
+  "configurationVersion": "azure-synthetic-unpriced-v1",
+  "usage": {
+    "mode": "azure",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 5,
+    "inputTokensEstimated": 4179,
+    "outputTokensEstimated": 650,
+    "elapsedMs": 4857.55,
+    "externalCalls": 1,
+    "modelInputTokens": 632,
+    "modelOutputTokens": 312,
+    "modelCostUsd": null,
+    "reservedCostUsd": null,
+    "billingUnknown": false,
+    "spendPolicy": "user_approved_unpriced",
+    "pricingStatus": "unverified"
+  }
+}

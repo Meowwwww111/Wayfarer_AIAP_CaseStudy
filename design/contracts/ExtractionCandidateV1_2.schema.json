@@ -1,0 +1,436 @@
+{
+  "$defs": {
+    "AzureUnpricedUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "azure",
+          "default": "azure",
+          "title": "Mode",
+          "type": "string"
+        },
+        "attempts": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "retries": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "pagesRead": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pagesread",
+          "type": "integer"
+        },
+        "inputTokensEstimated": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Inputtokensestimated",
+          "type": "integer"
+        },
+        "outputTokensEstimated": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Outputtokensestimated",
+          "type": "integer"
+        },
+        "elapsedMs": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Elapsedms",
+          "type": "number"
+        },
+        "externalCalls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Externalcalls",
+          "type": "integer"
+        },
+        "modelInputTokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modelinputtokens"
+        },
+        "modelOutputTokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modeloutputtokens"
+        },
+        "modelCostUsd": {
+          "default": null,
+          "title": "Modelcostusd",
+          "type": "null"
+        },
+        "reservedCostUsd": {
+          "default": null,
+          "title": "Reservedcostusd",
+          "type": "null"
+        },
+        "billingUnknown": {
+          "default": false,
+          "title": "Billingunknown",
+          "type": "boolean"
+        },
+        "spendPolicy": {
+          "const": "user_approved_unpriced",
+          "default": "user_approved_unpriced",
+          "title": "Spendpolicy",
+          "type": "string"
+        },
+        "pricingStatus": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Pricingstatus",
+          "type": "string"
+        }
+      },
+      "title": "AzureUnpricedUsage",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "section": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Section",
+          "type": "string"
+        },
+        "anchor": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Anchor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "version",
+        "digest",
+        "page",
+        "section",
+        "anchor"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "factId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Factid",
+          "type": "string"
+        },
+        "claimId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Claimid",
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "leaderRef",
+            "tourRef",
+            "tripStartDate",
+            "tripEndDate",
+            "scheduledDeparture",
+            "actualDeparture",
+            "timeZone",
+            "passengerCount",
+            "staffStatus",
+            "claimedAmount",
+            "currency"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "reference",
+            "date",
+            "datetime",
+            "timeZone",
+            "persons",
+            "status",
+            "decimal",
+            "currency"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "maxItems": 100,
+          "title": "Citations",
+          "type": "array"
+        },
+        "status": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factId",
+        "claimId",
+        "field",
+        "value",
+        "unit",
+        "citations"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "enum": [
+                "leaderRef",
+                "tourRef",
+                "tripStartDate",
+                "tripEndDate",
+                "scheduledDeparture",
+                "actualDeparture",
+                "timeZone",
+                "passengerCount",
+                "staffStatus",
+                "claimedAmount",
+                "currency"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Field"
+        },
+        "reason": {
+          "enum": [
+            "MISSING",
+            "UNREADABLE",
+            "CONFLICTING",
+            "AMBIGUOUS",
+            "POLICY_MISSING"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "maxItems": 100,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field",
+        "reason"
+      ],
+      "title": "Issue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.2",
+      "default": "1.2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "contractVersion": {
+      "const": "WAYFARER-POC-SHARED-v0.1",
+      "default": "WAYFARER-POC-SHARED-v0.1",
+      "title": "Contractversion",
+      "type": "string"
+    },
+    "operationId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Operationid",
+      "type": "string"
+    },
+    "correlationId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Correlationid",
+      "type": "string"
+    },
+    "claimId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Claimid",
+      "type": "string"
+    },
+    "claimVersion": {
+      "minimum": 1,
+      "title": "Claimversion",
+      "type": "integer"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "maxItems": 200,
+      "title": "Facts",
+      "type": "array"
+    },
+    "missingInformation": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "maxItems": 100,
+      "title": "Missinginformation",
+      "type": "array"
+    },
+    "discrepancies": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "maxItems": 100,
+      "title": "Discrepancies",
+      "type": "array"
+    },
+    "policyPassages": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "maxItems": 100,
+      "title": "Policypassages",
+      "type": "array"
+    },
+    "explanation": {
+      "enum": [
+        "UNVERIFIED_CANDIDATES",
+        "REVIEW_REQUIRED"
+      ],
+      "title": "Explanation",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "ExtractedUnverified",
+        "NeedsInformation"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "extractorVersion": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Extractorversion",
+      "type": "string"
+    },
+    "promptVersion": {
+      "const": "azure-extraction-prompt-v1",
+      "default": "azure-extraction-prompt-v1",
+      "title": "Promptversion",
+      "type": "string"
+    },
+    "configurationVersion": {
+      "const": "azure-synthetic-unpriced-v1",
+      "default": "azure-synthetic-unpriced-v1",
+      "title": "Configurationversion",
+      "type": "string"
+    },
+    "usage": {
+      "$ref": "#/$defs/AzureUnpricedUsage"
+    }
+  },
+  "required": [
+    "operationId",
+    "correlationId",
+    "claimId",
+    "claimVersion",
+    "facts",
+    "missingInformation",
+    "discrepancies",
+    "policyPassages",
+    "explanation",
+    "outcome",
+    "extractorVersion"
+  ],
+  "title": "ExtractionCandidateV1_2",
+  "type": "object"
+}

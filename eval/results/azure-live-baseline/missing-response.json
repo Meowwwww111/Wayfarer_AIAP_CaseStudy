@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.2",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-MISSING",
+  "correlationId": "COR-SYN-MISSING",
+  "claimId": "CLM-SYN-MISSING",
+  "claimVersion": 1,
+  "outcome": "Failed",
+  "error": {
+    "code": "INVALID_SCHEMA",
+    "retryable": false
+  },
+  "usage": {
+    "mode": "azure",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 3,
+    "inputTokensEstimated": 4105,
+    "outputTokensEstimated": 75,
+    "elapsedMs": 2584.869,
+    "externalCalls": 1,
+    "modelInputTokens": 614,
+    "modelOutputTokens": 178,
+    "modelCostUsd": null,
+    "reservedCostUsd": null,
+    "billingUnknown": false,
+    "spendPolicy": "user_approved_unpriced",
+    "pricingStatus": "unverified"
+  },
+  "promptVersion": "azure-extraction-prompt-v1",
+  "configurationVersion": "azure-synthetic-unpriced-v1"
+}

@@ -83,6 +83,49 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(report["checks"]["staleCitationRejected"])
         self.assertTrue(report["checks"]["approvalFieldRejected"])
 
+    def _azure_cases(self):
+        cases = deepcopy(self.cases[:2])
+        for case in cases:
+            request = case["bundle"]["request"]
+            request.update(schemaVersion="1.2", promptVersion="azure-extraction-prompt-v1", configurationVersion="azure-synthetic-unpriced-v1", spendPolicy="user_approved_unpriced")
+            request["limits"]["maxCostUsd"] = None
+        return cases
+
+    def test_azure_mode_requires_explicit_processor_and_rejects_unknown_mode(self):
+        with self.assertRaises(ValueError):
+            evaluate(self._azure_cases(), mode="azure")
+        with self.assertRaises(ValueError):
+            evaluate([], processor=lambda bundle: {}, mode="unsupported")
+
+    def test_azure_mode_records_actual_usage_without_zero_spend_claim(self):
+        cases = self._azure_cases()
+        def supplied_processor(bundle):
+            return {"outcome": "Failed", "error": {"code": "PROVIDER_FAILURE"}, "usage": {"attempts": 1, "externalCalls": 1, "modelInputTokens": 602, "modelOutputTokens": 359}}
+        report = evaluate(cases, processor=supplied_processor, mode="azure")
+        self.assertEqual(report["configuration"]["mode"], "azure")
+        self.assertEqual(report["configuration"]["modelEvaluation"], "live-synthetic")
+        self.assertEqual(report["configuration"]["extractorVersion"], "azure-extractor-v1")
+        self.assertEqual(report["cost"]["externalCalls"], 2)
+        self.assertIsNone(report["cost"]["externalProviderSpendUsd"])
+        self.assertIsNone(report["cost"]["actualModelCostUsd"])
+        self.assertEqual(report["cost"]["modelTokenUsage"]["knownInputTokens"], 1204)
+        self.assertEqual(report["cost"]["modelTokenUsage"]["knownOutputTokens"], 718)
+        self.assertEqual(report["cost"]["modelTokenUsage"]["unknownUsageCases"], 0)
+        self.assertEqual(report["cost"]["spendPolicy"], "user_approved_unpriced")
+        self.assertEqual(report["metrics"]["failedCases"], 2)
+        self.assertGreater(report["metrics"]["extraction"]["expectedFacts"], 0)
+        self.assertIn("provider", report["metrics"]["latency"]["scope"])
+        self.assertNotIn("no paid calls", report["cost"]["prices"])
+
+    def test_azure_missing_or_invalid_usage_remains_explicitly_unknown(self):
+        report = evaluate(self._azure_cases(), processor=lambda bundle: {"outcome": "Failed", "usage": {"externalCalls": 1, "modelInputTokens": True, "modelOutputTokens": -1}}, mode="azure")
+        usage = report["cost"]["modelTokenUsage"]
+        self.assertEqual(usage["unknownInputCases"], 2)
+        self.assertEqual(usage["unknownOutputCases"], 2)
+        self.assertEqual(usage["unknownUsageCases"], 2)
+        self.assertEqual(usage["knownInputTokens"], 0)
+        self.assertIsNone(report["cases"][0]["usage"]["modelInputTokens"])
+
     def test_wrong_and_fabricated_citations_do_not_receive_credit(self):
         case = self.cases[0]
         fact = dict(case["expected"]["facts"][0])

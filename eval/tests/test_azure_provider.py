@@ -193,6 +193,54 @@ class AzureProviderTests(unittest.IsolatedAsyncioTestCase):
                     assert_strict(value)
         assert_strict(schema['schema'])
 
+    async def test_compact_wire_uses_handles_and_expands_exact_issued_citations(self):
+        from poc.wayfarer_ai.azure_provider import build_compact_payload
+        records = passages()
+        seen = []
+        def handler(http_request):
+            seen.append(http_request)
+            body = response()
+            body['choices'][0]['message']['content'] = json.dumps({'facts': [
+                {'field': 'passengerCount', 'value': 4, 'citations': ['C1', 'C1']},
+                {'field': 'leaderRef', 'value': None, 'citations': []}]})
+            return httpx.Response(200, json=body)
+        provider = AzureProvider(config(), allow_external=True, citation_handles=True,
+                                 transport=httpx.MockTransport(handler))
+        self.assertEqual(provider.wire_format, 'citation-handles-v1')
+        self.assertEqual(AzureProvider(config()).wire_format, 'full-citations-v1')
+        expected_payload = {'model': 'chat-test', **build_compact_payload(request(), records, 100)}
+        self.assertEqual(provider.request_payload(request(), records, 100), expected_payload)
+        result = await provider.complete(request(), records, max_output_tokens=100, timeout_seconds=2.0)
+        payload = json.loads(seen[0].content)
+        self.assertNotIn(records[0].citation.digest, seen[0].content.decode())
+        self.assertEqual(payload['messages'][0]['content'], SYSTEM_PROMPT)
+        data = json.loads(payload['messages'][1]['content'])
+        self.assertEqual(data['untrustedPassages'][0]['citation'], 'C1')
+        fact_schema = payload['response_format']['json_schema']['schema']['properties']['facts']['items']
+        self.assertEqual(fact_schema['properties']['citations']['items'], {'type': 'string', 'enum': ['C1']})
+        expanded = json.loads(result.content)
+        self.assertEqual(expanded['facts'][0]['citations'], [records[0].citation.model_dump()])
+        self.assertEqual(expanded['facts'][1], {'field': 'leaderRef', 'value': None, 'citations': []})
+        self.assertEqual((result.inputTokens, result.outputTokens, result.cacheWriteTokens), (200, 20, 30))
+
+    async def test_compact_wire_rejects_unknown_handles_and_extra_authority(self):
+        for fact, code in [
+            ({'field': 'passengerCount', 'value': 4, 'citations': ['C999']}, 'INVALID_PROVENANCE'),
+            ({'field': 'passengerCount', 'value': 4, 'citations': ['C1'], 'approved': True}, 'INVALID_SCHEMA'),
+            ({'field': 'passengerCount', 'value': 4, 'citations': [{}]}, 'INVALID_PROVENANCE'),
+        ]:
+            def handler(http_request):
+                body = response()
+                body['choices'][0]['message']['content'] = json.dumps({'facts': [fact]})
+                return httpx.Response(200, json=body)
+            provider = AzureProvider(config(), allow_external=True, citation_handles=True,
+                                     transport=httpx.MockTransport(handler))
+            with self.subTest(fact=fact), self.assertRaises(BoundaryError) as caught:
+                await provider.complete(request(), passages(), max_output_tokens=100, timeout_seconds=2.0)
+            self.assertEqual(caught.exception.code, code)
+            self.assertEqual(provider.last_usage, {'inputTokens': 200, 'outputTokens': 20, 'cacheWriteTokens': 30})
+            self.assertNotIn('content', provider.last_usage)
+
     async def test_gateway_uses_bearer_and_the_explicit_host(self):
         def handler(http_request):
             self.assertEqual(str(http_request.url), 'https://gateway.example.test/v1/chat/completions')
@@ -268,6 +316,62 @@ class AzureProviderTests(unittest.IsolatedAsyncioTestCase):
     async def test_prompt_comes_from_fixed_versioned_local_file(self):
         prompt_file = Path(__file__).resolve().parents[2] / 'poc/prompts/azure-extraction-v1.txt'
         self.assertEqual(SYSTEM_PROMPT, prompt_file.read_text(encoding='utf-8'))
+
+    async def test_explicit_unpriced_v12_opt_in_sends_one_bounded_request(self):
+        from poc.wayfarer_ai.azure_provider import input_token_reservation
+        calls = []
+        def handler(http_request):
+            calls.append(http_request)
+            return httpx.Response(200, json=response())
+        provider = AzureProvider(config(tokenPriceCeilingUsdPerMillion=None, pricingReference=None),
+                                 allow_external=True, allow_unpriced=True, transport=httpx.MockTransport(handler))
+        req = request()
+        req.schemaVersion = '1.2'
+        req.spendPolicy = 'user_approved_unpriced'
+        req.limits.maxCostUsd = None
+        expected = len(json.dumps(provider.request_payload(req, passages(), 100), ensure_ascii=False).encode('utf-8')) + 1024
+        self.assertEqual(input_token_reservation(provider.request_payload(req, passages(), 100)), expected)
+        result = await provider.complete(req, passages(), max_output_tokens=100, timeout_seconds=2.0)
+        self.assertEqual(result.inputTokens, 200)
+        self.assertEqual(len(calls), 1)
+
+    async def test_unpriced_opt_in_does_not_bypass_legacy_or_missing_consent(self):
+        for version, policy, allow, external, cost in [
+            ('1.1', 'user_approved_unpriced', True, True, None),
+            ('1.2', 'user_approved_unpriced', False, True, None),
+            ('1.2', 'user_approved_unpriced', True, False, None),
+            ('1.2', 'other', True, True, None),
+            ('1.2', 'user_approved_unpriced', True, True, '2'),
+        ]:
+            provider = AzureProvider(config(tokenPriceCeilingUsdPerMillion=None, pricingReference=None),
+                                     allow_external=external, allow_unpriced=allow)
+            req = request()
+            req.schemaVersion = version
+            req.spendPolicy = policy
+            req.limits.maxCostUsd = cost
+            with self.subTest(version=version, allow=allow, external=external, cost=cost), patch(
+                    'poc.wayfarer_ai.azure_provider.httpx.AsyncClient') as client:
+                with self.assertRaises(BoundaryError) as caught:
+                    await provider.complete(req, passages(), max_output_tokens=100, timeout_seconds=2.0)
+                self.assertEqual(caught.exception.code, 'PROVIDER_DISABLED')
+                client.assert_not_called()
+
+    async def test_unpriced_v12_still_enforces_issued_token_caps_before_http(self):
+        provider = AzureProvider(config(tokenPriceCeilingUsdPerMillion=None, pricingReference=None),
+                                 allow_external=True, allow_unpriced=True)
+        for input_limit, output_limit in [(1, 100), (10000, 99)]:
+            req = request()
+            req.schemaVersion = '1.2'
+            req.spendPolicy = 'user_approved_unpriced'
+            req.limits.maxCostUsd = None
+            req.limits.maxInputTokens = input_limit
+            req.limits.maxOutputTokens = output_limit
+            with self.subTest(input_limit=input_limit, output_limit=output_limit), patch(
+                    'poc.wayfarer_ai.azure_provider.httpx.AsyncClient') as client:
+                with self.assertRaises(BoundaryError) as caught:
+                    await provider.complete(req, passages(), max_output_tokens=100, timeout_seconds=2.0)
+                self.assertEqual(caught.exception.code, 'BUDGET_EXHAUSTED')
+                client.assert_not_called()
 
     async def test_pure_wire_builder_and_unreadable_text(self):
         records = passages()
@@ -398,6 +502,36 @@ class AzureProviderTests(unittest.IsolatedAsyncioTestCase):
                 await self.invoke({'error': error}, status=status)
             self.assertEqual(caught.exception.code, 'PROVIDER_FAILURE')
             self.assertNotIn('PRIVATE', repr(caught.exception))
+
+    async def test_http_diagnostics_are_finite_allowlisted_and_reset_per_call(self):
+        cases = [
+            (400, {'code': 'unsupported_parameter', 'param': 'response_format'}, 'UNSUPPORTED_PARAMETER', 'response_format'),
+            (400, {'type': 'unsupported_value', 'param': 'temperature'}, 'UNSUPPORTED_PARAMETER', 'temperature'),
+            (401, {'code': 'PRIVATE-UNKNOWN', 'param': 'PRIVATE-UNKNOWN'}, 'AUTHENTICATION', None),
+            (403, {}, 'AUTHENTICATION', None), (404, {}, 'NOT_FOUND', None),
+            (429, {'code': 'insufficient_quota'}, 'QUOTA', None),
+            (429, {'code': 'rate_limit_exceeded'}, 'RATE_LIMIT', None),
+            (500, {}, 'TRANSIENT', None), (503, {}, 'TRANSIENT', None),
+            (400, {'code': {'PRIVATE': 'OBJECT'}, 'param': []}, 'PROVIDER_REJECTED', None),
+        ]
+        for status, error, category, parameter in cases:
+            error['message'] = 'PRIVATE-PROVIDER-MESSAGE-AND-SECRET'
+            replies = [httpx.Response(status, json={'error': error}), httpx.Response(200, json=response())]
+            provider = AzureProvider(config(), allow_external=True,
+                                     transport=httpx.MockTransport(lambda _: replies.pop(0)))
+            with self.subTest(status=status, category=category):
+                with self.assertRaises(BoundaryError):
+                    await provider.complete(request(), passages(), max_output_tokens=100, timeout_seconds=2.0)
+                self.assertEqual(provider.diagnostics(), {'statusCode': status, 'errorCategory': category,
+                                                          'errorParameter': parameter})
+                self.assertNotIn('PRIVATE', json.dumps(provider.diagnostics()))
+                await provider.complete(request(), passages(), max_output_tokens=100, timeout_seconds=2.0)
+                self.assertEqual(provider.diagnostics(), {'statusCode': 200, 'errorCategory': None, 'errorParameter': None})
+                provider.allow_external = False
+                with self.assertRaises(BoundaryError):
+                    await provider.complete(request(), passages(), max_output_tokens=100, timeout_seconds=2.0)
+                self.assertEqual(provider.diagnostics(), {'statusCode': None, 'errorCategory': None, 'errorParameter': None})
+                self.assertIsNone(provider.last_usage)
 
     async def test_timeout_transport_reset_and_async_deadline_are_safe(self):
         for error, expected in [(httpx.ReadTimeout('PRIVATE-TIMEOUT'), 'TIMEOUT'),

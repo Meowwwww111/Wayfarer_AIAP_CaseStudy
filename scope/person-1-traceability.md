@@ -58,3 +58,10 @@ Runtime evidence belongs with the implementation checkpoint and measured `eval/`
 - **Real-client-data evaluation:** required later; blocked by OPEN-004, OPEN-005, OPEN-006 and OPEN-010 until specific processing location/provider, retention, client permission, upstream passport boundary, validated policies and Finance-confirmed labels are resolved. The restricted archive stays unopened meanwhile.
 
 Evaluate extraction correctness, citation correctness, discrepancy/referral behavior, retrieval coverage, latency and cost separately. Required-field opportunities, material assertions and claims needing referral keep failures and abstentions in their denominators. Report unknown prices as unknown; zero external calls in fixture mode is not a verified model price. Statistical pass criteria remain OPEN-010. Related tour/revision families stay together in splits. Person 2 keeps final held-out cases/labels outside coding-agent working folders and executes the final run once after all relevant versions are frozen; fixes after exposure require fresh cases or an explicit limitation.
+
+
+## Subsequent measured synthetic provider work
+
+The later user answer authorizes live synthetic baseline/tests with no USD cap. Azure settings were loaded locally without being displayed or modified. The actual configured chat endpoint now has measured synthetic development results: the compact projection matched32 facts/citations and6 referral outcomes across six cases. Fifteen development requests including the preserved earlier failures are documented in the call ledger. No embeddings or automatic retries were used. Explicit1.2 unpriced schemas retain missing prices as null;1.0/1.1 stay unchanged. Provider wire formats are separately recorded and full citations still reach Person 2.
+
+This updates the synthetic portion of P1-04/05/06; earlier no-provider-call/incomplete-adapter statements describe the initial stage. Real-data/privacy/policy/Finance/holdout gates and shared integration remain. No new client answer, policy, acceptance threshold or actual real-claim result is inferred from these tests.

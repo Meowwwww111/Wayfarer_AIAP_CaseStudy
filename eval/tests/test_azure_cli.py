@@ -51,3 +51,36 @@ class AzureCliTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertEqual(result['schemaVersion'], '1.0')
         self.assertEqual(result['usage']['mode'], 'fixture')
+
+
+class UnpricedCliTests(unittest.TestCase):
+    def test_unpriced_upgrade_is_explicit_and_has_no_dollar_number(self):
+        from poc.wayfarer_ai.__main__ import azure_request_bundle
+        from eval.run import load_cases
+        result = azure_request_bundle(load_cases()[0]['bundle'], allow_unpriced=True, max_output_tokens=1200)
+        self.assertEqual(result['request']['schemaVersion'], '1.2')
+        self.assertEqual(result['request']['spendPolicy'], 'user_approved_unpriced')
+        self.assertIsNone(result['request']['limits']['maxCostUsd'])
+
+
+class MalformedAzureUpgradeTests(unittest.TestCase):
+    def test_malformed_structure_is_a_typed_error(self):
+        from copy import deepcopy
+        from eval.run import load_cases
+        from poc.wayfarer_ai.__main__ import azure_request_bundle
+        from poc.wayfarer_ai.errors import BoundaryError
+        for patch_value in [{'schemaVersion': []}, {'limits': []}]:
+            with self.subTest(patch=patch_value):
+                bundle = deepcopy(load_cases()[0]['bundle'])
+                bundle['request'].update(patch_value)
+                with self.assertRaises(BoundaryError) as raised:
+                    azure_request_bundle(bundle, allow_unpriced=True)
+                self.assertEqual(raised.exception.code, 'INVALID_SCHEMA')
+
+
+class CheapCliDefaultsTests(unittest.TestCase):
+    def test_unpriced_cli_upgrade_issues_one_attempt(self):
+        from eval.run import load_cases
+        from poc.wayfarer_ai.__main__ import azure_request_bundle
+        result = azure_request_bundle(load_cases()[0]['bundle'], allow_unpriced=True)
+        self.assertEqual(result['request']['limits']['maxAttempts'], 1)

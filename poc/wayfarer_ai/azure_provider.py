@@ -7,6 +7,7 @@ shared response envelope, independent provenance checks, retries, and budgets.
 from __future__ import annotations
 
 import asyncio
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import (Decimal, DecimalException, InvalidOperation, MAX_EMAX, MIN_EMIN,
@@ -275,6 +276,55 @@ def build_payload(request, passages, max_output_tokens: int) -> dict:
     }
 
 
+def build_compact_payload(request, passages, max_output_tokens: int) -> dict:
+    """Project issued citations to short local handles on the model wire only."""
+    passages = tuple(passages)
+    if not passages:
+        raise BoundaryError('INVALID_PROVENANCE')
+    payload = build_payload(request, passages, max_output_tokens)
+    handles = [f'C{index}' for index in range(1, len(passages) + 1)]
+    data = {'allowedFields': list(request.allowedFields), 'untrustedPassages': [
+        {'citation': handle, 'text': passage.text if passage.readable else '',
+         'readable': passage.readable} for handle, passage in zip(handles, passages)]}
+    payload['messages'][1]['content'] = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+    fact_schema = payload['response_format']['json_schema']['schema']['properties']['facts']['items']
+    fact_schema['properties']['citations']['items'] = {'type': 'string', 'enum': handles}
+    return payload
+
+
+def _expand_compact_reply(reply: AzureReply, allowed_fields, citations: dict) -> AzureReply:
+    data = _json(reply.content)
+    if (not isinstance(data, dict) or set(data) != {'facts'}
+            or not isinstance(data['facts'], list) or len(data['facts']) > 200):
+        raise BoundaryError('INVALID_SCHEMA')
+    facts = []
+    for fact in data['facts']:
+        if (not isinstance(fact, dict) or set(fact) != {'field', 'value', 'citations'}
+                or not isinstance(fact['field'], str) or fact['field'] not in allowed_fields
+                or not (fact['value'] is None or type(fact['value']) in (str, int))
+                or not isinstance(fact['citations'], list)):
+            raise BoundaryError('INVALID_SCHEMA')
+        expanded = []
+        seen = set()
+        for handle in fact['citations']:
+            if not isinstance(handle, str) or handle not in citations:
+                raise BoundaryError('INVALID_PROVENANCE')
+            if handle not in seen:
+                seen.add(handle)
+                expanded.append(deepcopy(citations[handle]))
+        facts.append({'field': fact['field'], 'value': fact['value'], 'citations': expanded})
+    return AzureReply(json.dumps({'facts': facts}, ensure_ascii=False, separators=(',', ':')),
+                      reply.inputTokens, reply.outputTokens, reply.cacheWriteTokens)
+
+
+def input_token_reservation(payload: dict) -> int:
+    """Conservative local UTF-8 sizing, independent of unverified prices."""
+    try:
+        return len(json.dumps(payload, ensure_ascii=False).encode('utf-8')) + 1024
+    except (ValueError, TypeError, UnicodeError, OverflowError):
+        raise BoundaryError('BUDGET_EXHAUSTED') from None
+
+
 def reserve_attempt(payload: dict, max_output_tokens: int, price: Decimal) -> tuple[int, Decimal]:
     """Reserve payload bytes, framing, and a full prompt cache-write allowance.
 
@@ -289,7 +339,7 @@ def reserve_attempt(payload: dict, max_output_tokens: int, price: Decimal) -> tu
     try:
         if not isinstance(price, Decimal) or not price.is_finite() or price <= 0:
             raise ValueError()
-        input_tokens = len(json.dumps(payload, ensure_ascii=False).encode('utf-8')) + 1024
+        input_tokens = input_token_reservation(payload)
         token_allowance = 2 * input_tokens + max_output_tokens
         # Preserve all coefficient digits before rounding. In particular, the
         # process Decimal context must never round an exact reservation down.
@@ -383,12 +433,49 @@ class AzureProvider:
     version = 'azure-extractor-v1'
 
     def __init__(self, config: AzureConfig, *, allow_external: bool = False,
+                 allow_unpriced: bool = False, citation_handles: bool = False,
                  transport: httpx.AsyncBaseTransport | None = None):
         if not isinstance(config, AzureConfig):
             raise _disabled()
         self.config = config
         self.allow_external = allow_external is True
+        self.allow_unpriced = allow_unpriced is True
+        self.citation_handles = citation_handles is True
         self._transport = transport
+        self.last_usage: dict[str, int | None] | None = None
+        self.last_status_code: int | None = None
+        self.last_error_category: str | None = None
+        self.last_error_parameter: str | None = None
+
+    def diagnostics(self) -> dict:
+        return {'statusCode': self.last_status_code, 'errorCategory': self.last_error_category,
+                'errorParameter': self.last_error_parameter}
+
+    def _http_diagnostics(self, status: int, raw: bytes) -> None:
+        try:
+            data = _json(raw)
+            error = data.get('error') if isinstance(data, dict) else None
+        except BoundaryError:
+            error = None
+        codes = {value for value in (error.get('code'), error.get('type')) if isinstance(value, str)} if isinstance(error, dict) else set()
+        parameter = error.get('param') if isinstance(error, dict) else None
+        allowed_parameters = {'model', 'response_format', 'max_completion_tokens', 'store',
+                              'reasoning_effort', 'temperature'}
+        self.last_error_parameter = parameter if isinstance(parameter, str) and parameter in allowed_parameters else None
+        if status in (401, 403):
+            category = 'AUTHENTICATION'
+        elif status == 404:
+            category = 'NOT_FOUND'
+        elif status == 429:
+            category = 'QUOTA' if codes & {'insufficient_quota', 'quota_exceeded', 'QuotaExceeded',
+                                         'billing_hard_limit_reached', 'insufficient_balance'} else 'RATE_LIMIT'
+        elif status in (500, 503):
+            category = 'TRANSIENT'
+        elif codes & {'unsupported_parameter', 'unsupported_value'}:
+            category = 'UNSUPPORTED_PARAMETER'
+        else:
+            category = 'PROVIDER_REJECTED'
+        self.last_error_category = category
 
     @property
     def request_url(self) -> str:
@@ -398,33 +485,56 @@ class AzureProvider:
     def auth_header_name(self) -> str:
         return self.config.auth_header_name
 
+    @property
+    def wire_format(self) -> str:
+        return 'citation-handles-v1' if self.citation_handles else 'full-citations-v1'
+
     def request_payload(self, request, passages, max_output_tokens: int) -> dict:
-        return {'model': self.config.chatDeployment, **build_payload(request, passages, max_output_tokens)}
+        builder = build_compact_payload if self.citation_handles else build_payload
+        return {'model': self.config.chatDeployment, **builder(request, passages, max_output_tokens)}
 
     async def complete(self, request, passages, *, max_output_tokens: int,
                        timeout_seconds: float) -> AzureReply:
-        # This happens before constructing the HTTP client, including mock clients.
-        if (not self.allow_external or self.config.tokenPriceCeilingUsdPerMillion is None
-                or self.config.pricingReference is None):
+        self.last_usage = None
+        self.last_status_code = None
+        self.last_error_category = None
+        self.last_error_parameter = None
+        # Unpriced spending requires both an adapter opt-in and the exact new
+        # request policy. It cannot weaken any legacy priced request boundary.
+        unpriced = (self.allow_unpriced and getattr(request, 'schemaVersion', None) == '1.2'
+                    and getattr(request, 'spendPolicy', None) == 'user_approved_unpriced'
+                    and getattr(request.limits, 'maxCostUsd', object()) is None)
+        if not self.allow_external:
+            raise _disabled()
+        if not unpriced and (self.config.tokenPriceCeilingUsdPerMillion is None
+                             or self.config.pricingReference is None):
             raise _disabled()
         try:
-            budget = Decimal(request.limits.maxCostUsd)
-            if not budget.is_finite() or budget <= 0:
-                raise BoundaryError('BUDGET_EXHAUSTED')
+            if not unpriced:
+                budget = Decimal(request.limits.maxCostUsd)
+                if not budget.is_finite() or budget <= 0:
+                    raise BoundaryError('BUDGET_EXHAUSTED')
             if isinstance(timeout_seconds, bool) or not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
                 raise BoundaryError('TIMEOUT')
         except (InvalidOperation, ValueError, TypeError, AttributeError):
             raise BoundaryError('BUDGET_EXHAUSTED') from None
+        passages = tuple(passages)
+        issued_citations = {f'C{index}': passage.citation.model_dump(mode='json', warnings=False)
+                            for index, passage in enumerate(passages, 1)} if self.citation_handles else None
         payload = self.request_payload(request, passages, max_output_tokens)
-        input_tokens, cost = reserve_attempt(payload, max_output_tokens,
-                                             self.config.tokenPriceCeilingUsdPerMillion)
+        if unpriced:
+            input_tokens = input_token_reservation(payload)
+        else:
+            input_tokens, cost = reserve_attempt(payload, max_output_tokens,
+                                                 self.config.tokenPriceCeilingUsdPerMillion)
+            if cost > budget:
+                raise BoundaryError('BUDGET_EXHAUSTED')
         try:
             input_limit = request.limits.maxInputTokens
             output_limit = request.limits.maxOutputTokens
             if (type(input_limit) is not int or input_limit <= 0
                     or type(output_limit) is not int or output_limit <= 0
-                    or input_tokens > input_limit or max_output_tokens > output_limit
-                    or cost > budget):
+                    or input_tokens > input_limit or max_output_tokens > output_limit):
                 raise BoundaryError('BUDGET_EXHAUSTED')
         except AttributeError:
             raise BoundaryError('BUDGET_EXHAUSTED') from None
@@ -435,6 +545,7 @@ class AzureProvider:
                 async with httpx.AsyncClient(transport=self._transport, trust_env=False,
                                              follow_redirects=False, timeout=httpx.Timeout(timeout_seconds)) as client:
                     async with client.stream('POST', self.request_url, headers=headers, json=payload) as response:
+                        self.last_status_code = response.status_code
                         raw = bytearray()
                         length = response.headers.get('content-length', '')
                         if length.isdigit() and int(length) > MAX_RESPONSE_BYTES:
@@ -443,6 +554,8 @@ class AzureProvider:
                             if len(raw) + len(chunk) > MAX_RESPONSE_BYTES:
                                 raise BoundaryError('PROVIDER_FAILURE')
                             raw.extend(chunk)
+                        if response.status_code != 200:
+                            self._http_diagnostics(response.status_code, raw)
                         if response.status_code in (500, 503):
                             raise AzureRetryableError(_retry_after(response.headers))
                         if response.status_code == 429:
@@ -462,7 +575,12 @@ class AzureProvider:
                             raise BoundaryError('PROVIDER_FAILURE')
                         if response.status_code != 200:
                             raise BoundaryError('PROVIDER_FAILURE')
-                        return _reply(_json(raw))
+                        reply = _reply(_json(raw))
+                        self.last_usage = {'inputTokens': reply.inputTokens, 'outputTokens': reply.outputTokens,
+                                           'cacheWriteTokens': reply.cacheWriteTokens}
+                        if self.citation_handles:
+                            return _expand_compact_reply(reply, tuple(request.allowedFields), issued_citations)
+                        return reply
         except BoundaryError:
             raise
         except (TimeoutError, httpx.TimeoutException):

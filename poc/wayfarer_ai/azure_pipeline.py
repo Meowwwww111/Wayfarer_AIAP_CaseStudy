@@ -16,8 +16,9 @@ import unicodedata
 from pydantic import Field, ValidationError
 from typing import Annotated
 from .contracts import (
-    AzureUsage, Citation, ContractModel, Fact, FieldName, FIELD_UNITS, Issue,
+    AzureUsage, AzureUnpricedUsage, Citation, ContractModel, Fact, FieldName, FIELD_UNITS, Issue,
     ExtractionRequestV1_1, ExtractionCandidateV1_1, ExtractionFailureV1_1,
+    ExtractionRequestV1_2, ExtractionCandidateV1_2, ExtractionFailureV1_2,
     SyntheticBundleV1_1, validate_bundle, validate_request,
 )
 from .evidence import EvidenceBroker
@@ -28,7 +29,7 @@ from .pipeline import parse_json, _citation_key, _issue_key
 class _ModelFact(ContractModel):
     field: FieldName
     value: Annotated[str, Field(max_length=120)] | int | None
-    citations: Annotated[list[Citation], Field(min_length=1, max_length=100)]
+    citations: Annotated[list[Citation], Field(max_length=100)]
 
 
 class _ModelContent(ContractModel):
@@ -81,11 +82,12 @@ def _issues(request, facts, passages):
 def validate_azure_candidate(candidate, request, broker):
     """Validate V1.1 source coordinates/literal support, never monetary truth."""
     try:
-        candidate = ExtractionCandidateV1_1.model_validate(
-            candidate.model_dump(warnings=False) if isinstance(candidate, ExtractionCandidateV1_1) else candidate)
         request = validate_request(request)
         if not isinstance(request, ExtractionRequestV1_1):
             raise BoundaryError('UNSUPPORTED_VERSION')
+        candidate_model = ExtractionCandidateV1_2 if isinstance(request, ExtractionRequestV1_2) else ExtractionCandidateV1_1
+        candidate = candidate_model.model_validate(
+            candidate.model_dump(warnings=False) if isinstance(candidate, ExtractionCandidateV1_1) else candidate)
         for name in ('schemaVersion', 'operationId', 'correlationId', 'claimId', 'claimVersion',
                      'contractVersion', 'promptVersion', 'configurationVersion'):
             if getattr(candidate, name) != getattr(request, name):
@@ -130,6 +132,10 @@ def _assemble(content, request, broker, usage):
         parsed = _ModelContent.model_validate(parse_json(content))
         grouped = {}
         for item in parsed.facts:
+            if item.value is None and not item.citations:
+                # No source supports this unknown: represent absence as a
+                # MISSING issue, never manufacture an uncited fact or a zero.
+                continue
             key = (item.field, json.dumps(item.value))
             if key not in grouped:
                 grouped[key] = Fact(factId=f'fact-{len(grouped) + 1}', claimId=request.claimId,
@@ -139,7 +145,8 @@ def _assemble(content, request, broker, usage):
         facts = list(grouped.values())
         missing, conflicts, policies = _issues(request, facts, broker.retrieve(request))
         referral = bool(missing or conflicts)
-        result = ExtractionCandidateV1_1(
+        candidate_model = ExtractionCandidateV1_2 if isinstance(request, ExtractionRequestV1_2) else ExtractionCandidateV1_1
+        result = candidate_model(
             operationId=request.operationId, correlationId=request.correlationId,
             claimId=request.claimId, claimVersion=request.claimVersion,
             facts=facts, missingInformation=missing, discrepancies=conflicts,
@@ -154,35 +161,48 @@ def _assemble(content, request, broker, usage):
 
 def _failure(code, request, usage, started):
     usage['elapsedMs'] = round((time.monotonic() - started) * 1000, 3)
-    return ExtractionFailureV1_1(
+    unpriced = isinstance(request, ExtractionRequestV1_2) or usage.get('spendPolicy') == 'user_approved_unpriced'
+    failure_model = ExtractionFailureV1_2 if unpriced else ExtractionFailureV1_1
+    usage_model = AzureUnpricedUsage if unpriced else AzureUsage
+    return failure_model(
         operationId=request.operationId if request else None,
         correlationId=request.correlationId if request else None,
         claimId=request.claimId if request else None,
         claimVersion=request.claimVersion if request else None,
         outcome='PolicyBlocked' if code in {'PRIVACY_BLOCKED', 'POLICY_BLOCKED', 'PROVIDER_DISABLED'} else 'Failed',
-        error={'code': code, 'retryable': False}, usage=AzureUsage.model_validate(usage),
+        error={'code': code, 'retryable': False}, usage=usage_model.model_validate(usage),
     ).model_dump(mode='json')
 
 
 async def _execute(request, broker, provider, started):
-    from .azure_provider import AzureRetryableError, reserve_attempt
-    usage = AzureUsage().model_dump(mode='json')
+    from .azure_provider import AzureRetryableError, reserve_attempt, input_token_reservation
+    unpriced = isinstance(request, ExtractionRequestV1_2)
+    usage_model = AzureUnpricedUsage if unpriced else AzureUsage
+    usage = usage_model().model_dump(mode='json')
     try:
         if provider is None or not provider.allow_external:
             raise BoundaryError('PROVIDER_DISABLED')
         price = provider.config.tokenPriceCeilingUsdPerMillion
-        if price is None or not price.is_finite() or price <= 0 or not provider.config.pricingReference:
-            raise BoundaryError('PROVIDER_DISABLED')
-        budget = Decimal(request.limits.maxCostUsd)
-        if budget <= 0:
-            raise BoundaryError('BUDGET_EXHAUSTED')
+        if unpriced:
+            if not getattr(provider, 'allow_unpriced', False):
+                raise BoundaryError('PROVIDER_DISABLED')
+            budget = None
+        else:
+            if price is None or not price.is_finite() or price <= 0 or not provider.config.pricingReference:
+                raise BoundaryError('PROVIDER_DISABLED')
+            budget = Decimal(request.limits.maxCostUsd)
+            if budget <= 0:
+                raise BoundaryError('BUDGET_EXHAUSTED')
         passages = broker.retrieve(request)
         usage['pagesRead'] = sum(len(r.pages) for r in request.evidenceRefs + request.policyRefs + request.hrRefs)
         payload = provider.request_payload(request.model_copy(deep=True), copy.deepcopy(passages), request.limits.maxOutputTokens)
         # Conservative local reservation, NOT exact provider tokenization. Count
         # full UTF-8 payload bytes plus framing allowance; reserve a second full
         # input for possible separately billed cache writes at the supplied ceiling.
-        input_reservation, per_attempt = reserve_attempt(payload, request.limits.maxOutputTokens, price)
+        if unpriced:
+            input_reservation, per_attempt = input_token_reservation(payload), None
+        else:
+            input_reservation, per_attempt = reserve_attempt(payload, request.limits.maxOutputTokens, price)
         deadline = started + request.limits.timeoutSeconds
         reserved = Decimal('0')
         reply = None
@@ -190,16 +210,17 @@ async def _execute(request, broker, provider, started):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise BoundaryError('TIMEOUT')
-            if (reserved + per_attempt > budget
+            if ((not unpriced and reserved + per_attempt > budget)
                     or usage['inputTokensEstimated'] + input_reservation > request.limits.maxInputTokens):
                 raise BoundaryError('BUDGET_EXHAUSTED')
-            reserved += per_attempt
+            if not unpriced:
+                reserved += per_attempt
             usage.update(attempts=attempt + 1, retries=attempt, externalCalls=attempt + 1,
-                         reservedCostUsd=format(reserved, 'f'),
+                         reservedCostUsd=None if unpriced else format(reserved, 'f'),
                          inputTokensEstimated=usage['inputTokensEstimated'] + input_reservation)
             # Reject unrepresentable accounting before transport. A later
             # schema/provenance failure must retain the observed call/usage.
-            AzureUsage.model_validate(usage)
+            usage_model.model_validate(usage)
             try:
                 reply = await asyncio.wait_for(provider.complete(
                     request.model_copy(deep=True), copy.deepcopy(passages),
@@ -217,7 +238,15 @@ async def _execute(request, broker, provider, started):
                 usage['billingUnknown'] = True
                 raise BoundaryError('TIMEOUT') from None
             except Exception:
-                usage['billingUnknown'] = True
+                observed = getattr(provider, 'last_usage', None)
+                if isinstance(observed, dict) and usage['attempts'] == 1:
+                    for source, target in [('inputTokens', 'modelInputTokens'), ('outputTokens', 'modelOutputTokens')]:
+                        count = observed.get(source)
+                        if type(count) is int and count >= 0:
+                            usage[target] = count
+                    usage['billingUnknown'] = any(usage[key] is None for key in ['modelInputTokens', 'modelOutputTokens'])
+                else:
+                    usage['billingUnknown'] = True
                 raise
         if reply is None:
             raise BoundaryError('PROVIDER_FAILURE')
@@ -225,19 +254,20 @@ async def _execute(request, broker, provider, started):
         known = reply.inputTokens is not None and reply.outputTokens is not None
         if not known:
             usage['billingUnknown'] = True
-        elif not usage['billingUnknown']:
+        if usage['attempts'] == 1 or not usage['billingUnknown']:
             usage['modelInputTokens'] = reply.inputTokens
             usage['modelOutputTokens'] = reply.outputTokens
-        if known and (reply.inputTokens > input_reservation or reply.outputTokens > request.limits.maxOutputTokens):
+        if ((reply.inputTokens is not None and reply.inputTokens > input_reservation)
+                or (reply.outputTokens is not None and reply.outputTokens > request.limits.maxOutputTokens)):
             raise BoundaryError('BUDGET_EXHAUSTED')
         if reply.cacheWriteTokens is not None and reply.cacheWriteTokens > input_reservation:
             usage['billingUnknown'] = True
             raise BoundaryError('BUDGET_EXHAUSTED')
-        candidate = _assemble(reply.content, request, broker, AzureUsage.model_validate(usage))
+        candidate = _assemble(reply.content, request, broker, usage_model.model_validate(usage))
         if time.monotonic() >= deadline:
             raise BoundaryError('TIMEOUT')
         usage['elapsedMs'] = round((time.monotonic() - started) * 1000, 3)
-        return candidate.model_copy(update={'usage': AzureUsage.model_validate(usage)}).model_dump(mode='json')
+        return candidate.model_copy(update={'usage': usage_model.model_validate(usage)}).model_dump(mode='json')
     except ValidationError:
         code = 'INVALID_SCHEMA'
     except BoundaryError as exc:
@@ -266,7 +296,8 @@ async def process_azure_bundle_async(bundle, provider=None):
         code = exc.code
     except Exception:
         code = 'PROVIDER_FAILURE'
-    return _failure(code, request, AzureUsage().model_dump(mode='json'), started)
+    usage_model = AzureUnpricedUsage if isinstance(request, ExtractionRequestV1_2) else AzureUsage
+    return _failure(code, request, usage_model().model_dump(mode='json'), started)
 
 
 async def process_azure_request_async(request, broker, provider=None):
@@ -285,7 +316,8 @@ async def process_azure_request_async(request, broker, provider=None):
         code = exc.code
     except Exception:
         code = 'PROVIDER_FAILURE'
-    return _failure(code, checked, AzureUsage().model_dump(mode='json'), started)
+    usage_model = AzureUnpricedUsage if isinstance(checked, ExtractionRequestV1_2) else AzureUsage
+    return _failure(code, checked, usage_model().model_dump(mode='json'), started)
 
 
 def process_azure_bundle(bundle, provider=None):
