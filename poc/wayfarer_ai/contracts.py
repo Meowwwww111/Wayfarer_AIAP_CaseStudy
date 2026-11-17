@@ -12,6 +12,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from .errors import BoundaryError
+
 SCHEMA_VERSION = "1.0"
 CONTRACT_VERSION = "WAYFARER-POC-SHARED-v0.1"
 FOUNDATION_SHA256 = "551afc3730b4be5f412da6abebfff954bddaf9534f41cbf954eb5d80bb7cd412"
@@ -262,3 +264,92 @@ class SyntheticBundle(ContractModel):
     dataClassification: Literal["synthetic"]
     request: ExtractionRequestV1
     artifacts: Annotated[list[SyntheticArtifact], Field(max_length=90)]
+
+
+# The fixture projection above remains API 1.0. Azure usage and configuration are
+# an explicit API 1.1 projection; provider output never chooses these versions.
+AZURE_SCHEMA_VERSION = "1.1"
+AZURE_PROMPT_VERSION = "azure-extraction-prompt-v1"
+AZURE_CONFIGURATION_VERSION = "azure-synthetic-v1"
+AZURE_EXTRACTOR_VERSION = "azure-extractor-v1"
+
+
+class ExtractionRequestV1_1(ExtractionRequestV1):
+    schemaVersion: Literal["1.1"] = AZURE_SCHEMA_VERSION
+    promptVersion: Literal["azure-extraction-prompt-v1"] = AZURE_PROMPT_VERSION
+    configurationVersion: Literal["azure-synthetic-v1"] = AZURE_CONFIGURATION_VERSION
+
+
+class AzureUsage(ContractModel):
+    mode: Literal["azure"] = "azure"
+    attempts: Annotated[int, Field(ge=0, le=3)] = 0
+    retries: Annotated[int, Field(ge=0, le=2)] = 0
+    pagesRead: NonnegativeInt = 0
+    inputTokensEstimated: NonnegativeInt = 0
+    outputTokensEstimated: NonnegativeInt = 0
+    elapsedMs: Annotated[float, Field(ge=0, allow_inf_nan=False)] = 0.0
+    externalCalls: NonnegativeInt = 0
+    modelInputTokens: NonnegativeInt | None = None
+    modelOutputTokens: NonnegativeInt | None = None
+    modelCostUsd: None = None
+    reservedCostUsd: DecimalText = "0"
+    billingUnknown: bool = False
+
+
+class ExtractionCandidateV1_1(ExtractionCandidateV1):
+    schemaVersion: Literal["1.1"] = AZURE_SCHEMA_VERSION
+    promptVersion: Literal["azure-extraction-prompt-v1"] = AZURE_PROMPT_VERSION
+    configurationVersion: Literal["azure-synthetic-v1"] = AZURE_CONFIGURATION_VERSION
+    usage: AzureUsage = Field(default_factory=AzureUsage)
+
+
+class ExtractionFailureV1_1(ExtractionFailureV1):
+    schemaVersion: Literal["1.1"] = AZURE_SCHEMA_VERSION
+    promptVersion: Literal["azure-extraction-prompt-v1"] = AZURE_PROMPT_VERSION
+    configurationVersion: Literal["azure-synthetic-v1"] = AZURE_CONFIGURATION_VERSION
+    usage: AzureUsage = Field(default_factory=AzureUsage)
+
+
+class SyntheticBundleV1_1(SyntheticBundle):
+    request: ExtractionRequestV1_1
+
+
+def _request_model(value: object) -> type[ExtractionRequestV1] | type[ExtractionRequestV1_1]:
+    version = value.get("schemaVersion", SCHEMA_VERSION) if isinstance(value, dict) else SCHEMA_VERSION
+    if version == SCHEMA_VERSION:
+        return ExtractionRequestV1
+    if version == AZURE_SCHEMA_VERSION:
+        return ExtractionRequestV1_1
+    raise BoundaryError("UNSUPPORTED_VERSION")
+
+
+def validate_request(value: object) -> ExtractionRequestV1 | ExtractionRequestV1_1:
+    """Select a supported projection and revalidate mutable in-process models."""
+    instance_type = type(value) if isinstance(value, BaseModel) else None
+    if instance_type is not None:
+        if instance_type not in (ExtractionRequestV1, ExtractionRequestV1_1):
+            raise BoundaryError("INVALID_SCHEMA")
+        value = value.model_dump(warnings=False)
+    model = _request_model(value)
+    if instance_type is not None and instance_type is not model:
+        raise BoundaryError("INVALID_SCHEMA")
+    parsed = model.model_validate(value)
+    return model.model_validate(parsed.model_dump(warnings=False))
+
+
+def validate_bundle(value: object) -> SyntheticBundle | SyntheticBundleV1_1:
+    """Admit only versioned synthetic bundles; never infer a real intake path."""
+    instance_type = type(value) if isinstance(value, BaseModel) else None
+    if instance_type is not None:
+        expected_request = {SyntheticBundle: ExtractionRequestV1,
+                            SyntheticBundleV1_1: ExtractionRequestV1_1}.get(instance_type)
+        if expected_request is None or type(value.request) is not expected_request:
+            raise BoundaryError("INVALID_SCHEMA")
+        value = value.model_dump(warnings=False)
+    request = value.get("request") if isinstance(value, dict) else None
+    request_model = _request_model(request)
+    model = SyntheticBundleV1_1 if request_model is ExtractionRequestV1_1 else SyntheticBundle
+    if instance_type is not None and instance_type is not model:
+        raise BoundaryError("INVALID_SCHEMA")
+    parsed = model.model_validate(value)
+    return model.model_validate(parsed.model_dump(warnings=False))

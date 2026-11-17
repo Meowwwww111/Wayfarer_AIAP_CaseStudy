@@ -13,7 +13,10 @@ import re
 
 from pydantic import ValidationError
 
-from .contracts import Citation, EvidencePage, EvidenceReference, ExtractionRequestV1, SyntheticBundle
+from .contracts import (
+    Citation, EvidencePage, EvidenceReference, ExtractionRequestV1, ExtractionRequestV1_1,
+    SyntheticBundle, SyntheticBundleV1_1, validate_bundle, validate_request,
+)
 from .errors import BoundaryError
 
 
@@ -31,7 +34,7 @@ def canonical_digest(pages: list[EvidencePage] | list[dict]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _refs(request: ExtractionRequestV1) -> list[EvidenceReference]:
+def _refs(request: ExtractionRequestV1 | ExtractionRequestV1_1) -> list[EvidenceReference]:
     return request.evidenceRefs + request.policyRefs + request.hrRefs
 
 
@@ -40,13 +43,13 @@ def _same_reference_except_pages(left: EvidenceReference, right: EvidenceReferen
 
 
 class EvidenceBroker:
-    def __init__(self, bundle: SyntheticBundle):
+    def __init__(self, bundle: SyntheticBundle | SyntheticBundleV1_1):
         # Revalidate copies: model_copy/update and in-process mutable model instances
         # must never bypass the boundary. Capture an immutable independent snapshot.
         try:
-            if not isinstance(bundle, SyntheticBundle) or bundle.dataClassification != "synthetic":
+            if type(bundle) not in (SyntheticBundle, SyntheticBundleV1_1) or bundle.dataClassification != "synthetic":
                 raise BoundaryError("PRIVACY_BLOCKED")
-            self._bundle = SyntheticBundle.model_validate(bundle.model_dump(warnings=False))
+            self._bundle = validate_bundle(bundle)
         except ValidationError:
             raise BoundaryError("INVALID_SCHEMA") from None
         self._artifacts = {}
@@ -80,7 +83,9 @@ class EvidenceBroker:
         self._issued_categories = {r.evidenceId: category for category in ("evidenceRefs", "policyRefs", "hrRefs") for r in getattr(self._bundle.request, category)}
         self._check_request(self._bundle.request)
 
-    def _check_request(self, request: ExtractionRequestV1) -> ExtractionRequestV1:
+    def _check_request(self, request: ExtractionRequestV1 | ExtractionRequestV1_1) -> ExtractionRequestV1 | ExtractionRequestV1_1:
+        if type(request) not in (ExtractionRequestV1, ExtractionRequestV1_1):
+            raise BoundaryError("INVALID_SCHEMA")
         # Check scope before schema errors so callers receive an actionable safe
         # scope code without reflecting any mismatched source value.
         if request.claimId != self._bundle.request.claimId:
@@ -90,12 +95,15 @@ class EvidenceBroker:
         if (request.operationId != self._bundle.request.operationId
                 or request.correlationId != self._bundle.request.correlationId):
             raise BoundaryError("UNAUTHORIZED_SCOPE")
+        for name in ("schemaVersion", "promptVersion", "configurationVersion"):
+            if getattr(request, name) != getattr(self._bundle.request, name):
+                raise BoundaryError("UNAUTHORIZED_SCOPE")
         for category in ("evidenceRefs", "policyRefs", "hrRefs"):
             for ref in getattr(request, category):
                 if self._issued_categories.get(ref.evidenceId) != category:
                     raise BoundaryError("UNAUTHORIZED_SCOPE")
         try:
-            checked = ExtractionRequestV1.model_validate(request.model_dump(warnings=False))
+            checked = validate_request(request)
         except ValidationError:
             raise BoundaryError("INVALID_SCHEMA") from None
         issued_limits = self._bundle.request.limits
@@ -121,7 +129,7 @@ class EvidenceBroker:
                 raise BoundaryError("UNAUTHORIZED_SCOPE")
         return checked
 
-    def read(self, request: ExtractionRequestV1, ref: EvidenceReference, page: int) -> list[Passage]:
+    def read(self, request: ExtractionRequestV1 | ExtractionRequestV1_1, ref: EvidenceReference, page: int) -> list[Passage]:
         checked = self._check_request(request)
         allowed = next((r for r in _refs(checked) if r.evidenceId == ref.evidenceId), None)
         if allowed is None or page not in allowed.pages:
@@ -133,7 +141,7 @@ class EvidenceBroker:
         return [Passage(p.citation.model_copy(deep=True), p.text, p.readable)
                 for key, p in self._passages.items() if key[0] == ref.evidenceId and key[1] == page]
 
-    def retrieve(self, request: ExtractionRequestV1) -> list[Passage]:
+    def retrieve(self, request: ExtractionRequestV1 | ExtractionRequestV1_1) -> list[Passage]:
         checked = self._check_request(request)
         results = []
         for ref in _refs(checked):
@@ -141,7 +149,7 @@ class EvidenceBroker:
                 results.extend(self.read(checked, ref, page))
         return results
 
-    def resolve(self, request: ExtractionRequestV1, citation: Citation) -> Passage:
+    def resolve(self, request: ExtractionRequestV1 | ExtractionRequestV1_1, citation: Citation) -> Passage:
         checked = self._check_request(request)
         allowed = next((r for r in _refs(checked) if r.evidenceId == citation.evidenceId), None)
         if allowed is None or citation.page not in allowed.pages:

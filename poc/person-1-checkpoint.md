@@ -124,3 +124,60 @@ The user explicitly requested a new branch named “AI Processing part” and a 
 Fresh pre-commit verification: `python -m unittest discover -v` passed all 53 tests in 0.490 seconds, and `git diff --check` passed. Implementation source hashes still identify the measured synthetic build; only publication chronology was updated.
 
 Publication succeeded with the repository's existing Git configuration: `git push -u origin AI-Processing-part` created the remote branch and configured upstream tracking. The implementation commit is `51d5a72` (52 files). Earlier probes that overrode SSH configuration and tried HTTPS failed; the unmodified Git push used the existing configured authentication successfully. No force push, credential retrieval or remote URL change was needed. This checkpoint correction is committed and pushed as a small follow-up to the implementation commit.
+
+
+## Azure implementation addendum — 17 November 2026
+
+The user asked to proceed with work that can be completed locally and supplied Azure configuration names in `.env`. Reading the allowlisted settings is now authorized. The file was read locally for configuration checks, never displayed, modified, uploaded or added to Git. Endpoint/key/chat deployment are present and structurally valid; no authentication or deployment-capability claim follows from this presence check. The embedding setting is unused by the baseline extraction path. No actual provider request has been sent. The earlier checkpoint's statements that `.env` was unopened apply to the initial implementation stage only.
+
+Implemented: async HTTPX Azure/OpenAI-compatible v1 Chat Completions adapter, fixed versioned model prompt and strict model-facing schema, explicit environment selection, bounded response/total time, redirects disabled, finite safe failures, selective retry with the longest retry delay, per-attempt conservative cost reservation, reported-token accounting and explicit billing uncertainty. No SDK/provider/model fallback. Provider content supplies cited facts only; code supplies identity/units/review flags. The Azure path supports admitted synthetic prose through literal value/citation checks; it does not use the fixture parser as a fallback or prove semantic truth/completeness. No raw PDF/image/OCR or real-client intake is enabled.
+
+Compatibility: existing schema1.0 fixture models/schemas remain unchanged. Explicit schema1.1 request/candidate/failure/bundle and AzureUsage are separately generated; Azure prompt `azure-extraction-prompt-v1`, configuration `azure-synthetic-v1`, extractor `azure-extractor-v1`. In-process requests require1.1. CLI upgrade occurs only on explicit Azure selection; Person 2 ratification remains pending. Shared foundation identifier/hash remain unchanged.
+
+Configuration: actual `.env` readiness reports configured=true, hasTokenPriceCeiling=false, hasPricingReference=false, externalCalls=0. Existing course prices are zero and are not interpreted as free service. Live sends require explicit operator opt-in, reviewed positive `WAYFARER_AZURE_TOKEN_PRICE_CEILING_PER_M`, an opaque `WAYFARER_AZURE_PRICING_REFERENCE`, and a positive issued budget. A question is pending for one synthetic flight request, no retries, at most1,200 completion tokens, with user-approved spend and reviewed ceiling. The original no-provider-call constraint has not been assumed lifted by credential presence alone. Neither elapsed waiting time nor no answer grants permission.
+
+Tests actually run:
+
+- `python -m unittest discover -v`: **118 passed**, 0.981s, no errors/warnings. Full output `eval/results/azure-update-unittest-results.txt`.
+- `python -m eval.smoke_azure`: all eight checks passed, one **mock** transport request, zero actual provider calls. `eval/results/azure-offline-smoke.json` labels the canned response and simulated usage. This is transport/boundary evidence, not model extraction performance.
+- `python -m poc.wayfarer_ai --mode azure --check-config`: boolean readiness only, zero calls, saved to `eval/results/azure-config-readiness.json`.
+- `python -m eval.run --output eval/results/fixture-evaluation-azure-update.json`: original six development cases retain32 facts/citations,6 policy passages,6 correct referral/reason outcomes, no failures. The preexisting user-modified `eval/results/fixture-evaluation.json` was preserved; a new result path was used.
+- `python -m eval.smoke_person2`: original1.0 read-only consumer simulation still passes; actual Person 2 integration remains not run.
+- All eight generated schema files checked against runtime models. `git diff --check` passed.
+
+Independent review reproduced and fixed: public direct adapter budget/output-limit bypass; too-early retry from conflicting retry headers; rejection of valid empty tool-call arrays; high-precision reservations causing lost post-send accounting. Regressions passed before this final run. Reservations round upward to representable decimals before HTTP, retaining headroom for bounded retry totals. They use conservative UTF-8 sizing/frame allowance and a reviewed all-in price ceiling, not verified provider tokenizer/invoice amounts. ModelCostUsd remains null; unknown/ambiguous post-send usage remains explicit and reservations are not refunded for a retry.
+
+Dependencies: HTTPX0.28.1 and its installed transitive packages pinned in `poc/requirements.lock`; no packages installed. Secrets, actual provider/model names and endpoint values are absent from reports. Development case values/pricing in tests are explicitly synthetic. Existing real-client archive, Harness workstream, deck, study guide and reusable scoping skill remain untouched. This update uses the existing `AI-Processing-part` branch and earlier explicit Git-publication authorization. Its new implementation/evidence files are committed and pushed separately from the preexisting modified fixture report; final Git verification supplies the publication outcome. It does not alter the initial publication record above.
+
+Current task status: P1-04 implementation is now review-ready with offline transport evidence; live endpoint/model qualification remains pending permission/budget/pricing. P1-05/06 actual-model and client-data evaluations remain incomplete. OPEN-004/005/006/010 and approved policies/Finance truth still govern real data. Next ready step after the pending answer is the single bounded synthetic live request, then honest evaluation of its observed response; no broader model evaluation or raw data access is inferred.
+
+Exact Azure-update files (preexisting modified fixture report excluded):
+
+- `.env.example`
+- `README.md`
+- `design/azure-provider-integration.md`
+- `design/contracts/ExtractionCandidateV1_1.schema.json`
+- `design/contracts/ExtractionFailureV1_1.schema.json`
+- `design/contracts/ExtractionRequestV1_1.schema.json`
+- `design/contracts/SyntheticBundleV1_1.schema.json`
+- `design/person-1-ai-boundary.md`
+- `design/person-2-integration.md`
+- `eval/fixtures/azure-narrative.json`
+- `eval/results/azure-config-readiness.json`
+- `eval/results/azure-offline-smoke.json`
+- `eval/results/azure-offline-verification.json`
+- `eval/results/azure-update-unittest-results.txt`
+- `eval/results/fixture-evaluation-azure-update.json`
+- `eval/smoke_azure.py`
+- `eval/tests/test_azure_cli.py`
+- `eval/tests/test_azure_contracts.py`
+- `eval/tests/test_azure_pipeline.py`
+- `eval/tests/test_azure_provider.py`
+- `poc/person-1-checkpoint.md`
+- `poc/prompts/azure-extraction-v1.txt`
+- `poc/requirements.lock`
+- `poc/wayfarer_ai/__main__.py`
+- `poc/wayfarer_ai/azure_pipeline.py`
+- `poc/wayfarer_ai/azure_provider.py`
+- `poc/wayfarer_ai/contracts.py`
+- `poc/wayfarer_ai/evidence.py`
