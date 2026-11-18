@@ -1,0 +1,20 @@
+{
+  "measurementKind": "Synthetic authority/source simulation and offline HTTP MockTransport only",
+  "actualProviderCalls": 0,
+  "actualClientDataProcessed": false,
+  "actualPerson2Integration": "pending",
+  "mockTransportRequests": 1,
+  "checks": {
+    "defaultDenialBeforeFetch": true,
+    "pdfAndJsonDecoded": true,
+    "version13": true,
+    "exactPhysicalPdfPage": true,
+    "physicalAnchor": true,
+    "blankPageIsExplicitGap": true,
+    "candidateUnverified": true,
+    "revocationBlocksCachedRead": true
+  },
+  "passed": true,
+  "candidateOutcome": "NeedsInformation",
+  "note": "Synthetic approvals and sanitized-origin projection are not real client permission or a sanitization guarantee."
+}

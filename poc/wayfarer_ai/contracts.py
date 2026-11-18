@@ -1,7 +1,7 @@
 """Strict concrete API-01/02/03 projection of WAYFARER-POC-SHARED-v0.1.
 
 This projection awaits Person 2 review. All facts remain unverified candidates.
-Only synthetic section text is admitted by this development implementation.
+Synthetic bundles and separately authorized sanitized references use distinct projections.
 """
 from __future__ import annotations
 
@@ -352,7 +352,37 @@ class SyntheticBundleV1_2(SyntheticBundleV1_1):
     request: ExtractionRequestV1_2
 
 
-def _request_model(value: object) -> type[ExtractionRequestV1] | type[ExtractionRequestV1_1] | type[ExtractionRequestV1_2]:
+PERMITTED_SCHEMA_VERSION = "1.3"
+PERMITTED_CONFIGURATION_VERSION = "azure-permitted-v1"
+
+
+class EvidenceReferenceV1_3(EvidenceReference):
+    """Upstream sanitized reference; authority is an out-of-band trusted hook."""
+    origin: Literal["sanitized"] = "sanitized"
+
+
+class ExtractionRequestV1_3(ExtractionRequestV1_1):
+    schemaVersion: Literal["1.3"] = PERMITTED_SCHEMA_VERSION
+    configurationVersion: Literal["azure-permitted-v1"] = PERMITTED_CONFIGURATION_VERSION
+    evidenceRefs: Annotated[list[EvidenceReferenceV1_3], Field(max_length=50)]
+    policyRefs: Annotated[list[EvidenceReferenceV1_3], Field(max_length=20)] = Field(default_factory=list)
+    hrRefs: Annotated[list[EvidenceReferenceV1_3], Field(max_length=20)] = Field(default_factory=list)
+    processingContextRef: Identifier
+
+
+class ExtractionCandidateV1_3(ExtractionCandidateV1_1):
+    schemaVersion: Literal["1.3"] = PERMITTED_SCHEMA_VERSION
+    configurationVersion: Literal["azure-permitted-v1"] = PERMITTED_CONFIGURATION_VERSION
+    processingContextRef: Identifier
+
+
+class ExtractionFailureV1_3(ExtractionFailureV1_1):
+    schemaVersion: Literal["1.3"] = PERMITTED_SCHEMA_VERSION
+    configurationVersion: Literal["azure-permitted-v1"] = PERMITTED_CONFIGURATION_VERSION
+    processingContextRef: Identifier | None = None
+
+
+def _request_model(value: object) -> type[ExtractionRequestV1] | type[ExtractionRequestV1_1] | type[ExtractionRequestV1_2] | type[ExtractionRequestV1_3]:
     version = value.get("schemaVersion", SCHEMA_VERSION) if isinstance(value, dict) else SCHEMA_VERSION
     if version == SCHEMA_VERSION:
         return ExtractionRequestV1
@@ -360,14 +390,16 @@ def _request_model(value: object) -> type[ExtractionRequestV1] | type[Extraction
         return ExtractionRequestV1_1
     if version == AZURE_UNPRICED_SCHEMA_VERSION:
         return ExtractionRequestV1_2
+    if version == PERMITTED_SCHEMA_VERSION:
+        return ExtractionRequestV1_3
     raise BoundaryError("UNSUPPORTED_VERSION")
 
 
-def validate_request(value: object) -> ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2:
+def validate_request(value: object) -> ExtractionRequestV1 | ExtractionRequestV1_1 | ExtractionRequestV1_2 | ExtractionRequestV1_3:
     """Select a supported projection and revalidate mutable in-process models."""
     instance_type = type(value) if isinstance(value, BaseModel) else None
     if instance_type is not None:
-        if instance_type not in (ExtractionRequestV1, ExtractionRequestV1_1, ExtractionRequestV1_2):
+        if instance_type not in (ExtractionRequestV1, ExtractionRequestV1_1, ExtractionRequestV1_2, ExtractionRequestV1_3):
             raise BoundaryError("INVALID_SCHEMA")
         value = value.model_dump(warnings=False)
     model = _request_model(value)
@@ -388,7 +420,11 @@ def validate_bundle(value: object) -> SyntheticBundle | SyntheticBundleV1_1 | Sy
             raise BoundaryError("INVALID_SCHEMA")
         value = value.model_dump(warnings=False)
     request = value.get("request") if isinstance(value, dict) else None
+    if isinstance(request, BaseModel) and getattr(request, "schemaVersion", None) == PERMITTED_SCHEMA_VERSION:
+        raise BoundaryError("PRIVACY_BLOCKED")
     request_model = _request_model(request)
+    if request_model is ExtractionRequestV1_3:
+        raise BoundaryError("PRIVACY_BLOCKED")
     model = {ExtractionRequestV1: SyntheticBundle, ExtractionRequestV1_1: SyntheticBundleV1_1,
              ExtractionRequestV1_2: SyntheticBundleV1_2}[request_model]
     if instance_type is not None and instance_type is not model:

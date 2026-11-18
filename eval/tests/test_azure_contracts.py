@@ -161,7 +161,7 @@ class AzureContractTests(ContractAssertions):
                 self.assertIsNot(copied.request, parsed.request)
 
     def test_helpers_reject_unknown_versions_without_fallback(self):
-        for version in ("1.3", "2.0", None, 1.1, True):
+        for version in ("1.4", "2.0", None, 1.1, True):
             with self.subTest(version=version):
                 data = bundle_data()
                 data["request"]["schemaVersion"] = version

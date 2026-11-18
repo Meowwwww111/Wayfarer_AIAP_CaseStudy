@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "CaseDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "caseDigest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Casedigest",
+          "type": "string"
+        },
+        "caseId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Caseid",
+          "type": "string"
+        },
+        "caseRef": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Caseref",
+          "type": "string"
+        },
+        "familyId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Familyid",
+          "type": "string"
+        },
+        "labelAuthority": {
+          "enum": [
+            "developer_synthetic",
+            "finance_confirmed"
+          ],
+          "title": "Labelauthority",
+          "type": "string"
+        },
+        "labelRef": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Labelref"
+        },
+        "labelStatus": {
+          "enum": [
+            "labelled",
+            "missing"
+          ],
+          "title": "Labelstatus",
+          "type": "string"
+        },
+        "labelVersion": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Labelversion"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "sourceDigest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sourcedigest",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Split",
+          "type": "string"
+        }
+      },
+      "required": [
+        "caseId",
+        "familyId",
+        "split",
+        "revision",
+        "caseRef",
+        "caseDigest",
+        "sourceDigest",
+        "labelAuthority",
+        "labelStatus"
+      ],
+      "title": "CaseDescriptor",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "caseCount": {
+      "anyOf": [
+        {
+          "maximum": 100000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Casecount"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/CaseDescriptor"
+      },
+      "maxItems": 10000,
+      "title": "Cases",
+      "type": "array"
+    },
+    "dataClassification": {
+      "enum": [
+        "synthetic",
+        "sanitized_client"
+      ],
+      "title": "Dataclassification",
+      "type": "string"
+    },
+    "datasetId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Datasetid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "evaluation-dataset-v1",
+      "default": "evaluation-dataset-v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "datasetId",
+    "version",
+    "dataClassification",
+    "cases"
+  ],
+  "title": "DatasetManifest",
+  "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "clientPermissionRef": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Clientpermissionref",
+      "type": "string"
+    },
+    "expiresAt": {
+      "title": "Expiresat",
+      "type": "string"
+    },
+    "grantId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Grantid",
+      "type": "string"
+    },
+    "passportBoundaryRef": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Passportboundaryref",
+      "type": "string"
+    },
+    "passportBoundaryVerified": {
+      "const": true,
+      "title": "Passportboundaryverified",
+      "type": "boolean"
+    },
+    "permissionsVerified": {
+      "const": true,
+      "title": "Permissionsverified",
+      "type": "boolean"
+    },
+    "processingContextRef": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Processingcontextref",
+      "type": "string"
+    },
+    "processingLocationRef": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Processinglocationref",
+      "type": "string"
+    },
+    "providerFingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Providerfingerprint",
+      "type": "string"
+    },
+    "requestDigest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Requestdigest",
+      "type": "string"
+    },
+    "retentionPolicyRef": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Retentionpolicyref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "grantId",
+    "requestDigest",
+    "providerFingerprint",
+    "processingContextRef",
+    "processingLocationRef",
+    "retentionPolicyRef",
+    "clientPermissionRef",
+    "passportBoundaryRef",
+    "permissionsVerified",
+    "passportBoundaryVerified",
+    "expiresAt"
+  ],
+  "title": "AdmissionGrant",
+  "type": "object"
+}

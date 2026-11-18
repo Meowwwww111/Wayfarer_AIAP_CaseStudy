@@ -126,6 +126,74 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(usage["knownInputTokens"], 0)
         self.assertIsNone(report["cases"][0]["usage"]["modelInputTokens"])
 
+    def test_general_metadata_and_injected_citations_preserve_test_classification(self):
+        from eval.datasets import load_dataset
+        from eval.tests.test_datasets import MemoryResolver, MockAuthority, synthetic_case, manifest_for
+        case = synthetic_case("custom-case-90", "custom-family-90", "test")
+        loaded = load_dataset(manifest_for([case]), split="test", resolver=MemoryResolver([case]), authority=MockAuthority())
+        calls = []
+        def citation_factory(bundle):
+            calls.append(bundle["request"]["claimId"])
+            return lambda citation: True
+        report = evaluate(loaded.cases, processor=lambda bundle: {"outcome": "Failed"}, dataset_metadata=loaded.metadata, citation_resolver_factory=citation_factory)
+        self.assertEqual(report["dataset"]["datasetId"], "dataset-demo")
+        self.assertEqual(report["dataset"]["split"], "test")
+        self.assertEqual(report["dataset"]["heldOutCaseCount"], 1)
+        self.assertEqual(report["dataset"]["exposureState"], "synthetic_demo")
+        self.assertEqual(len(calls), 1)
+
+    def test_processor_cannot_mutate_truth_or_original_input(self):
+        cases = deepcopy(self.cases[:1])
+        before = deepcopy(cases)
+        def mutating_processor(bundle):
+            bundle.clear()
+            return {"outcome": "Failed"}
+        report = evaluate(cases, processor=mutating_processor)
+        self.assertEqual(cases, before)
+        self.assertEqual(report["metrics"]["failedCases"], 1)
+        self.assertEqual(report["metrics"]["extraction"]["expectedFacts"], 11)
+
+    def test_unlabelled_development_cases_are_visible_without_invented_truth(self):
+        from eval.datasets import load_dataset
+        from eval.tests.test_datasets import MemoryResolver, synthetic_case, manifest_for
+        case = synthetic_case(); case["expected"] = None
+        loaded = load_dataset(manifest_for([case], missing=[case["caseId"]]), split="development", resolver=MemoryResolver([case]))
+        calls = []
+        report = evaluate(loaded.cases, processor=lambda bundle: calls.append(bundle), dataset_metadata=loaded.metadata)
+        self.assertEqual(report["metrics"]["unlabelledCases"], 1)
+        self.assertEqual(report["metrics"]["extraction"]["expectedFacts"], 0)
+        self.assertIsNone(report["cases"][0]["expectedReferral"])
+        self.assertEqual(calls, [])
+
+    def test_unsafe_case_metadata_fails_before_processing_without_echo(self):
+        from eval.datasets import DatasetError
+        cases = deepcopy(self.cases[:1]); cases[0]["family"] = "SYNTHETIC PROHIBITED RAW FAMILY"
+        calls = []
+        with self.assertRaises(DatasetError) as caught:
+            evaluate(cases, processor=lambda bundle: calls.append(bundle))
+        self.assertNotIn("PROHIBITED", str(caught.exception))
+        self.assertEqual(calls, [])
+
+    def test_malformed_observation_retains_failure_denominators(self):
+        report = evaluate(self.cases[:1], processor=lambda bundle: {"outcome": [], "error": {"code": []}, "usage": "SYNTHETIC-PROHIBITED"})
+        self.assertEqual(report["metrics"]["failedCases"], 1)
+        self.assertEqual(report["metrics"]["extraction"]["missingFacts"], 11)
+        import json
+        self.assertNotIn("SYNTHETIC-PROHIBITED", json.dumps(report))
+
+    def test_fixture_external_or_unknown_usage_cannot_claim_zero_spend(self):
+        for usage, status in (({"externalCalls": 1}, "mode_mismatch"), ({}, "unknown")):
+            with self.subTest(status=status):
+                report = evaluate(self.cases[:1], processor=lambda bundle: {"outcome": "Failed", "usage": usage}, mode="fixture")
+                self.assertIsNone(report["cost"]["externalProviderSpendUsd"])
+                self.assertIsNone(report["cost"]["actualModelCostUsd"])
+                self.assertEqual(report["cost"]["accountingStatus"], status)
+                self.assertNotIn("no paid calls", report["cost"]["prices"])
+                self.assertNotEqual(report["configuration"]["actualProvider"], "disabled")
+        verified = evaluate(self.cases[:1])
+        self.assertEqual(verified["cost"]["externalCalls"], 0)
+        self.assertEqual(verified["cost"]["externalProviderSpendUsd"], "0")
+
     def test_wrong_and_fabricated_citations_do_not_receive_credit(self):
         case = self.cases[0]
         fact = dict(case["expected"]["facts"][0])

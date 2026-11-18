@@ -99,3 +99,12 @@ The user explicitly approved unpriced synthetic testing. New1.2 models (`Extract
 Compact handles are internal to the model exchange; returned candidates still contain complete exact citations. Valid unknown output with no citation becomes an explicit MISSING issue, not an uncited/null fact or zero entitlement. Both known token counters are guarded independently; invalid/unknown citation responses preserve available actual usage. No model/citation format can approve a claim.
 
 Current measured evidence:6/6 optimized development cases,32/32 facts/citations,6/6 referral/reason outcomes; original baseline failures and15-call development ledger are in `eval/results/azure-token-baseline-comparison.json`. These are live synthetic tests, not your application's integrated acceptance. Review schema1.2 compatibility/authority semantics and connect your authoritative validator; approved real-data/Finance/holdout work is still gated.
+
+
+## Permitted evidence1.3 and general evaluation connection
+
+The next integration paths are now implemented rather than placeholder instructions. Read [the permitted evidence/evaluation guide](permitted-evidence-and-evaluation.md). You supply authenticated `AdmissionAuthority` and `AdmittedSource` implementations to `PermittedEvidenceBroker`; it denies before access by default and revalidates exact provider/request/policy context. `AdmittedDocumentDecoder` supports approved sanitized PDF text layers and page-section JSON, verifies hashes and preserves exact physical pages. No raw client upload/permission bypass or OCR path is provided.
+
+New1.3 request/candidate/failure schemas separately version sanitized references and processingContextRef; original1.0–1.2 models remain unchanged. Its priced model gates do not inherit the user's synthetic unpriced permission. Only synthetic mock authority/source/HTTP exercised this new path; actual client readiness and your service integration remain pending.
+
+For evaluation, provide a custodian-controlled metadata manifest, case resolver, dataset authority, processor and admitted citation resolver to `eval.custodian.run_dataset`. New loaders accept arbitrary case IDs and actual split/provenance. Group/source hashes prevent direct split reuse; labels stay outside model inputs. Final runs require complete labels, freeze equality and a protected atomic run record. Keep real final cases outside coding-agent folders and report custodianship as an assertion, not proof of independence. Run the two offline smoke commands in the guide before connecting your real services.

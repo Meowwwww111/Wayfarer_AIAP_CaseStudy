@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "FrozenVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "digest"
+      ],
+      "title": "FrozenVersion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "configuration": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "evaluator": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "extraction": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "harness": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "policy": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "prompt": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "provider": {
+      "$ref": "#/$defs/FrozenVersion"
+    },
+    "schemaVersion": {
+      "const": "evaluation-freeze-v1",
+      "default": "evaluation-freeze-v1",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "extraction",
+    "prompt",
+    "configuration",
+    "provider",
+    "policy",
+    "harness",
+    "evaluator"
+  ],
+  "title": "CustodianFrozenConfig",
+  "type": "object"
+}

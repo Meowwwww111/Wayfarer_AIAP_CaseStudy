@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import hashlib
 from decimal import Decimal
 import json
 import re
@@ -19,9 +20,11 @@ from .contracts import (
     AzureUsage, AzureUnpricedUsage, Citation, ContractModel, Fact, FieldName, FIELD_UNITS, Issue,
     ExtractionRequestV1_1, ExtractionCandidateV1_1, ExtractionFailureV1_1,
     ExtractionRequestV1_2, ExtractionCandidateV1_2, ExtractionFailureV1_2,
+    ExtractionRequestV1_3, ExtractionCandidateV1_3, ExtractionFailureV1_3,
     SyntheticBundleV1_1, validate_bundle, validate_request,
 )
 from .evidence import EvidenceBroker
+from .admission import PermittedEvidenceBroker
 from .errors import BoundaryError
 from .pipeline import parse_json, _citation_key, _issue_key
 
@@ -85,13 +88,16 @@ def validate_azure_candidate(candidate, request, broker):
         request = validate_request(request)
         if not isinstance(request, ExtractionRequestV1_1):
             raise BoundaryError('UNSUPPORTED_VERSION')
-        candidate_model = ExtractionCandidateV1_2 if isinstance(request, ExtractionRequestV1_2) else ExtractionCandidateV1_1
+        candidate_model = (ExtractionCandidateV1_3 if isinstance(request, ExtractionRequestV1_3) else
+                           ExtractionCandidateV1_2 if isinstance(request, ExtractionRequestV1_2) else ExtractionCandidateV1_1)
         candidate = candidate_model.model_validate(
             candidate.model_dump(warnings=False) if isinstance(candidate, ExtractionCandidateV1_1) else candidate)
         for name in ('schemaVersion', 'operationId', 'correlationId', 'claimId', 'claimVersion',
                      'contractVersion', 'promptVersion', 'configurationVersion'):
             if getattr(candidate, name) != getattr(request, name):
                 raise BoundaryError('UNAUTHORIZED_SCOPE')
+        if isinstance(request, ExtractionRequestV1_3) and candidate.processingContextRef != request.processingContextRef:
+            raise BoundaryError('UNAUTHORIZED_SCOPE')
         if candidate.extractorVersion != 'azure-extractor-v1':
             raise BoundaryError('UNSUPPORTED_VERSION')
         passages = broker.retrieve(request)
@@ -145,14 +151,16 @@ def _assemble(content, request, broker, usage):
         facts = list(grouped.values())
         missing, conflicts, policies = _issues(request, facts, broker.retrieve(request))
         referral = bool(missing or conflicts)
-        candidate_model = ExtractionCandidateV1_2 if isinstance(request, ExtractionRequestV1_2) else ExtractionCandidateV1_1
+        candidate_model = (ExtractionCandidateV1_3 if isinstance(request, ExtractionRequestV1_3) else
+                           ExtractionCandidateV1_2 if isinstance(request, ExtractionRequestV1_2) else ExtractionCandidateV1_1)
+        context = {'processingContextRef': request.processingContextRef} if isinstance(request, ExtractionRequestV1_3) else {}
         result = candidate_model(
             operationId=request.operationId, correlationId=request.correlationId,
             claimId=request.claimId, claimVersion=request.claimVersion,
             facts=facts, missingInformation=missing, discrepancies=conflicts,
             policyPassages=policies, outcome='NeedsInformation' if referral else 'ExtractedUnverified',
             explanation='REVIEW_REQUIRED' if referral else 'UNVERIFIED_CANDIDATES',
-            extractorVersion='azure-extractor-v1', usage=usage,
+            extractorVersion='azure-extractor-v1', usage=usage, **context,
         )
         return validate_azure_candidate(result, request, broker)
     except ValidationError:
@@ -162,15 +170,17 @@ def _assemble(content, request, broker, usage):
 def _failure(code, request, usage, started):
     usage['elapsedMs'] = round((time.monotonic() - started) * 1000, 3)
     unpriced = isinstance(request, ExtractionRequestV1_2) or usage.get('spendPolicy') == 'user_approved_unpriced'
-    failure_model = ExtractionFailureV1_2 if unpriced else ExtractionFailureV1_1
+    permitted = isinstance(request, ExtractionRequestV1_3)
+    failure_model = ExtractionFailureV1_3 if permitted else ExtractionFailureV1_2 if unpriced else ExtractionFailureV1_1
     usage_model = AzureUnpricedUsage if unpriced else AzureUsage
+    context = {'processingContextRef': request.processingContextRef} if permitted else {}
     return failure_model(
         operationId=request.operationId if request else None,
         correlationId=request.correlationId if request else None,
         claimId=request.claimId if request else None,
         claimVersion=request.claimVersion if request else None,
         outcome='PolicyBlocked' if code in {'PRIVACY_BLOCKED', 'POLICY_BLOCKED', 'PROVIDER_DISABLED'} else 'Failed',
-        error={'code': code, 'retryable': False}, usage=usage_model.model_validate(usage),
+        error={'code': code, 'retryable': False}, usage=usage_model.model_validate(usage), **context,
     ).model_dump(mode='json')
 
 
@@ -182,6 +192,11 @@ async def _execute(request, broker, provider, started):
     try:
         if provider is None or not provider.allow_external:
             raise BoundaryError('PROVIDER_DISABLED')
+        if isinstance(request, ExtractionRequestV1_3):
+            if type(broker) is not PermittedEvidenceBroker:
+                raise BoundaryError('PRIVACY_BLOCKED')
+            fingerprint = hashlib.sha256((provider.config.endpoint + '|' + provider.config.chatDeployment).encode()).hexdigest()
+            broker.authorize_processing(fingerprint)
         price = provider.config.tokenPriceCeilingUsdPerMillion
         if unpriced:
             if not getattr(provider, 'allow_unpriced', False):
@@ -222,6 +237,8 @@ async def _execute(request, broker, provider, started):
             # schema/provenance failure must retain the observed call/usage.
             usage_model.model_validate(usage)
             try:
+                if isinstance(request, ExtractionRequestV1_3):
+                    broker.authorize_processing(fingerprint)
                 reply = await asyncio.wait_for(provider.complete(
                     request.model_copy(deep=True), copy.deepcopy(passages),
                     max_output_tokens=request.limits.maxOutputTokens, timeout_seconds=remaining), timeout=remaining)
@@ -266,6 +283,8 @@ async def _execute(request, broker, provider, started):
         candidate = _assemble(reply.content, request, broker, usage_model.model_validate(usage))
         if time.monotonic() >= deadline:
             raise BoundaryError('TIMEOUT')
+        if isinstance(request, ExtractionRequestV1_3):
+            broker.authorize_processing(fingerprint)
         usage['elapsedMs'] = round((time.monotonic() - started) * 1000, 3)
         return candidate.model_copy(update={'usage': usage_model.model_validate(usage)}).model_dump(mode='json')
     except ValidationError:
@@ -307,7 +326,10 @@ async def process_azure_request_async(request, broker, provider=None):
         checked = validate_request(request)
         if not isinstance(checked, ExtractionRequestV1_1):
             raise BoundaryError('UNSUPPORTED_VERSION')
-        if not isinstance(broker, EvidenceBroker):
+        if isinstance(checked, ExtractionRequestV1_3):
+            if type(broker) is not PermittedEvidenceBroker:
+                raise BoundaryError('PRIVACY_BLOCKED')
+        elif not isinstance(broker, EvidenceBroker):
             raise BoundaryError('PRIVACY_BLOCKED')
         return await _execute(checked, broker, provider, started)
     except ValidationError:

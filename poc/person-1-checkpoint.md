@@ -259,3 +259,68 @@ Exact live-baseline/optimization update paths (preexisting modified fixture repo
 - `poc/wayfarer_ai/evidence.py`
 - `scope/person-1-open-questions.md`
 - `scope/person-1-traceability.md`
+
+
+## Permitted-document and general-evaluation build — 18 November2026
+
+The user authorized proceeding with the two remaining Person1 build items. Implemented both without reading `.env`, opening the restricted client archive, connecting to actual Person2 systems, installing packages or making new provider calls. The preexisting modified `eval/results/fixture-evaluation.json` remains untouched and excluded from publication.
+
+**Permitted evidence1.3:** new strict sanitized reference/request/candidate/failure projection, processingContextRef and trusted authority/source/decoder protocols. The broker defaults to denial before any bytes are fetched or parsed, binds an expiring grant to the full request/provider/location/retention/client/passport context, verifies exact artifact metadata/SHA256, and rechecks expiry/revocation around reads/model/output. No client JSON flag supplies authority, no unpriced synthetic permission grants real-data permission, and no raw-upload CLI bypass exists. Person2 must implement/authenticate the service hooks and ratify schemas; no actual organizational approval or real input path was claimed connected.
+
+**Document-to-page code:** bounded JSON section and PDF text decoding via already installed pypdf6.21.2, pinned in the lock. Exact physical pages/body anchors are retained; blank/image-only pages create explicit unreadable gaps. PDF parsing is after admission and full-byte integrity checks, isolated with wall/CPU/address-space and decoded-stream/work bounds, safe suppressed parser diagnostics and no OCR/external binaries. Upstream passport-safe sanitization/verification remains an external prerequisite. Tested encrypted/malformed/oversized/hash-mismatched/expanded-content files are all synthetic. A10MB expanded stream test failed with TIMEOUT when the new pre-parse limits were temporarily disabled, then passed with immediate BUDGET_EXHAUSTED after restoration, demonstrating the resource regression.
+
+**General evaluation:** metadata-only manifests with arbitrary safe IDs, case/source hashes, families, development/test splits, exact label provenance and missing-label inventory. Trusted resolution/authorization replace fixed six-case assumptions; client permission is checked before reads and rechecked during processing. Cases/labels are snapshotted; labels never enter the processor argument. Source digests ignore mutable case IDs and block identical source sets across splits; differing revisions still need correct custodian grouping. Missing development labels are unscored/refused before model calls, and client final labels must be Finance-confirmed.
+
+The custodian runner checks supplied frozen artifact versions, requires a custodian assertion and atomically reserves its configured final-run record before case reads. Failed, complete, in-progress and unknown records block a fresh attempt. The host must calculate honest observed fingerprints and use a stable protected ledger; this is neither a global identity service nor independent proof that a custodian has never seen the cases. Synthetic final demonstrations remain explicitly exposed synthetic data, not genuine heldout evaluation. Real final sets remain outside coding-agent folders and have not been supplied or inspected.
+
+Verification actually run:
+
+- `python -m unittest discover -v`: **199 passed**,2.912s, no failures/errors/warnings. `eval/results/admission-evaluation/tests.txt`.
+- `python -m eval.smoke_permitted`: all8 checks true. Generated synthetic PDF+JSON -> mock admission -> bounded decoder -> HTTP MockTransport ->1.3 unverified result. Exact page/anchor, blank-page gap, denial before fetch, and cached-read revocation verified. Zero actual provider/client-data calls.
+- `python -m eval.smoke_dataset`: all9 checks true. Arbitrary IDs, development/test metadata, nonzero test count, synthetic exposure label, frozen versions, protected repeat-run refusal and default denial of claimed client data verified. Demonstration uses one development and one exposed synthetic test case; it does NOT create an unseen client test set.
+- Original12 machine schemas byte-for-byte unchanged; new three1.3 schemas and four admission/dataset/freeze schema exports match runtime models. `git diff --check` passed. Independent review found no remaining material issues after the PDF resource and source-split fixes.
+- New fixture-mode accounting regression ensures nonzero/missing observed call counters cannot report zero provider spend or a disabled provider.
+
+Evidence: `eval/results/admission-evaluation/verification.json`, `permitted-smoke.json`, `dataset-smoke.json` and `tests.txt`. The verification records current code hashes, not a new live-model performance claim. Prior15-call live synthetic results remain historical evidence; this build added zero live provider calls and zero actual client processing.
+
+Current owned build status: permitted-data broker/document adapter and general evaluation/custodian interfaces are implemented and review-ready. Next dependencies are Person2 hook implementations and shared schema ratification, actual client permission/location/retention/passport-safe artifacts, approved policies/HR authority, Finance ground truth, genuine custodied data and integrated acceptance. Those dependencies are not marked complete. No Finance dashboard/calculator/approval/export or training/fine-tuning was added.
+
+The implementation plan and detailed interface/trust-limit guide are in `design/permitted-evidence-and-evaluation-plan.md` and `design/permitted-evidence-and-evaluation.md`. Continue publishing owned code/tests/synthetic evidence on AI-Processing-part under the standing Git instruction, excluding the preexisting fixture-report change and all secrets/bundles.
+
+Exact permitted-input/evaluation update paths (preexisting fixture report excluded):
+
+- `README.md`
+- `design/contracts/AdmissionGrant.schema.json`
+- `design/contracts/EvaluationDatasetManifest.schema.json`
+- `design/contracts/EvaluationDatasetMetadata.schema.json`
+- `design/contracts/EvaluationFrozenConfig.schema.json`
+- `design/contracts/ExtractionCandidateV1_3.schema.json`
+- `design/contracts/ExtractionFailureV1_3.schema.json`
+- `design/contracts/ExtractionRequestV1_3.schema.json`
+- `design/permitted-evidence-and-evaluation-plan.md`
+- `design/permitted-evidence-and-evaluation.md`
+- `design/person-2-integration.md`
+- `eval/custodian.py`
+- `eval/datasets.py`
+- `eval/fixtures/pdf_factory.py`
+- `eval/fixtures/permitted_example.py`
+- `eval/results/admission-evaluation/dataset-smoke.json`
+- `eval/results/admission-evaluation/permitted-smoke.json`
+- `eval/results/admission-evaluation/tests.txt`
+- `eval/results/admission-evaluation/verification.json`
+- `eval/run.py`
+- `eval/smoke_dataset.py`
+- `eval/smoke_permitted.py`
+- `eval/tests/test_admission.py`
+- `eval/tests/test_azure_contracts.py`
+- `eval/tests/test_custodian.py`
+- `eval/tests/test_datasets.py`
+- `eval/tests/test_documents.py`
+- `eval/tests/test_eval.py`
+- `eval/tests/test_permitted_pipeline.py`
+- `poc/person-1-checkpoint.md`
+- `poc/requirements.lock`
+- `poc/wayfarer_ai/admission.py`
+- `poc/wayfarer_ai/azure_pipeline.py`
+- `poc/wayfarer_ai/contracts.py`
+- `poc/wayfarer_ai/documents.py`

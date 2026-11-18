@@ -1,6 +1,6 @@
 # Wayfarer Holidays — Person 1 AI processing POC
 
-A runnable, **synthetic-only local AI interface** for Person 2's claim harness. It admits structured synthetic evidence, preserves exact identity/version/page/section/anchor, retrieves permitted policy passages, and produces strict **unverified candidates** with missing information and conflicts. Candidate schema, citation resolution and source support are checked in real code. The default extraction adapter is a labelled deterministic fixture parser; no actual model is called.
+A runnable local AI component for Person 2's claim harness, with a default synthetic workflow and a separate trusted permitted-document interface. It admits structured synthetic evidence, preserves exact identity/version/page/section/anchor, retrieves permitted policy passages, and produces strict **unverified candidates** with missing information and conflicts. Candidate schema, citation resolution and source support are checked in real code. The default extraction adapter is a labelled deterministic fixture parser; no actual model is called.
 
 The Azure adapter is now connected and tested against the configured live deployment using synthetic prose. Real-client-data evaluation and joint Person 2 application integration remain incomplete. Finance retains personal approval; Person 2 owns authoritative policy/business validation, monetary calculations, state, audit and spreadsheet export. This component has no payment or approval capability.
 
@@ -91,12 +91,12 @@ The shared identifier remains `WAYFARER-POC-SHARED-v0.1`; generated [machine sch
 | Structured synthetic evidence handling, exact broker reads and citation/source checks | Implemented and tested locally |
 | Typed candidates, discrepancies, missing information and bounded failures | Implemented and tested locally |
 | Extraction adapter | Deterministic labelled fixture parser; mocked extraction, no model measurement |
-| Azure adapter/transport | Live synthetic integration verified; 146 local regression tests pass; production/client-data qualification pending |
+| Azure adapter/transport | Live synthetic integration verified; 199 local regression tests pass; production/client-data qualification pending |
 | Joint contract approval and real Person 2 integration | Review-ready handoff; pending peer implementation/review |
-| Real passport-safe upstream intake and real-client-data evaluation | Blocked; OPEN-004/005/006/010 plus approved policies/Finance truth |
+| Permitted input and general evaluation interfaces | Implemented and tested with synthetic mock authorities; actual client approvals, Finance truth, custodian and Person 2 service hooks remain pending |
 | Finance validation, calculations, review/approval, audit/export | Person 2 workstream; not implemented here |
 
-Only explicit labelled synthetic section text is supported. Raw PDFs, images, general document-layout parsing and OCR remain unsupported. Azure mode can propose facts from admitted synthetic prose; every non-null value must appear literally in its cited section. This proves literal/coordinate resolution, not semantic truth or completeness. Privacy regexes are synthetic tripwires, not sanitization. Async adapter code must cooperate with cancellation; it is trusted implementation code, not a sandbox. The component is stateless and has no durable financial operation cache, approval or retry side effects.
+The default fixture parser accepts labelled synthetic sections. A new authorization-gated adapter supports already-sanitized PDF text layers and section JSON; image-only pages become unreadable gaps. Raw uploads, OCR, sanitization and arbitrary document-layout inference are not enabled. Azure mode can propose facts from admitted synthetic prose; every non-null value must appear literally in its cited section. This proves literal/coordinate resolution, not semantic truth or completeness. Privacy regexes are synthetic tripwires, not sanitization. Async adapter code must cooperate with cancellation; it is trusted implementation code, not a sandbox. The component is stateless and has no durable financial operation cache, approval or retry side effects.
 
 The nested `Sources/data-pack-20261117T121914Z-1-001.zip` remains unopened. Do not upload the complete reference bundle or real claims to a provider. Real-data evaluation remains a required later milestone: resolve client permission/location/provider/retention/passport handling, validate policy and Finance ground truth, and let Person 2 custody a grouped untouched final set outside coding-agent folders. Exposed development fixtures cannot serve as untouched holdout. Live synthetic results verify the provider development path; they do not complete client-data qualification, shared integration or full POC acceptance.
 
@@ -139,6 +139,21 @@ python -m eval.run_azure --live --allow-unpriced \
 The batch runner refuses an existing output directory to prevent accidental paid repeats. Use a fresh directory only for a deliberate new run. CLI unpriced conversion issues one attempt. The batch runner caps each case at30s and2,000 completion tokens, including reasoning.
 
 Fixture schema1.0 and priced Azure schema1.1 remain unchanged. Explicit unpriced schema1.2 requires `spendPolicy=user_approved_unpriced`, a null USD cap/reservation and both provider opt-in flags; `pricingStatus=unverified` and `modelCostUsd=null` keep missing prices visible. Without this opt-in, the original reviewed-price/positive-budget gates remain. Prompt text and public full-citation contract stay the same between wire variants; each live report records the wire-format version separately. Person 2 ratification of the extension remains pending. See [Azure design](design/azure-provider-integration.md).
+
+## Permitted documents and general datasets
+
+The two remaining build paths are now implemented: trusted evidence admission/document decoding and general development/test evaluation. All **199 local tests pass**; [verification evidence](eval/results/admission-evaluation/verification.json) records both offline smoke checks and unchanged legacy schemas. See [the integration guide](design/permitted-evidence-and-evaluation.md) for the exact interfaces and trust assumptions.
+
+```bash
+python -m eval.smoke_permitted
+python -m eval.smoke_dataset
+```
+
+Both commands use generated synthetic fixtures and mock authority/custodian implementations, make zero live provider calls, and read no `.env`. The document smoke covers PDF+JSON, permission before fetch/parse, exact physical pages, blank-page gaps, bound provider context and revocation. The dataset smoke uses arbitrary case IDs, separate development/test metadata, frozen references and a one-attempt ledger. **The demonstration test case is exposed synthetic data, not a genuine unseen holdout.** No training/fine-tuning set or real client test set was created.
+
+New schema1.3 is a priced, permitted-reference API; older1.0–1.2 schemas remain unchanged. Permission must come from trusted Person2 hooks, never a payload flag. The broker defaults to deny before reading bytes, verifies full artifact hashes, and binds current permission/retention/passport/provider context. The PDF decoder is resource bounded and text-only; upstream sanitization and its attestation remain external prerequisites. It is not a privacy guarantee for arbitrary raw PDFs.
+
+General manifests carry case/source digests, source-family grouping, explicit split and label/custody provenance. Real data requires a trusted authorization hook; client final runs require complete Finance labels, a custodian assertion, frozen versions and an atomic record. Reports retain failed/unlabelled cases, classification and real split metadata without exposing client content. No actual Person2 service, real client dataset or final holdout was connected in this work.
 
 ## Project map and handoff
 

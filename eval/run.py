@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
@@ -20,12 +21,14 @@ SAFE_OUTCOMES = {"ExtractedUnverified", "NeedsInformation", "Failed", "PolicyBlo
 
 def _safe_error_code(result):
     from poc.wayfarer_ai.errors import MESSAGES
-    code = result.get("error", {}).get("code")
-    return code if code in MESSAGES or code is None else "EVALUATOR_PROCESSOR_FAILURE"
+    error = result.get("error", {})
+    code = error.get("code") if isinstance(error, dict) else "EVALUATOR_PROCESSOR_FAILURE"
+    return code if type(code) is str and (code in MESSAGES or code == "LABELS_REQUIRED") or code is None else "EVALUATOR_PROCESSOR_FAILURE"
 
 
 def _safe_usage(result):
     usage = result.get("usage", {})
+    usage = usage if isinstance(usage, dict) else {}
     return {name: value if type(value := usage.get(name)) is int and value >= 0 else None
             for name in ("attempts", "retries", "pagesRead", "inputTokensEstimated", "outputTokensEstimated", "externalCalls", "modelInputTokens", "modelOutputTokens")}
 
@@ -81,12 +84,50 @@ def _citation_resolver(bundle):
     return resolves
 
 
-def evaluate(cases, processor=None, *, mode="fixture"):
+def evaluate(cases, processor=None, *, mode="fixture", dataset_metadata=None, citation_resolver_factory=None):
     """Evaluate every labelled case, preserving failed cases in denominators.
 
     Tests inject processors to exercise evaluator behavior. Production evaluation
     uses the real fixture pipeline. No labels are passed into that pipeline.
     """
+    from eval.datasets import DatasetMetadata, DatasetError, canonical_copy, validate_expected
+    from pydantic import ValidationError
+    cases = canonical_copy(cases)
+    if dataset_metadata is not None:
+        try:
+            dataset_metadata = DatasetMetadata.model_validate(dataset_metadata.model_dump(warnings=False) if isinstance(dataset_metadata, DatasetMetadata) else dataset_metadata)
+        except (ValidationError, TypeError, ValueError):
+            raise DatasetError("INVALID_DATASET") from None
+        if dataset_metadata.caseCount != len(cases) or any(case.get("split") != dataset_metadata.split for case in cases):
+            raise DatasetError("INVALID_DATASET")
+        if sum(case.get("expected") is None for case in cases) != dataset_metadata.unlabelledCaseCount:
+            raise DatasetError("INVALID_DATASET")
+        if dataset_metadata.classification == "sanitized_client" and (processor is None or citation_resolver_factory is None):
+            raise DatasetError("DATASET_PERMISSION_DENIED")
+    try:
+        from pydantic import TypeAdapter
+        from poc.wayfarer_ai.contracts import Identifier
+        identifier = TypeAdapter(Identifier)
+        seen_case_ids = set()
+        for case in cases:
+            if not isinstance(case, dict) or not {"caseId", "family", "revision", "split", "bundle", "expected"}.issubset(case):
+                raise DatasetError("INVALID_DATASET")
+            identifier.validate_python(case["caseId"])
+            identifier.validate_python(case["family"])
+            if case["caseId"] in seen_case_ids or type(case["revision"]) is not int or case["revision"] < 1 or case["split"] not in ("development", "test"):
+                raise DatasetError("INVALID_DATASET")
+            seen_case_ids.add(case["caseId"])
+            request = case["bundle"]["request"]
+            for name in ("contractVersion", "promptVersion", "configurationVersion"):
+                identifier.validate_python(request[name])
+            if type(request["schemaVersion"]) is not str or request["schemaVersion"] not in ("1.0", "1.1", "1.2", "1.3"):
+                raise DatasetError("INVALID_DATASET")
+            if dataset_metadata is not None and case["bundle"].get("dataClassification") != dataset_metadata.classification:
+                raise DatasetError("INVALID_DATASET")
+            if case.get("expected") is not None:
+                case["expected"] = validate_expected(case["expected"])
+    except (ValidationError, TypeError, ValueError, KeyError):
+        raise DatasetError("INVALID_DATASET") from None
     if mode not in ("fixture", "azure"):
         raise ValueError("UNSUPPORTED_EVALUATION_MODE")
     if processor is None:
@@ -99,12 +140,32 @@ def evaluate(cases, processor=None, *, mode="fixture"):
     case_results = []
     latencies = []
     for case in cases:
-        expected = case["expected"]
+        labelled = case["expected"] is not None
+        expected = case["expected"] if labelled else {"facts": [], "missingInformation": [], "discrepancies": [], "policyPassages": [], "referral": None}
         started = time.perf_counter()
         try:
-            result = processor(case["bundle"])
+            if citation_resolver_factory is None:
+                resolves = _citation_resolver(deepcopy(case["bundle"]))
+            else:
+                custom_resolver = citation_resolver_factory(deepcopy(case["bundle"]))
+                if not callable(custom_resolver):
+                    raise TypeError("INVALID_CITATION_RESOLVER")
+                def resolves(citation):
+                    try:
+                        return custom_resolver(deepcopy(citation)) is True
+                    except Exception:
+                        return False
+        except Exception:
+            resolves = lambda citation: False
+        try:
+            result = processor(deepcopy(case["bundle"])) if labelled else {"outcome": "Failed", "error": {"code": "LABELS_REQUIRED"}}
             if not isinstance(result, dict):
                 raise TypeError("INVALID_PROCESSOR_RESULT")
+            result = canonical_copy(result)
+            if type(result.get("outcome")) is not str or result.get("outcome") not in SAFE_OUTCOMES:
+                raise TypeError("INVALID_PROCESSOR_RESULT")
+            if result.get("outcome") in ("ExtractedUnverified", "NeedsInformation") and "error" not in result:
+                validate_expected({"facts": [{key: fact[key] for key in ("field", "value", "unit", "citations")} for fact in result.get("facts", [])], "missingInformation": result.get("missingInformation", []), "discrepancies": result.get("discrepancies", []), "policyPassages": result.get("policyPassages", []), "referral": result.get("outcome") == "NeedsInformation"})
         except Exception:
             result = {"outcome": "Failed", "error": {"code": "EVALUATOR_PROCESSOR_FAILURE", "retryable": False}}
         elapsed_ms = (time.perf_counter() - started) * 1000
@@ -115,7 +176,6 @@ def evaluate(cases, processor=None, *, mode="fixture"):
         actual_keys = {_fact_key(fact) for fact in actual_facts}
         expected_citations = _fact_citations(expected["facts"])
         actual_citations = _fact_citations(actual_facts)
-        resolves = _citation_resolver(case["bundle"])
         resolved = {citation for _, citation in actual_citations if resolves(json.loads(citation))}
         correct_fact_citations = {pair for pair in expected_citations & actual_citations if pair[1] in resolved}
         policy_expected = {_canonical(citation) for citation in expected["policyPassages"]}
@@ -134,6 +194,7 @@ def evaluate(cases, processor=None, *, mode="fixture"):
         row = {
             "caseId": case["caseId"], "family": case["family"], "revision": case["revision"], "split": case["split"],
             "outcome": result.get("outcome") if result.get("outcome") in SAFE_OUTCOMES else "Failed", "failed": not success,
+            "labelled": labelled,
             "expectedFacts": len(expected_keys), "correctFacts": len(expected_keys & actual_keys),
             "missingFacts": len(expected_keys - actual_keys), "extraFacts": len(actual_keys - expected_keys),
             "expectedFactCitations": len(expected_citations), "correctExpectedFactCitations": len(correct_fact_citations),
@@ -151,6 +212,7 @@ def evaluate(cases, processor=None, *, mode="fixture"):
         for key in ("expectedFacts", "correctFacts", "missingFacts", "extraFacts", "expectedFactCitations", "correctExpectedFactCitations", "emittedFactCitations", "resolvedEmittedCitations", "correctEmittedFactCitations", "expectedPolicyPassages", "correctPolicyPassages", "explicitUnknownLabels", "abstainedFacts"):
             totals[key] += row[key]
         totals["failedCases"] += not success
+        totals["unlabelledCases"] += not labelled
         totals["correctReferralCases"] += correct_referral
         totals["exactCaseFacts"] += success and expected_keys == actual_keys
         case_results.append(row)
@@ -179,18 +241,40 @@ def evaluate(cases, processor=None, *, mode="fixture"):
             spendPolicy="user_approved_unpriced" if user_approved_unpriced else "request_enforced",
         )
         limitations = ["Live configured Azure chat calls cover exposed synthetic development cases only; no client acceptance or untouched holdout.", "Usage counters report only known provider token counts; unknown case counts remain explicit and dollar spend is unverified.", "Null labels count as correctly represented unknowns and remain separately counted as abstentions.", "Failures retain expected facts, citations, policy passages and referral cases in denominators.", "Real client-data evaluation remains blocked by the approved data/passport/retention boundary and Finance-confirmed policies and ground truth."]
+    dataset_report = {"version": "synthetic-development-v1", "classification": "synthetic", "split": "development", "caseCount": len(cases), "caseFamilies": sorted({case["family"] for case in cases}), "heldOutCaseCount": 0, "fingerprint": _fingerprint(cases), "labelAuthority": "Developer-authored synthetic truth; no Finance/client ground truth"}
+    measurement_kind = "Deterministic fixture adapter and boundary checks; not measured model extraction performance or client acceptance" if mode == "fixture" else "Actual configured Azure chat live synthetic extraction and boundary checks; not client acceptance"
+    if dataset_metadata is not None:
+        dataset_report = dataset_metadata.model_dump(warnings=False) | {"caseFamilies": sorted({case["family"] for case in cases}), "resolvedCasesFingerprint": _fingerprint(cases)}
+        if dataset_metadata.classification == "sanitized_client":
+            measurement_kind = "Permission-gated sanitized client case evaluation; provider behavior and client acceptance require the recorded configuration and authority"
+            models["modelEvaluation"] = "permitted-client" if mode == "azure" else "not run"
+            limitations = ["Client labels and test custody are asserted by the trusted dataset authority; metadata is not an independent verification of client consent.", "No raw case content, labels, prompts or responses are included in this metrics report.", "Failures and abstentions remain in denominators; unlabelled development cases remain explicit.", "Client acceptance requires Finance-confirmed expected outcomes, approved policies and agreed coverage/thresholds."]
+        elif dataset_metadata.split == "test":
+            limitations = ["This is a synthetic custodian demonstration, not an independent unseen client holdout."] + limitations
+    latency_scope = "local fixture processing; no provider latency" if mode == "fixture" else "provider HTTP calls plus validation; end-to-end processor wall time"
+    if mode == "fixture":
+        unknown_calls = sum(row["usage"]["externalCalls"] is None for row in case_results)
+        if cost["externalCalls"] > 0 or unknown_calls:
+            accounting_status = "mode_mismatch" if cost["externalCalls"] > 0 else "unknown"
+            cost.update(externalProviderSpendUsd=None, unknownExternalCallCases=unknown_calls,
+                        accountingStatus=accounting_status,
+                        prices="unverified; external-call accounting conflicts with fixture mode" if accounting_status == "mode_mismatch" else "unverified; external-call accounting is incomplete")
+            models.update(actualProvider="unverified", modelEvaluation="unverified")
+            measurement_kind = "Fixture mode requested; processor external-call accounting is unresolved, so extraction mode and spend are unverified"
+            latency_scope = "supplied processor wall time; external-call latency and mode are unverified"
+            limitations.append("Fixture mode has reported external calls or missing call counters; provider identity, extraction mode and monetary spend remain unverified.")
     return {
         "reportVersion": REPORT_VERSION if mode == "fixture" else "azure-synthetic-evaluation-v1", "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
-        "measurementKind": "Deterministic fixture adapter and boundary checks; not measured model extraction performance or client acceptance" if mode == "fixture" else "Actual configured Azure chat live synthetic extraction and boundary checks; not client acceptance",
-        "dataset": {"version": "synthetic-development-v1", "classification": "synthetic", "split": "development", "caseCount": len(cases), "caseFamilies": sorted({case["family"] for case in cases}), "heldOutCaseCount": 0, "fingerprint": _fingerprint(cases), "labelAuthority": "Developer-authored synthetic truth; no Finance/client ground truth"},
+        "measurementKind": measurement_kind,
+        "dataset": dataset_report,
         "configuration": dict(models, fingerprint=_fingerprint(configuration), promptVersions=sorted({row["promptVersion"] for row in configuration}), configurationVersions=sorted({row["configurationVersion"] for row in configuration})),
         "metrics": {
-            "cases": len(cases), "failedCases": totals["failedCases"], "exactFactCases": totals["exactCaseFacts"],
+            "cases": len(cases), "failedCases": totals["failedCases"], "exactFactCases": totals["exactCaseFacts"], "unlabelledCases": totals["unlabelledCases"],
             "extraction": {key: totals[key] for key in ("expectedFacts", "correctFacts", "missingFacts", "extraFacts", "explicitUnknownLabels", "abstainedFacts")} | {"expectedFactRecall": ratio(totals["correctFacts"], totals["expectedFacts"]), "emittedFactPrecision": ratio(totals["correctFacts"], totals["correctFacts"] + totals["extraFacts"])},
             "citations": {key: totals[key] for key in ("expectedFactCitations", "correctExpectedFactCitations", "emittedFactCitations", "resolvedEmittedCitations", "correctEmittedFactCitations")} | {"expectedCitationRecall": ratio(totals["correctExpectedFactCitations"], totals["expectedFactCitations"]), "emittedCitationPrecision": ratio(totals["correctEmittedFactCitations"], totals["emittedFactCitations"])},
             "policyRetrieval": {"expectedPassages": totals["expectedPolicyPassages"], "correctPassages": totals["correctPolicyPassages"], "recall": ratio(totals["correctPolicyPassages"], totals["expectedPolicyPassages"])},
             "referral": {"denominator": len(cases), "correctCases": totals["correctReferralCases"], "accuracyIncludingFailures": ratio(totals["correctReferralCases"], len(cases)), "confusion": {key: confusion[key] for key in ("truePositive", "trueNegative", "falsePositive", "falseNegative", "failedUnclassified")}},
-            "latency": {"unit": "milliseconds", "scope": "local fixture processing; no provider latency" if mode == "fixture" else "provider HTTP calls plus validation; end-to-end processor wall time", "sampleCount": len(latencies), "mean": round(statistics.mean(latencies), 3) if latencies else None, "max": round(max(latencies), 3) if latencies else None},
+            "latency": {"unit": "milliseconds", "scope": latency_scope, "sampleCount": len(latencies), "mean": round(statistics.mean(latencies), 3) if latencies else None, "max": round(max(latencies), 3) if latencies else None},
         },
         "cost": cost,
         "limitations": limitations,
