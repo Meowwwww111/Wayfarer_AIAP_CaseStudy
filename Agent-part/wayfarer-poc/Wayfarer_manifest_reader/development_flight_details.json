@@ -1,0 +1,1249 @@
+[
+  {
+    "claim_id": "C-0901",
+    "status": "ready",
+    "layout": "straits_orient",
+    "tour_code": "AS-VNM-2608-A",
+    "flight_number": "XO 351",
+    "departure_date": "2026-08-03",
+    "scheduled_departure": "08:45",
+    "origin_iata": "SIN",
+    "destination_iata": "HAN",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          97.47,
+          220.98,
+          105.77
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          175.47,
+          464.92,
+          183.77
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          149.47,
+          225.2,
+          157.77
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          110.47,
+          289.49,
+          118.77
+        ]
+      },
+      "origin_iata": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          123.47,
+          289.56,
+          131.77
+        ]
+      },
+      "destination_iata": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          136.47,
+          274.68,
+          144.77
+        ]
+      }
+    },
+    "source_document": "C-0901/Manifest XO351 03Aug2026.pdf"
+  },
+  {
+    "claim_id": "C-0905",
+    "status": "ready",
+    "layout": "lotus_bay",
+    "tour_code": "AS-TWN-2608-A",
+    "flight_number": "XB 871",
+    "departure_date": "2026-08-13",
+    "scheduled_departure": "07:25",
+    "origin_iata": "SIN",
+    "destination_iata": "TPE",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          308.7,
+          118.49
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          135.99,
+          483.05,
+          146.49
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          121.99,
+          315.93,
+          132.49
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          308.7,
+          118.49
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          308.7,
+          118.49
+        ]
+      }
+    },
+    "source_document": "C-0905/XB871 passenger list.pdf"
+  },
+  {
+    "claim_id": "C-0906",
+    "status": "ready",
+    "layout": "lumio",
+    "tour_code": "EU-ITA-2608-A",
+    "flight_number": "XX 812",
+    "departure_date": "2026-08-09",
+    "scheduled_departure": "23:20",
+    "origin_iata": "SIN",
+    "destination_iata": "MXP",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          112.97,
+          421.7,
+          123.47
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          97.97,
+          383.9,
+          108.47
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          127.97,
+          295.7,
+          138.47
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          127.97,
+          295.7,
+          138.47
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          112.97,
+          421.7,
+          123.47
+        ]
+      }
+    },
+    "source_document": "C-0906/XX812_GROUP_MANIFEST_09AUG26.pdf"
+  },
+  {
+    "claim_id": "C-0907",
+    "status": "ready",
+    "layout": "lotus_bay",
+    "tour_code": "AS-TWN-2608-A",
+    "flight_number": "XB 871",
+    "departure_date": "2026-08-13",
+    "scheduled_departure": "07:25",
+    "origin_iata": "SIN",
+    "destination_iata": "TPE",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          308.7,
+          118.49
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          135.99,
+          483.05,
+          146.49
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          121.99,
+          315.93,
+          132.49
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          308.7,
+          118.49
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          308.7,
+          118.49
+        ]
+      }
+    },
+    "source_document": "C-0907/XB871 passenger list.pdf"
+  },
+  {
+    "claim_id": "C-0908",
+    "status": "ready",
+    "layout": "kumo",
+    "tour_code": "AS-KOR-2608-A",
+    "flight_number": "ZK 341",
+    "departure_date": "2026-08-20",
+    "scheduled_departure": "09:05",
+    "origin_iata": "SIN",
+    "destination_iata": "PUS",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          87.02,
+          388.53,
+          96.02
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          129.02,
+          507.55,
+          138.02
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          87.02,
+          388.53,
+          96.02
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          101.02,
+          388.53,
+          110.02
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          115.02,
+          385.53,
+          124.02
+        ]
+      }
+    },
+    "source_document": "C-0908/ZK341_GroupManifest_20260820.pdf"
+  },
+  {
+    "claim_id": "C-0909",
+    "status": "ready",
+    "layout": "equinox_pacific",
+    "tour_code": "EU-NOR-2608-A",
+    "flight_number": "ZQ 318",
+    "departure_date": "2026-08-18",
+    "scheduled_departure": "01:30",
+    "origin_iata": "SIN",
+    "destination_iata": "OSL",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.12,
+          72.13
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          79.31,
+          531.17,
+          87.81
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.12,
+          72.13
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.12,
+          72.13
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.12,
+          72.13
+        ]
+      }
+    },
+    "source_document": "C-0909/PNL_ZQ318_18AUG26_WAYFARER.pdf"
+  },
+  {
+    "claim_id": "C-0911",
+    "status": "ready",
+    "layout": "equinox_pacific",
+    "tour_code": "EU-CHE-2608-A",
+    "flight_number": "ZQ 346",
+    "departure_date": "2026-08-29",
+    "scheduled_departure": "00:00",
+    "origin_iata": "SIN",
+    "destination_iata": "ZRH",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          535.49,
+          72.13
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          79.31,
+          497.08,
+          87.81
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          535.49,
+          72.13
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          535.49,
+          72.13
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          535.49,
+          72.13
+        ]
+      }
+    },
+    "source_document": "C-0911/PNL_ZQ346_29AUG26_WAYFARER.pdf"
+  },
+  {
+    "claim_id": "C-0912",
+    "status": "ready",
+    "layout": "tasman_crest",
+    "tour_code": "AU-AUS-2609-A",
+    "flight_number": "ZT 231",
+    "departure_date": "2026-09-01",
+    "scheduled_departure": "08:10",
+    "origin_iata": "SIN",
+    "destination_iata": "SYD",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          261.4,
+          86.18
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          106.96,
+          443.91,
+          115.96
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          325.8,
+          101.18
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          325.8,
+          101.18
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          261.4,
+          86.18
+        ]
+      }
+    },
+    "source_document": "C-0912/ZT231 group manifest AU-AUS-2609-A.pdf"
+  },
+  {
+    "claim_id": "C-0916",
+    "status": "ready",
+    "layout": "lotus_bay",
+    "tour_code": "AS-CHN-2609-A",
+    "flight_number": "XB 755",
+    "departure_date": "2026-09-10",
+    "scheduled_departure": "10:05",
+    "origin_iata": "SIN",
+    "destination_iata": "KMG",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          327.37,
+          118.49
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          135.99,
+          467.02,
+          146.49
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          121.99,
+          315.93,
+          132.49
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          327.37,
+          118.49
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          107.99,
+          327.37,
+          118.49
+        ]
+      }
+    },
+    "source_document": "C-0916/XB755 passenger list.pdf"
+  },
+  {
+    "claim_id": "C-0917",
+    "status": "ready",
+    "layout": "lumio",
+    "tour_code": "EU-ITA-2609-B",
+    "flight_number": "XX 816",
+    "departure_date": "2026-09-14",
+    "scheduled_departure": "23:55",
+    "origin_iata": "SIN",
+    "destination_iata": "FCO",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          112.97,
+          415.4,
+          123.47
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          97.97,
+          396.5,
+          108.47
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          127.97,
+          295.7,
+          138.47
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          127.97,
+          295.7,
+          138.47
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          112.97,
+          415.4,
+          123.47
+        ]
+      }
+    },
+    "source_document": "C-0917/XX816_GROUP_MANIFEST_14SEP26.pdf"
+  },
+  {
+    "claim_id": "C-0918",
+    "status": "ready",
+    "layout": "tasman_crest",
+    "tour_code": "AU-AUS-2609-B",
+    "flight_number": "ZT 205",
+    "departure_date": "2026-09-18",
+    "scheduled_departure": "09:20",
+    "origin_iata": "SIN",
+    "destination_iata": "PER",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          253.93,
+          86.18
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          106.96,
+          436.11,
+          115.96
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          322.65,
+          101.18
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          322.65,
+          101.18
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          253.93,
+          86.18
+        ]
+      }
+    },
+    "source_document": "C-0918/ZT205 group manifest AU-AUS-2609-B.pdf"
+  },
+  {
+    "claim_id": "C-0919",
+    "status": "ready",
+    "layout": "straits_orient",
+    "tour_code": "AS-HKG-2609-A",
+    "flight_number": "XO 503",
+    "departure_date": "2026-09-22",
+    "scheduled_departure": "07:40",
+    "origin_iata": "SIN",
+    "destination_iata": "HKG",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          97.47,
+          220.98,
+          105.77
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          175.47,
+          465.58,
+          183.77
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          149.47,
+          225.2,
+          157.77
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          110.47,
+          313.92,
+          118.77
+        ]
+      },
+      "origin_iata": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          123.47,
+          289.56,
+          131.77
+        ]
+      },
+      "destination_iata": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          136.47,
+          264.71,
+          144.77
+        ]
+      }
+    },
+    "source_document": "C-0919/Manifest XO503 22Sep2026.pdf"
+  },
+  {
+    "claim_id": "C-0920",
+    "status": "ready",
+    "layout": "lumio",
+    "tour_code": "EU-GRC-2609-A",
+    "flight_number": "XX 852",
+    "departure_date": "2026-09-17",
+    "scheduled_departure": "02:10",
+    "origin_iata": "SIN",
+    "destination_iata": "ATH",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          112.97,
+          428.0,
+          123.47
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          97.97,
+          434.3,
+          108.47
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          127.97,
+          295.7,
+          138.47
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          127.97,
+          295.7,
+          138.47
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          50.0,
+          112.97,
+          428.0,
+          123.47
+        ]
+      }
+    },
+    "source_document": "C-0920/XX852_GROUP_MANIFEST_17SEP26.pdf"
+  },
+  {
+    "claim_id": "C-0921",
+    "status": "ready",
+    "layout": "kumo",
+    "tour_code": "AS-JPN-2609-A",
+    "flight_number": "ZK 11",
+    "departure_date": "2026-09-21",
+    "scheduled_departure": "01:15",
+    "origin_iata": "SIN",
+    "destination_iata": "NRT",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          87.02,
+          388.53,
+          96.02
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          129.02,
+          468.03,
+          138.02
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          87.02,
+          388.53,
+          96.02
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          101.02,
+          388.53,
+          110.02
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          58.0,
+          115.02,
+          385.53,
+          124.02
+        ]
+      }
+    },
+    "source_document": "C-0921/ZK11_GroupManifest_20260921.pdf"
+  },
+  {
+    "claim_id": "C-0922",
+    "status": "ready",
+    "layout": "equinox_pacific",
+    "tour_code": "EU-GBR-2609-A",
+    "flight_number": "ZQ 308",
+    "departure_date": "2026-09-24",
+    "scheduled_departure": "23:15",
+    "origin_iata": "SIN",
+    "destination_iata": "LHR",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          532.36,
+          72.13
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          79.31,
+          528.43,
+          87.81
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          532.36,
+          72.13
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          532.36,
+          72.13
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          532.36,
+          72.13
+        ]
+      }
+    },
+    "source_document": "C-0922/PNL_ZQ308_24SEP26_WAYFARER.pdf"
+  },
+  {
+    "claim_id": "C-0924",
+    "status": "ready",
+    "layout": "equinox_pacific",
+    "tour_code": "EU-CZE-2610-A",
+    "flight_number": "ZQ 372",
+    "departure_date": "2026-10-02",
+    "scheduled_departure": "23:40",
+    "origin_iata": "SIN",
+    "destination_iata": "PRG",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.46,
+          72.13
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          79.31,
+          507.06,
+          87.81
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.46,
+          72.13
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.46,
+          72.13
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          534.46,
+          72.13
+        ]
+      }
+    },
+    "source_document": "C-0924/PNL_ZQ372_02OCT26_WAYFARER.pdf"
+  },
+  {
+    "claim_id": "C-0927",
+    "status": "ready",
+    "layout": "tasman_crest",
+    "tour_code": "AU-AUS-2610-A",
+    "flight_number": "ZT 241",
+    "departure_date": "2026-10-09",
+    "scheduled_departure": "02:05",
+    "origin_iata": "SIN",
+    "destination_iata": "DRW",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          264.61,
+          86.18
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          106.96,
+          431.87,
+          115.96
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          303.57,
+          101.18
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          303.57,
+          101.18
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          264.61,
+          86.18
+        ]
+      }
+    },
+    "source_document": "C-0927/ZT241 group manifest AU-AUS-2610-A.pdf"
+  },
+  {
+    "claim_id": "C-0928",
+    "status": "ready",
+    "layout": "tasman_crest",
+    "tour_code": "AU-AUS-2610-B",
+    "flight_number": "ZT 223",
+    "departure_date": "2026-10-20",
+    "scheduled_departure": "22:15",
+    "origin_iata": "SIN",
+    "destination_iata": "BNE",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          269.1,
+          86.18
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          106.96,
+          435.18,
+          115.96
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          324.8,
+          101.18
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          91.18,
+          324.8,
+          101.18
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          48.0,
+          76.18,
+          269.1,
+          86.18
+        ]
+      }
+    },
+    "source_document": "C-0928/ZT223 group manifest AU-AUS-2610-B.pdf"
+  },
+  {
+    "claim_id": "C-0929",
+    "status": "ready",
+    "layout": "equinox_pacific",
+    "tour_code": "EU-FRA-2610-A",
+    "flight_number": "ZQ 392",
+    "departure_date": "2026-10-16",
+    "scheduled_departure": "23:45",
+    "origin_iata": "SIN",
+    "destination_iata": "NCE",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          533.71,
+          72.13
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          79.31,
+          513.3,
+          87.81
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          533.71,
+          72.13
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          533.71,
+          72.13
+        ]
+      },
+      "route": {
+        "page": 1,
+        "bbox": [
+          40.0,
+          62.13,
+          533.71,
+          72.13
+        ]
+      }
+    },
+    "source_document": "C-0929/PNL_ZQ392_16OCT26_WAYFARER.pdf"
+  },
+  {
+    "claim_id": "C-0930",
+    "status": "ready",
+    "layout": "straits_orient",
+    "tour_code": "AS-VNM-2610-B",
+    "flight_number": "XO 377",
+    "departure_date": "2026-10-23",
+    "scheduled_departure": "09:50",
+    "origin_iata": "SIN",
+    "destination_iata": "DAD",
+    "time_basis": "scheduled",
+    "time_zone": "Asia/Singapore",
+    "evidence": {
+      "flight_number": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          97.47,
+          220.98,
+          105.77
+        ]
+      },
+      "tour_code": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          175.47,
+          457.0,
+          183.77
+        ]
+      },
+      "scheduled_departure": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          149.47,
+          225.2,
+          157.77
+        ]
+      },
+      "departure_date": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          110.47,
+          291.95,
+          118.77
+        ]
+      },
+      "origin_iata": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          123.47,
+          289.56,
+          131.77
+        ]
+      },
+      "destination_iata": {
+        "page": 1,
+        "bbox": [
+          52.0,
+          136.47,
+          254.86,
+          144.77
+        ]
+      }
+    },
+    "source_document": "C-0930/Manifest XO377 23Oct2026.pdf"
+  }
+]
