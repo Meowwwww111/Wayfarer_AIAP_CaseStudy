@@ -80,10 +80,20 @@ def calculate_claim(facts: ClaimFacts, references):
         if facts.replacement_source is None:
             return {"claim_id": facts.claim_id, "status": "needs_manual_review",
                     "calculated_sgd": None, "reason": "replacement_evidence_needed", "flags": flags}
-        return {"claim_id": facts.claim_id, "tour_code": facts.tour_code,
-                "status": "replaced", "calculated_sgd": "0.00",
-                "replaced_by": facts.replaced_by, "source": facts.replacement_source.model_dump(),
-                "flags": flags}
+        original = calculate_claim(facts.model_copy(update={"replaced_by": None, "replacement_source": None}), references)
+        source = facts.replacement_source.model_dump()
+        # A replaced submission has no current entitlement comparison. Preserve
+        # its earlier calculation as history, not as a refund or payment delta.
+        return {**original, "status": "replaced", "calculated_sgd": "0.00",
+                "difference_sgd": None, "recomputed_line_items_sgd": None,
+                "daily_rate_sgd": None, "daily_allowance_sgd": None,
+                "post_midnight_sgd": None, "large_group_sgd": None, "missing": [],
+                "replaced_by": facts.replaced_by, "source": source,
+                "pre_replacement_calculation_sgd": original.get("calculated_sgd"),
+                "pre_replacement_difference_sgd": original.get("difference_sgd"),
+                "pre_replacement": original,
+                "difference_basis": "not_applicable_to_replaced_submission",
+                "flags": [*flags, {"code": "claim_replaced", "replaced_by": facts.replaced_by, "source": source}]}
 
     tour = references.lookup_tour(facts.tour_code)
     status = amendments["status"].new_value.strip().lower() if "status" in amendments else tour["hr_status"]

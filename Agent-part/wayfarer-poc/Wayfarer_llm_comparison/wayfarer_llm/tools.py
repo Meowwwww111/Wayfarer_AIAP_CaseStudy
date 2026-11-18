@@ -121,6 +121,9 @@ class ToolSession:
             safe_payload(result)
             self.seen.add(name)
             self.event(name, call_id, True, "succeeded")
+            if name == "read_evidence":
+                # Registered IDs are safe to log; arbitrary model arguments are not.
+                self.events[-1]["document_id"] = arguments["document_id"]
             return result
         except ValidationError:
             return self.reject(name, call_id, "candidate_schema_invalid", True)

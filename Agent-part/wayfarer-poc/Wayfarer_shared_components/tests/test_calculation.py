@@ -92,6 +92,18 @@ class CalculationChecks(unittest.TestCase):
         self.assertEqual(confirmed["status"], "replaced")
         self.assertEqual(confirmed["calculated_sgd"], "0.00")
 
+    def test_replacement_separates_history_from_current_payment_fields(self):
+        confirmed = self.result(claimed_sgd="360.00", replaced_by="C-0002",
+                                replacement_source={"document": "C-0002/claim.pdf", "page": 1})
+        self.assertIsNone(confirmed["difference_sgd"])
+        self.assertIsNone(confirmed["daily_allowance_sgd"])
+        self.assertIsNone(confirmed["recomputed_line_items_sgd"])
+        self.assertEqual(confirmed["claimed_sgd"], "360.00")
+        self.assertEqual(confirmed["pre_replacement_calculation_sgd"], "300.00")
+        self.assertEqual(confirmed["pre_replacement_difference_sgd"], "-60.00")
+        self.assertEqual(confirmed["pre_replacement"]["daily_allowance_sgd"], "300.00")
+        self.assertEqual([flag["code"] for flag in confirmed["flags"]], ["claim_replaced"])
+
     def test_schema_rejects_extra_or_wrongly_typed_inputs(self):
         for changes in [{"actual_departure": "00:40"}, {"guest_count": "31"}, {"scheduled_departure": "25:00"}]:
             with self.subTest(changes=changes), self.assertRaises(ValidationError):
