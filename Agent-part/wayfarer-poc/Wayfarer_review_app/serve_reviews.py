@@ -40,6 +40,11 @@ def handler_for(store):
                     if set(query) != {"report", "row", "role"} or any(len(value) != 1 for value in query.values()):
                         raise ViewError("Select a source from the current claim.")
                     self.json(200, store.preview(query["report"][0], query["row"][0], query["role"][0]))
+                elif parsed.path == "/api/reference":
+                    query = parse_qs(parsed.query)
+                    if set(query) != {"report", "row", "kind"} or any(len(value) != 1 for value in query.values()):
+                        raise ViewError("Select a reference from the current claim.")
+                    self.json(200, store.reference(query["report"][0], query["row"][0], query["kind"][0]))
                 else:
                     self.json(404, {"error": "This route is not available."})
             except ViewError as error:
@@ -70,6 +75,7 @@ def main():
         parser.exit(1, "Could not start the viewer. Try --port 15501 if the port is already in use.\n")
     print("Wayfarer review queue: http://" + args.host + ":" + str(args.port), flush=True)
     print("Saved report:", public["report_filename"], flush=True)
+    print(f"Loaded {len({row['claim_id'] for row in public['rows']})} distinct claims and {len(public['rows'])} saved reviews.", flush=True)
     print("Open this port in Coder. No model calls or payment actions. Ctrl+C stops the viewer.", flush=True)
     try:
         server.serve_forever()

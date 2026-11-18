@@ -21,22 +21,26 @@ For a complete-review judgement, check:
 
 Export a blank checking sheet for each approach assessed. A Finance subject-matter expert should validate these judgements in a pilot; Sofia's own development review is a team trial, not client acceptance.
 
-## Time two development claims
+## Time less-familiar development cases
 
-Use C-0901 as the routine case and C-0917 as a discrepancy case. Before starting, decide what counts as completion: recording the supported amount, required flags and source references, including any missing information.
+Keep C-0901 and C-0917 as untimed walkthroughs. They are familiar and should not be the main evidence for time savings. Before timing, decide what counts as completion: recording the supported amount, required flags and source references, including any missing information.
 
-For the simpler spreadsheet/manual process, start the timer when you open the folder and stop when that record is complete. For each software approach, record input-preparation time and the time to verify/correct its saved review. Keep machine runtime separate. Include source inspection and any corrections in human time.
+For a stronger comparison, ask reviewers who have not closely examined the selected cases to check the same cases with different methods. Rotate assignments so a given reviewer sees a particular claim only once, while each claim is checked under different methods by different reviewers. Record reviewer, method, claim and order.
 
-| Case | Method | Input preparation, seconds | Checking/correction, seconds | Machine processing, seconds | Familiarity/order | Errors or corrections |
-| --- | --- | ---: | ---: | ---: | --- | --- |
-| C-0901 | Spreadsheet/manual | | | N/A | | |
-| C-0901 | Fixed workflow | | | From saved run | | |
-| C-0901 | Single agent | | | From saved run | | |
-| C-0917 | Spreadsheet/manual | | | N/A | | |
-| C-0917 | Fixed workflow | | | From saved run | | |
-| C-0917 | Single agent | | | From saved run | | |
+If Sofia works alone, use different, roughly comparable development claims for the methods. For example, assign one less-familiar routine case and one more involved case to each method, without repeating a claim. Different case difficulty can still affect the results, so report this as a small illustrative trial rather than a controlled estimate of the method's effect. Do not open the reserved claims for this exercise. Sofia has seen the development amounts in earlier outputs; record that prior exposure even for less-familiar documents.
 
-Try a different method order across the two cases and record it. You already know these cases; that familiarity can make later checks faster. Two cases give a small illustrative trial, not a stable population estimate.
+For the spreadsheet/manual process, start the timer when opening the folder and stop when the review record is complete. For software, record input-preparation time and the time to verify/correct its saved review. Keep machine runtime separate. Include source inspection and corrections in human time.
+
+| Case | Reviewer | Method | Input preparation, seconds | Checking/correction, seconds | Machine processing, seconds | Familiarity/order | Errors or corrections |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| | | Spreadsheet/manual | | | N/A | | |
+| | | Spreadsheet/manual | | | N/A | | |
+| | | Fixed workflow | | | From saved run | | |
+| | | Fixed workflow | | | From saved run | | |
+| | | Single agent | | | From saved run | | |
+| | | Single agent | | | From saved run | | |
+
+Recording familiarity alone does not remove its effect. Avoid repeatedly timing the same reviewer on the same case and attributing the later speed-up entirely to the software.
 
 Net human seconds saved = manual preparation/checking seconds − software input-preparation and verification/correction seconds. Avoid double counting shared preparation. Report the actual times, range, corrections and familiarity notes. The one-week payment goal also depends on submission timing and Accounting schedules, which this trial does not measure.
 

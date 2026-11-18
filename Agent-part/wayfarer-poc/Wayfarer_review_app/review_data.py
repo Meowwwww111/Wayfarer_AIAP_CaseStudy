@@ -9,6 +9,7 @@ import re
 import sys
 
 import pymupdf
+from openpyxl import load_workbook
 
 # Reuse the protected readers already installed in the project.
 PROJECT = Path(__file__).resolve().parent.parent
@@ -18,6 +19,7 @@ for package in ["Wayfarer_llm_comparison", "Wayfarer_baseline"]:
         break
 from manifest_reader import CLOCK_PATTERNS, PROFILES, header_lines, one_match
 from wayfarer_core.evidence import PASSPORT, read_document, read_guest_count
+from wayfarer_core.references import money
 
 
 ROLES = {"claim", "manifest", "rooming_list", "boarding_pass"}
@@ -33,6 +35,44 @@ STATUSES = {"ready_for_review", "needs_information", "needs_manual_review", "pro
 
 class ViewError(Exception):
     """A safe, user-readable message with no PDF body or exception details."""
+
+
+def daily_basis(row, tour):
+    """Explain the saved calculation; do not create a new entitlement."""
+    changes = {flag.get("field"): flag for flag in (row.get("flags") or []) if flag.get("code") == "ops_amendment"}
+    official_name = tour.get("tour_name")
+    figures = re.findall(r"\b(\d{1,2})D(?:\d+N)?\b", official_name or "", re.I)
+    official_days = int(figures[0]) if len(figures) == 1 else None
+    days = row.get("days")
+    if official_days is not None and days == official_days:
+        days_text = f'“{official_name}” contains {official_days}D, so {official_days} tour days are used. D means days; N means nights.'
+    elif official_days is not None:
+        days_text = f'The official name is “{official_name}” ({official_days} days). Check the saved day count before relying on this calculation.'
+    else:
+        days_text = "The current official tour name is unavailable. The day count below belongs to the saved review and needs source checking."
+    region = row.get("region") or "Region pending"
+    prefix = (row.get("tour_code") or "")[:2]
+    region_text = f"The tour code starts with {prefix}, which selects the {region} rate region."
+    hr, applied = row.get("hr_status"), row.get("applied_status")
+    title = lambda value: str(value or "pending").title()
+    if "status" in changes:
+        change = changes["status"]
+        status_text = f"HR records {title(hr)}. Ops explicitly amended {title(change['old_value'])} to {title(change['new_value'])} on the claim; {title(applied)} is used."
+    else:
+        status_text = f"The saved HR status is {title(hr)}; the applied status is {title(applied)}."
+    sources = row.get("sources") or {}
+    rate_source = sources.get("applied_rate") or sources.get("rate") or {}
+    rate = row.get("daily_rate_sgd")
+    formatted_rate = "S$" + format(money(rate), ".2f") if rate is not None else "A pending rate"
+    if "daily_rate" in changes:
+        change = changes["daily_rate"]
+        rate_text = f"Ops explicitly amended the daily rate from S${format(money(change['old_value']), '.2f')} to S${format(money(change['new_value']), '.2f')}. The amended rate is used."
+    else:
+        rate_text = f"{formatted_rate} per day is the {region} / {title(applied)} rate recorded for this review."
+    return {"days_text": days_text, "region_text": region_text, "status_text": status_text,
+            "rate_text": rate_text, "rate_source": rate_source,
+            "has_status_override": "status" in changes, "has_rate_override": "daily_rate" in changes,
+            "reference_context_available": bool(official_name), "official_tour_days": official_days}
 
 
 def digest(path):
@@ -80,8 +120,10 @@ class ReviewStore:
 
     def load(self):
         path = self.explicit_report or choose_report(self.project_root)
-        if not path.is_file() or path.stat().st_size > 20_000_000:
-            raise ViewError("The saved report is missing or too large for this demo.")
+        if not path.is_file():
+            raise ViewError("Saved report not found: " + path.name + ". Check the filename and folder passed with --results.")
+        if path.stat().st_size > 20_000_000:
+            raise ViewError("The saved report exceeds this demo's 20 MB limit.")
         raw = path.read_bytes()
         try:
             report = json.loads(raw)
@@ -137,6 +179,7 @@ class ReviewStore:
             tour = tours.get(row.get("tour_code"), {})
             row["leader_name"] = tour.get("tour_leader_name") or row.get("tour_leader_id") or "Tour leader"
             row["tour_name"] = tour.get("tour_name") or row.get("tour_code") or "Tour details unavailable"
+            row["daily_allowance_basis"] = daily_basis(row, tour) if row["status"] != "replaced" else None
             row["replacement_report_needs_repair"] = row["status"] == "replaced" and row.get("difference_basis") != "not_applicable_to_replaced_submission"
             rows.append(row)
         public = {"report_id": report_id, "report_filename": path.name, "batch_id": report.get("batch_id", report.get("run_id")),
@@ -150,6 +193,76 @@ class ReviewStore:
     def ensure_safe(value):
         if PASSPORT.search(json.dumps(value, ensure_ascii=False)):
             raise ViewError("The saved content needs a sensitive-data review before display.")
+
+    def reference(self, report_id, row_id, kind):
+        """Return only the active tour/leader/rate fields, never an entire export."""
+        public = self.public()
+        if public["report_id"] != report_id:
+            raise ViewError("The saved report changed. Refresh the queue before opening a reference.")
+        row = next((item for item in public["rows"] if item["id"] == row_id), None)
+        if row is None or kind not in {"tour", "hr", "rate", "policy"}:
+            raise ViewError("Select a reference from the current claim.")
+        if row["freshness"] != "unchanged":
+            raise ViewError("Sources changed or are unavailable. Rerun the review before relying on current references.")
+        _, _, report = self.load()
+        versions = report.get("reference_versions", {})
+
+        def path_for(name):
+            path = self.data_root / name
+            if name not in versions or not path.is_file() or digest(path) != versions[name]:
+                raise ViewError("The recorded reference version is unavailable or changed.")
+            return path
+
+        def csv_row(name, key, value):
+            with path_for(name).open(encoding="utf-8-sig", newline="") as stream:
+                matches = [(index, record) for index, record in enumerate(csv.DictReader(stream), 2) if record.get(key) == value]
+            if len(matches) != 1:
+                raise ViewError("The reference row is missing or ambiguous.")
+            return matches[0]
+
+        if kind == "tour":
+            number, record = csv_row("tour_assignments.csv", "tour_code", row["tour_code"])
+            result = {"title": "Official tour assignment", "source": f"tour_assignments.csv · row {number}",
+                      "fields": {label: record.get(key, "Not recorded") for label, key in [
+                          ("Tour code", "tour_code"), ("Official tour name", "tour_name"), ("Destination", "destination"),
+                          ("Start date", "start_date"), ("End date", "end_date"), ("Assigned leader", "tour_leader_name"), ("Leader ID", "tour_leader_id")]},
+                      "notice": "Payable days follow the D figure in the official tour name."}
+        elif kind == "hr":
+            _, assignment = csv_row("tour_assignments.csv", "tour_code", row["tour_code"])
+            if assignment.get("tour_leader_id") != row["tour_leader_id"]:
+                raise ViewError("The saved leader does not match the official tour assignment.")
+            number, record = csv_row("hr_tour_leaders.csv", "tour_leader_id", assignment["tour_leader_id"])
+            result = {"title": "Assigned leader's HR record", "source": f"hr_tour_leaders.csv · row {number}",
+                      "fields": {"Leader ID": record["tour_leader_id"], "Name": record.get("name", "Not recorded"),
+                                 "HR status": record["status"].title(), "Applied status in review": str(row.get("applied_status") or "Pending").title()},
+                      "notice": "An explicit Ops amendment on the submitted claim can override the HR status under the supplied Finance rules."}
+        elif kind == "rate":
+            source = (row.get("sources") or {}).get("applied_rate") or {}
+            if source.get("document") != "master_rate_sheet.xlsx":
+                raise ViewError("This rate comes from an explicit Ops amendment. Open the submitted claim to inspect the note.")
+            cell = source.get("cell", "")
+            if source.get("sheet") != "Rates" or not re.fullmatch(r"[BC][678]", cell):
+                raise ViewError("The saved daily-rate cell needs manual checking.")
+            book = load_workbook(path_for("master_rate_sheet.xlsx"), read_only=True, data_only=True)
+            try:
+                sheet = book["Rates"]
+                region, status, amount = sheet["A" + cell[1:]].value, sheet[cell[0] + "5"].value, money(sheet[cell].value)
+                if region != row["region"] or str(status).lower() != row["applied_status"] or amount != money(row["daily_rate_sgd"]):
+                    raise ViewError("The rate-sheet cell does not support the saved region, status and rate.")
+                result = {"title": "Daily rate from the master sheet", "source": f"master_rate_sheet.xlsx · Rates!{cell}",
+                          "fields": {"Rate region": region, "Leader status": status, "Daily rate": "S$" + format(amount, ".2f")},
+                          "notice": "The daily allowance is the payable tour days multiplied by this rate. Extras are checked separately."}
+            finally:
+                book.close()
+        else:
+            text = path_for("allowance_policy.md").read_text(encoding="utf-8")
+            section = re.search(r"(?ms)^## 4\..*?(?=^## 5\.)", text)
+            if not section:
+                raise ViewError("The daily-allowance policy section needs manual checking.")
+            result = {"title": "Daily allowance policy", "source": "allowance_policy.md · section 4",
+                      "fields": {"Policy text": section.group(0).strip()}, "notice": "This is the supplied policy version recorded with the review."}
+        self.ensure_safe(result)
+        return result
 
     def preview(self, report_id, row_id, role):
         public = self.public()

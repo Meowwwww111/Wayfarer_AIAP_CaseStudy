@@ -66,6 +66,27 @@ class ReviewAppChecks(unittest.TestCase):
     def save_report(self):
         self.report_path.write_text(json.dumps(self.report), encoding="utf-8")
 
+    def add_rate_references(self):
+        from openpyxl import Workbook
+        assignment = self.data / "tour_assignments.csv"
+        assignment.write_text("tour_code,tour_name,tour_leader_id,tour_leader_name\nAS-VNM-2608-A,Example tour 5D4N,TL-0001,Example Leader\n")
+        hr = self.data / "hr_tour_leaders.csv"
+        hr.write_text("tour_leader_id,name,status,private_contact\nTL-0001,Example Leader,freelancer,DO-NOT-EXPORT-CONTACT\n")
+        book = Workbook();sheet = book.active;sheet.title = "Rates"
+        for cell, value in {"A6": "Asia", "B5": "Staff", "C5": "Freelancer", "B6": 70, "C6": 60}.items():
+            sheet[cell] = value
+        book.save(self.data / "master_rate_sheet.xlsx");book.close()
+        policy = self.data / "allowance_policy.md"
+        policy.write_text("## 4. The daily allowance\nUse the D figure in the official tour name.\n## 5. Extras\nExtras are separate.")
+        self.report["reference_versions"] = {name: hashlib.sha256((self.data / name).read_bytes()).hexdigest()
+                                             for name in ["tour_assignments.csv", "hr_tour_leaders.csv", "master_rate_sheet.xlsx", "allowance_policy.md"]}
+        self.report["results"][0].update(days=5, region="Asia", tour_leader_id="TL-0001", hr_status="freelancer", applied_status="staff",
+                                         daily_rate_sgd="70.00", daily_allowance_sgd="350.00",
+                                         sources={"rate": {"document": "master_rate_sheet.xlsx", "sheet": "Rates", "cell": "C6"},
+                                                  "applied_rate": {"document": "master_rate_sheet.xlsx", "sheet": "Rates", "cell": "B6"}},
+                                         flags=[{"code": "ops_amendment", "field": "status", "old_value": "freelancer", "new_value": "staff"}])
+        self.save_report()
+
     def preview(self, role):
         view = self.store.public()
         return self.store.preview(view["report_id"], "r0", role)
@@ -77,6 +98,46 @@ class ReviewAppChecks(unittest.TestCase):
         self.assertEqual(view["rows"][0]["freshness"], "unchanged")
         self.assertIsNone(view["rows"][0]["complete_review_pass"])
         self.assertNotIn("never-export-this", json.dumps(view))
+
+    def test_rate_explanation_and_preview_use_the_applied_status_cell(self):
+        self.add_rate_references()
+        public = self.store.public();row = public["rows"][0]
+        self.assertEqual(row["daily_allowance_basis"]["official_tour_days"], 5)
+        self.assertTrue(row["daily_allowance_basis"]["has_status_override"])
+        rate = self.store.reference(public["report_id"], "r0", "rate")
+        self.assertEqual(rate["source"], "master_rate_sheet.xlsx · Rates!B6")
+        self.assertEqual(rate["fields"]["Daily rate"], "S$70.00")
+        hr = self.store.reference(public["report_id"], "r0", "hr")
+        self.assertEqual(hr["fields"]["HR status"], "Freelancer")
+        self.assertEqual(hr["fields"]["Applied status in review"], "Staff")
+        self.assertNotIn("DO-NOT-EXPORT-CONTACT", json.dumps(hr))
+        tour = self.store.reference(public["report_id"], "r0", "tour")
+        self.assertEqual(tour["fields"]["Official tour name"], "Example tour 5D4N")
+
+    def test_wrong_or_changed_rate_reference_is_not_treated_as_support(self):
+        self.add_rate_references()
+        self.report["results"][0]["sources"]["applied_rate"]["cell"] = "C6"
+        self.save_report();public = self.store.public()
+        with self.assertRaisesRegex(ViewError, "does not support"):
+            self.store.reference(public["report_id"], "r0", "rate")
+        with (self.data / "hr_tour_leaders.csv").open("a") as stream:
+            stream.write("changed")
+        public = self.store.public()
+        with self.assertRaisesRegex(ViewError, "Sources changed"):
+            self.store.reference(public["report_id"], "r0", "hr")
+
+    def test_reference_tool_is_scoped_and_ops_rate_is_not_misattributed_to_sheet(self):
+        self.add_rate_references()
+        self.report["results"][0]["sources"]["applied_rate"] = {"document": "C-0901/claim.pdf", "page": 1}
+        self.report["results"][0]["flags"] = [{"code": "ops_amendment", "field": "daily_rate", "old_value": "60.00", "new_value": "75.00"}]
+        self.report["results"][0]["daily_rate_sgd"] = "75.00"
+        self.save_report();public = self.store.public()
+        self.assertTrue(public["rows"][0]["daily_allowance_basis"]["has_rate_override"])
+        with self.assertRaisesRegex(ViewError, "explicit Ops amendment"):
+            self.store.reference(public["report_id"], "r0", "rate")
+        for row_id, kind in [("r99", "hr"), ("r0", "../../.env")]:
+            with self.assertRaises(ViewError):
+                self.store.reference(public["report_id"], row_id, kind)
 
     def test_manifest_preview_reads_only_the_heading_and_returns_a_raster_excerpt(self):
         original = pymupdf.Page.get_text

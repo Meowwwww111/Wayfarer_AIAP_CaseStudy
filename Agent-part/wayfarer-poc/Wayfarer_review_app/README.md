@@ -50,6 +50,16 @@ The queue opens the single-agent version when available, with flagged claims fir
 
 Search by leader name, claim ID or tour. Use the filter to focus on attention items or replaced submissions. Click a source tab to open its permitted preview, then **View larger** to inspect it at a readable size.
 
+## Daily allowance explanation
+
+Under **Allowance calculation**, the viewer now opens **Why [days] days at [rate] per day?** It explains the official tour name and its D figure, the rate region selected by the tour-code prefix, the HR/applied status, any explicit Ops status/rate amendment, and the day-count multiplication. The existing line items then show the daily allowance and extras separately.
+
+For C-0917, the official name is **Italy Highlights 10D8N**. Its 10D gives 10 tour days. EU selects Europe, and the explicit Ops amendment selects Staff. The applied Europe Staff rate is S$95 per day from **Rates!B8**, giving **10 × S$95 = S$950** daily allowance. The original HR Freelancer rate cell C8 is not presented as the applied rate.
+
+The explanation has buttons for **Tour record**, **HR record**, **Rate sheet** and **Policy §4**. These show only the active claim's relevant fields from unchanged reference files, including the official tour dates for manual boarding-pass checks. They do not expose complete HR exports or raw spreadsheets. A rate explicitly amended by Ops has an **Ops rate note** button that opens the submitted claim instead of attributing that value to the master sheet.
+
+The explanation is generated deterministically from saved findings and the matching official tour record. No model request or new entitlement calculation is made. Changed/unavailable references remain blocked and visibly require source checking.
+
 ## Evidence boundaries
 
 The app independently recognises each source's role and verifies its hash before previewing it. A saved label alone cannot turn a manifest into a claim document. A document must be inside the active claim folder and already registered in the saved report. Arbitrary file paths, other claim folders, directory browsing and raw PDF downloads are not exposed.
@@ -73,10 +83,11 @@ Use `HUMAN_REVIEW.md` for the short timed trial and the checks to complete befor
 
 ## Verification completed
 
-- Eleven automated checks passed for source scope, role recognition, prohibited content, changed files/references, saved-report selection, missing files and HTTP route restrictions.
+- Fourteen automated checks passed for source scope, role recognition, prohibited content, changed files/references, saved-report selection, missing files, reference scope and correct applied-rate selection.
 - All 80 evidence previews for the 20 agent development claims were generated successfully from the recorded source files. This includes 20 flight fields, 20 hotel totals, 20 claims and 20 boarding-pass documents.
 - The HTML, review API and permitted manifest-preview route passed an in-process HTTP check.
-- JavaScript syntax and DOM interaction checks passed for queue counts, calculation/flags, evidence tabs, enlarged previews, correction navigation, version switching and the 20-row checking-sheet export.
+- JavaScript syntax and DOM interaction checks passed for queue counts, the daily-allowance explanation, tour/HR/rate/policy references, Ops-rate routing, evidence tabs, enlarged previews, correction navigation, version switching and the 20-row checking-sheet export.
+- Seventy-four reference previews passed on the 19 active agent development claims. The two explicit Ops-rate overrides correctly route to claim notes instead of a normal-rate preview.
 
 An actual headless browser could not launch in the build environment. DOM checks do not verify visual layout; the first visual check is opening the app in your Coder browser. No screenshot or browser-rendering result is claimed.
 
