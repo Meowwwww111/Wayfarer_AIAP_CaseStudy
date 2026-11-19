@@ -1,0 +1,4 @@
+claim_id,approach,repeat,evidence_correct,flags_complete,next_action_useful
+C-0915,workflow,1,yes,yes,yes
+C-0923,workflow,1,yes,yes,yes
+C-0926,workflow,1,yes,yes,yes
