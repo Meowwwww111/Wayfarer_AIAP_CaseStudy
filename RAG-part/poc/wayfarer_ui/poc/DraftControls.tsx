@@ -1,0 +1,5 @@
+import type { useDraft } from './hooks';
+import { textValue } from './api';
+export default function DraftControls({ draft }: { draft: ReturnType<typeof useDraft> }) {
+  return <div className="draft-controls"><div className="draft-status"><span>{draft.error || (draft.status === 'saving' ? 'Saving draft…' : draft.status === 'saved' ? 'Draft saved privately' : draft.status === 'loading' ? 'Loading saved draft…' : 'Unsaved draft')}</span>{['unsaved', 'error'].includes(draft.status) && <button className="button subtle" onClick={() => draft.save()}>Retry original save</button>}</div>{draft.error && <button className="button subtle" onClick={draft.inspectSaved}>Inspect saved draft</button>}{draft.savedConflict && <div className="draft-conflict"><strong>Saved server draft</strong><p>{textValue(draft.savedConflict.note, 'No saved note')}</p><p className="muted">Your current note is still in the editor. Choose which version to keep.</p><div className="button-row"><button className="button" onClick={draft.useSaved}>Use saved draft</button><button className="button" onClick={() => draft.replaceSaved()}>Save my current note as a newer draft</button></div></div>}</div>;
+}

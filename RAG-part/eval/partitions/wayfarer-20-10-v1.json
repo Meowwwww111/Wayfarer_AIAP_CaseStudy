@@ -1,0 +1,15 @@
+{
+  "schema_version": "wayfarer-fixed-partition-v1",
+  "partition_id": "wayfarer-user-20-10-v1",
+  "classification": "fictional_benchmark",
+  "expected_corpus_count": 30,
+  "train_ids": ["C-0901", "C-0905", "C-0906", "C-0907", "C-0908", "C-0909", "C-0911", "C-0912", "C-0916", "C-0917", "C-0918", "C-0919", "C-0920", "C-0921", "C-0922", "C-0924", "C-0927", "C-0928", "C-0929", "C-0930"],
+  "test_ids": ["C-0902", "C-0903", "C-0904", "C-0910", "C-0913", "C-0914", "C-0915", "C-0923", "C-0925", "C-0926"],
+  "target": "0.99",
+  "primary_metric": "exact_calculated_entitlement_cents_per_claim",
+  "prior_exposure": true,
+  "independent_holdout": false,
+  "test_description": "User-selected retrospective test partition; all 30 claims were previously development-evaluated.",
+  "tuning_method": "prompt_and_extraction_pipeline",
+  "model_weight_training": false
+}

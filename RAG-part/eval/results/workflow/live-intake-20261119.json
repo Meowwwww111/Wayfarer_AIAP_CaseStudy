@@ -1,0 +1,37 @@
+{
+  "verified_at": "2026-11-19T02:32:39.131422+00:00",
+  "scope": "Fixed ten fictional claims; actual remote arrivals still pending",
+  "python": {
+    "run": 620,
+    "passed": 619,
+    "skipped": 1,
+    "failures": 0
+  },
+  "browser": {
+    "passed": 16,
+    "failures": 0
+  },
+  "sources": [
+    {
+      "configured": true,
+      "error": null,
+      "source": "drive",
+      "state": "ready"
+    },
+    {
+      "configured": true,
+      "error": null,
+      "source": "gmail",
+      "state": "ready"
+    }
+  ],
+  "worker_running": true,
+  "arrivals": 0,
+  "new_provider_calls": 0,
+  "original_financial_history_preserved": true,
+  "frozen_extraction_code_unchanged": true,
+  "upload_kit": "poc/output/wayfarer-demo-upload-kit.zip",
+  "guide": "design/live-claim-intake.md",
+  "tests_use_synthetic_google_transport_and_extractor": true,
+  "live_verification": "Google credential/profile/folder checks and filtered empty discovery; no actual arrival has been sent to Azure."
+}

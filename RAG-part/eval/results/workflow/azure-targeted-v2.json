@@ -1,0 +1,41 @@
+{
+  "measurement_kind": "Targeted four-case development diagnostic; not full benchmark accuracy",
+  "claims": [
+    {
+      "claim_id": "C-0903",
+      "status": "ReviewReady",
+      "reasons": []
+    },
+    {
+      "claim_id": "C-0911",
+      "status": "ReviewReady",
+      "reasons": [
+        "CLAIM_AMOUNT_MISMATCH"
+      ]
+    },
+    {
+      "claim_id": "C-0916",
+      "status": "ReviewReady",
+      "reasons": [
+        "OPS_AMENDMENT_REVIEW"
+      ]
+    },
+    {
+      "claim_id": "C-0927",
+      "status": "ReviewReady",
+      "reasons": [
+        "OPS_AMENDMENT_REVIEW"
+      ]
+    }
+  ],
+  "usage": {
+    "external_calls": 4,
+    "model_input_tokens": 3416,
+    "model_output_tokens": 1973,
+    "unknown_input_token_calls": 0,
+    "unknown_output_token_calls": 0,
+    "external_provider_spend_usd": null,
+    "retries": 0
+  },
+  "code_sha256": "08c0e4ff4fe4e0a6e1986e8be9179650358942137a83553e1ca40f48fbd008ce"
+}

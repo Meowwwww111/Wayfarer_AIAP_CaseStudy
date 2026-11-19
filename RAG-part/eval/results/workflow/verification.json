@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "command": "python -m unittest discover -s eval/tests -q",
+      "exit_code": 0,
+      "output": "----------------------------------------------------------------------\nRan 318 tests in 5.880s\n\nOK"
+    },
+    {
+      "command": "node --check /tmp/wayfarer-dashboard-final.js",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "browser_visual_check": "not run: no browser tool or browser binary available",
+  "source_sha256": "a171bdfa7d8161e7f09b2e3fe8dd55f17c08583d08aa9d25382d54fa3dfeddf0"
+}

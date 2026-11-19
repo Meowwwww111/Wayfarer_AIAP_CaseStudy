@@ -1,0 +1,58 @@
+{
+  "measurement_kind": "Local fictional Person2 harness verification",
+  "checks": [
+    {
+      "command": "python -m unittest discover -s eval/tests -q",
+      "exit_code": 0,
+      "output": "----------------------------------------------------------------------\nRan 398 tests in 12.602s\n\nOK"
+    },
+    {
+      "command": "node --check /tmp/wayfarer-harness-final.js",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "live_dashboard": {
+    "url": "http://127.0.0.1:8765",
+    "http_status": 200,
+    "authenticated_profile": "finance",
+    "claim_count": 30,
+    "approval_batches": 0,
+    "states": {
+      "ReviewReady": 29,
+      "Superseded": 1
+    }
+  },
+  "source_files": {
+    "poc/wayfarer_workflow/__init__.py": "0f1d01021c5f531866c6741cb44589dcc2b101aa977c713e8c00f16a60154ed5",
+    "poc/wayfarer_workflow/__main__.py": "52eb75ca652880ddedb4d3cd539376d41dcfcc98d8383f685d23e4c362c82010",
+    "poc/wayfarer_workflow/authority.py": "c4134a3f1fd79d566cd87533a829056761ad65d8cc295d3ac5ea6e2b7b59af84",
+    "poc/wayfarer_workflow/azure.py": "d1bb220674da9a302950d189f704886d0dab2efac201e122a446d523d434806d",
+    "poc/wayfarer_workflow/dashboard.html": "403aa61d1b11594b8d80b4db568cd37169dc953c78f1c7709f31abf895a1469a",
+    "poc/wayfarer_workflow/dashboard.py": "707099b1ffdaaf8ddd1ff02abd6c59b5743070c92ab4cfcb0636e168c7dde6b3",
+    "poc/wayfarer_workflow/exports.py": "e5a0fd08ba3a780790b49f860ff26eb388b49fc8bc26f21a0a454406a724355f",
+    "poc/wayfarer_workflow/harness.html": "74bcf9dde79a2331fbc05063a84bcab67ef63483cd6b35c69c7d555443200145",
+    "poc/wayfarer_workflow/harness.py": "5634e879218444ddee6f322fe4e58ec0778995465bbb06e03e833206c02eab67",
+    "poc/wayfarer_workflow/harness_dashboard.py": "c35796cc85c92ac6a9575fbeff645e1812f0469ea6e852470cbd2747b1757627",
+    "poc/wayfarer_workflow/identity.py": "998d78f538103f870fbc4133a7dc83873770fc78cfbf6bba9f454f1231f25391",
+    "poc/wayfarer_workflow/operations.py": "f777b0d36f7e6fecc2ef58b20c62c8ba84747d1951e88945acc511ecd8d817b4",
+    "poc/wayfarer_workflow/pack.py": "5857ce1fb96ec08985b81dd91dbf67eade2c31b873e087105bef88f9373ce9a6",
+    "poc/wayfarer_workflow/rules.py": "2ac698e86804e0318256b2591ab0b89c5982fcd68c8b0eda38e7533e03d54471",
+    "poc/wayfarer_workflow/runner.py": "ed29232b684dacb5a91b26bb2bb22145840035e6f6c54063371aea1880dbe895",
+    "poc/wayfarer_workflow/store.py": "4727ed1e6860e392ced10750d6b66f86184d38d4d2a9af9baafb344c2339b6de"
+  },
+  "provider_calls_this_build": 0,
+  "accounting_or_payment_calls": 0,
+  "visual_browser_check": "not run; actual HTTP flows and JavaScript syntax verified",
+  "ownership": "one project owner handles both workstreams; role names remain module responsibilities",
+  "limitations": [
+    "Fixed local demo identities are not organizational authentication.",
+    "Synthetic XLSX template is not validated against a client Accounting import mapping.",
+    "Earlier30/30 amount result is exposed fictional development evidence, not production accuracy or independent holdout."
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "calculated_amount": "350.00",
+      "claim_id": "C-0901",
+      "correct": true,
+      "expected_amount": "350.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "720.00",
+      "claim_id": "C-0902",
+      "correct": true,
+      "expected_amount": "720.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "550.00",
+      "claim_id": "C-0903",
+      "correct": true,
+      "expected_amount": "550.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "410.00",
+      "claim_id": "C-0904",
+      "correct": true,
+      "expected_amount": "410.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "0.00",
+      "claim_id": "C-0905",
+      "correct": true,
+      "expected_amount": "0.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "1140.00",
+      "claim_id": "C-0906",
+      "correct": true,
+      "expected_amount": "1140.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "480.00",
+      "claim_id": "C-0907",
+      "correct": true,
+      "expected_amount": "480.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "460.00",
+      "claim_id": "C-0908",
+      "correct": true,
+      "expected_amount": "460.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "860.00",
+      "claim_id": "C-0909",
+      "correct": true,
+      "expected_amount": "860.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "300.00",
+      "claim_id": "C-0910",
+      "correct": true,
+      "expected_amount": "300.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "780.00",
+      "claim_id": "C-0911",
+      "correct": true,
+      "expected_amount": "780.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "610.00",
+      "claim_id": "C-0912",
+      "correct": true,
+      "expected_amount": "610.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "720.00",
+      "claim_id": "C-0913",
+      "correct": true,
+      "expected_amount": "720.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "540.00",
+      "claim_id": "C-0914",
+      "correct": true,
+      "expected_amount": "540.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "800.00",
+      "claim_id": "C-0915",
+      "correct": true,
+      "expected_amount": "800.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "600.00",
+      "claim_id": "C-0916",
+      "correct": true,
+      "expected_amount": "600.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "950.00",
+      "claim_id": "C-0917",
+      "correct": true,
+      "expected_amount": "950.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "595.00",
+      "claim_id": "C-0918",
+      "correct": true,
+      "expected_amount": "595.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "240.00",
+      "claim_id": "C-0919",
+      "correct": true,
+      "expected_amount": "240.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "1015.00",
+      "claim_id": "C-0920",
+      "correct": true,
+      "expected_amount": "1015.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "480.00",
+      "claim_id": "C-0921",
+      "correct": true,
+      "expected_amount": "480.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "1140.00",
+      "claim_id": "C-0922",
+      "correct": true,
+      "expected_amount": "1140.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "360.00",
+      "claim_id": "C-0923",
+      "correct": true,
+      "expected_amount": "360.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "800.00",
+      "claim_id": "C-0924",
+      "correct": true,
+      "expected_amount": "800.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "480.00",
+      "claim_id": "C-0925",
+      "correct": true,
+      "expected_amount": "480.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "360.00",
+      "claim_id": "C-0926",
+      "correct": true,
+      "expected_amount": "360.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "860.00",
+      "claim_id": "C-0927",
+      "correct": true,
+      "expected_amount": "860.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "520.00",
+      "claim_id": "C-0928",
+      "correct": true,
+      "expected_amount": "520.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "720.00",
+      "claim_id": "C-0929",
+      "correct": true,
+      "expected_amount": "720.00",
+      "outcome": "Correct"
+    },
+    {
+      "calculated_amount": "350.00",
+      "claim_id": "C-0930",
+      "correct": true,
+      "expected_amount": "350.00",
+      "outcome": "Correct"
+    }
+  ],
+  "dataset": {
+    "accuracyPercentagePointsPerClaim": 3.3333333333333335,
+    "classification": "fictional",
+    "expectedClaimCount": 30,
+    "independentHoldout": false,
+    "productionQualified": false,
+    "sourceContainerSha256": "6912321469016d098c931b77fafae3069cf352ff36acf7846f06e574b2b9dbf5",
+    "sourceKind": "zip",
+    "split": "development"
+  },
+  "fingerprints": {
+    "expectedAmountsSha256": "b164658e5fc7805aa4fade8c0f248ef11057aa64802b66400f32eeb1d1fd3c75",
+    "expectedSourceSha256": "d6c3a7a973d687e75ae585330b835bed836c9ca4e11fd0501b237311e4ccddd9",
+    "predictionHashScope": "exact frozen input file bytes",
+    "predictionsSha256": "fe26d128ec65c47efa4d8e8d4b4c2cd81efc8cf2d5634737defbbcb77171d2dd"
+  },
+  "limitations": [
+    "This is an exposed fictional development benchmark, not an independent holdout or production qualification.",
+    "Claims may be related; the records do not establish independent population reliability.",
+    "With thirty records each claim moves observed accuracy by about 3.33 percentage points; 30/30 meets an observed 99% target but does not establish 99% reliability.",
+    "Missing, failed, abstaining and duplicate expected claims remain wrong in the full expected-claim denominator; extra outputs are counted separately.",
+    "Fingerprints bind observed artifacts; they do not prove an independent historical freeze or lack of prior label exposure."
+  ],
+  "metrics": {
+    "abstained": 0,
+    "accuracy": 1.0,
+    "correctCount": 30,
+    "duplicateClaims": 0,
+    "duplicatePredictions": 0,
+    "extraClaims": 0,
+    "extraPredictions": 0,
+    "failed": 0,
+    "invalidPredictions": 0,
+    "missing": 0,
+    "observedTargetMet": true,
+    "overpayments": 0,
+    "target": "0.99",
+    "totalExpected": 30,
+    "underpayments": 0
+  },
+  "schemaVersion": "wayfarer-amount-evaluation-v1",
+  "scorer": {
+    "externalProviderCalls": 0,
+    "method": "deterministic-exact-cents",
+    "modelJudgeRequired": false,
+    "providerCallScope": "This scorer only; prediction-generation usage is not measured here."
+  }
+}

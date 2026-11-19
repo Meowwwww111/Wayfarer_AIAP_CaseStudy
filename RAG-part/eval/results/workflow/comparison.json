@@ -1,0 +1,115 @@
+{
+  "measurement_kind": "Exposed fictional development benchmark, exact final claim amounts before human correction",
+  "record_count": 30,
+  "claimed_tour_families": 29,
+  "target": "0.99",
+  "same_label_free_source": true,
+  "same_code": true,
+  "source_sha256": "b62703bb595b65fde0042aafbe921d8cfe66ccb6ed50b976ee96c871a9a22718",
+  "code_sha256": "a171bdfa7d8161e7f09b2e3fe8dd55f17c08583d08aa9d25382d54fa3dfeddf0",
+  "runs": [
+    {
+      "variant": "baseline-v3",
+      "report": "eval/results/workflow/baseline-v3.json",
+      "metrics": {
+        "abstained": 0,
+        "accuracy": 1.0,
+        "correctCount": 30,
+        "duplicateClaims": 0,
+        "duplicatePredictions": 0,
+        "extraClaims": 0,
+        "extraPredictions": 0,
+        "failed": 0,
+        "invalidPredictions": 0,
+        "missing": 0,
+        "observedTargetMet": true,
+        "overpayments": 0,
+        "target": "0.99",
+        "totalExpected": 30,
+        "underpayments": 0
+      }
+    },
+    {
+      "variant": "azure-v1",
+      "report": "eval/results/workflow/azure-v1.json",
+      "metrics": {
+        "abstained": 4,
+        "accuracy": 0.8666666666666667,
+        "correctCount": 26,
+        "duplicateClaims": 0,
+        "duplicatePredictions": 0,
+        "extraClaims": 0,
+        "extraPredictions": 0,
+        "failed": 4,
+        "invalidPredictions": 0,
+        "missing": 0,
+        "observedTargetMet": false,
+        "overpayments": 0,
+        "target": "0.99",
+        "totalExpected": 30,
+        "underpayments": 0
+      }
+    },
+    {
+      "variant": "azure-v2",
+      "report": "eval/results/workflow/azure-v2.json",
+      "metrics": {
+        "abstained": 2,
+        "accuracy": 0.9333333333333333,
+        "correctCount": 28,
+        "duplicateClaims": 0,
+        "duplicatePredictions": 0,
+        "extraClaims": 0,
+        "extraPredictions": 0,
+        "failed": 2,
+        "invalidPredictions": 0,
+        "missing": 0,
+        "observedTargetMet": false,
+        "overpayments": 0,
+        "target": "0.99",
+        "totalExpected": 30,
+        "underpayments": 0
+      }
+    },
+    {
+      "variant": "azure-v3",
+      "report": "eval/results/workflow/azure-v3.json",
+      "metrics": {
+        "abstained": 0,
+        "accuracy": 1.0,
+        "correctCount": 30,
+        "duplicateClaims": 0,
+        "duplicatePredictions": 0,
+        "extraClaims": 0,
+        "extraPredictions": 0,
+        "failed": 0,
+        "invalidPredictions": 0,
+        "missing": 0,
+        "observedTargetMet": true,
+        "overpayments": 0,
+        "target": "0.99",
+        "totalExpected": 30,
+        "underpayments": 0
+      }
+    }
+  ],
+  "latest_ai_usage": {
+    "external_calls": 30,
+    "model_input_tokens": 25436,
+    "model_output_tokens": 5576,
+    "unknown_input_token_calls": 0,
+    "unknown_output_token_calls": 0,
+    "external_provider_spend_usd": null,
+    "retries": 0
+  },
+  "provider_configuration_sha256": "4ba3409a74938f89edae78448d8fe44e52d5b1c4e453589b1be78a6f9404a213",
+  "independent_holdout": false,
+  "human_corrections_in_scored_predictions": 0,
+  "limitations": [
+    "One measured pass per development variant on the same exposed fictional pack.",
+    "Matching final amounts does not establish all field/citation accuracy.",
+    "Thirty related records do not establish general 99 percent reliability.",
+    "Demo identity is not real Finance authentication.",
+    "Accounting import/payment compatibility and production qualification remain unverified."
+  ]
+}
