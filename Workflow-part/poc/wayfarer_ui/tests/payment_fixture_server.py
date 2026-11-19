@@ -15,6 +15,8 @@ fixture.arrive('1000.00')
 instruction = fixture.approve()['instruction_ids'][0]
 fixture.confirm(instruction, 'PAYMENT', '1000.00')
 fixture.arrive('900.00')
+if '--review-queue' in sys.argv:
+    fixture.arrive('500.00', replace=False, tour_code='AS-JPN-2611-B')
 accounts = LocalAccounts(fixture.app.path)
 token = accounts.ensure_bootstrap().read_text().strip()
 accounts.setup(token,

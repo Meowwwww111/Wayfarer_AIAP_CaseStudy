@@ -1,0 +1,139 @@
+/* Guided step-by-step tour for the AI maintenance workspace.
+   Colours come from the shared theme
+   variables so light and dark mode both stay legible. */
+
+.maintenance-tour-spotlight {
+  position: fixed;
+  z-index: 60;
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2px var(--focus),
+    0 0 0 9999px rgba(16, 22, 28, 0.55);
+  transition:
+    top 0.18s ease,
+    left 0.18s ease,
+    width 0.18s ease,
+    height 0.18s ease;
+}
+
+.maintenance-tour-panel {
+  position: fixed;
+  z-index: 61;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.55;
+  box-shadow: 0 18px 70px #0f17222b;
+}
+
+.maintenance-tour-panel:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.maintenance-tour-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.maintenance-tour-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.maintenance-tour-panel h2 {
+  margin: 10px 0 6px;
+  font: 400 19px/1.25 Georgia, serif;
+  letter-spacing: -0.2px;
+}
+
+.maintenance-tour-panel p {
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+
+.maintenance-tour-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.maintenance-tour-hint svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--focus);
+}
+
+.maintenance-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.maintenance-tour-actions .maintenance-tour-spacer {
+  flex: 1;
+}
+
+.maintenance-tour-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.maintenance-tour-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.maintenance-tour-dot.is-current {
+  background: var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-tour-spotlight {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .maintenance-tour-panel {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    top: auto !important;
+    width: auto;
+  }
+}
+
+.maintenance-tour-panel { box-sizing: border-box; }
+.maintenance-tour-dots { flex-wrap: wrap; max-width: 82px; }
+.maintenance-tour-missing { border-left: 2px solid var(--focus); padding-left: 8px; margin-top: 10px !important; }
+
+.tour-step-picker { display: grid; gap: 5px; margin: 8px 0 14px; font-size: 11px; color: var(--muted); }
+.tour-step-picker select { width: 100%; min-width: 0; padding: 7px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; font: inherit; }

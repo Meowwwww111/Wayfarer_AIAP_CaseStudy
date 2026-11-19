@@ -31,6 +31,7 @@ import {
   type Command,
   type PreferencesController,
 } from "./hooks";
+import MaintenanceTour, { TOUR_STEPS } from "./MaintenanceTour";
 import MaintenanceDocumentViewer from "./MaintenanceDocumentViewer";
 import "./maintenance.css";
 import "./maintenance-compact.css";
@@ -145,28 +146,54 @@ const stages: {
   {
     id: "flags",
     label: "Flags",
-    detail: "Understand the evidence",
+    detail: "Find why the AI got it wrong",
     icon: Flag,
   },
   {
     id: "improve",
     label: "Improve",
-    detail: "Prepare a candidate",
+    detail: "Change the extraction instructions",
     icon: SlidersHorizontal,
   },
   {
     id: "evaluate",
     label: "Evaluate",
-    detail: "Check all 20 cases",
+    detail: "Prove the fix across 20 cases",
     icon: FlaskConical,
   },
   {
     id: "releases",
     label: "Releases",
-    detail: "Activate in the demo",
+    detail: "Use a checked version",
     icon: Rocket,
   },
 ];
+const stageGuidance: Record<Stage, { title: string; purpose: string; action: string; outcome: string }> = {
+  flags: {
+    title: "Understand the flagged mistake",
+    purpose: "Find the source fact the AI missed or misread before choosing a fix.",
+    action: "Select a report. Compare the original document, historical extraction and reviewed reference; save what went wrong in the investigation note.",
+    outcome: "A clear cause to address. Mark the fix in progress, then continue to Improve.",
+  },
+  improve: {
+    title: "Turn the finding into better instructions",
+    purpose: "Create a candidate: a saved version of the extraction instructions to test.",
+    action: "Use prepared v3 for a replay, or add a specific instruction based on the source evidence for a live test. Record what you changed and why.",
+    outcome: "Publish a candidate to evaluate. Publishing saves a version; activation comes after testing.",
+  },
+  evaluate: {
+    title: "Check the fix and look for new mistakes",
+    purpose: "A fix must address the flagged cases while keeping the other cases correct.",
+    action: "Choose a candidate and run all 20 cases. Compare amounts, field precision (correct facts) and recall (facts found), then inspect the evidence.",
+    outcome: "Passing results can go to Releases. If differences remain, return to Improve and test a revised candidate.",
+  },
+  releases: {
+    title: "Activate the checked version and close the loop",
+    purpose: "Choose which evaluated result the maintenance demo uses.",
+    action: "Activate a passing candidate. Return to Flags to record verification; restore the previous version if you need to undo activation.",
+    outcome: "The demo uses the checked result. Finance claims and live intake are separate from this release.",
+  },
+};
 const defaultNote =
   "Use the prepared v3 extraction instructions to address the three reported training cases, then compare every case with the reviewed references.";
 const percentage = (value: unknown) =>
@@ -232,6 +259,7 @@ export default function MaintenanceWorkspace({
   const [localRefresh, setLocalRefresh] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [tourIndex, setTourIndex] = useState<number | null>(null);
   const overview = useResource<Overview>(
     "maintenance",
     {},
@@ -255,6 +283,16 @@ export default function MaintenanceWorkspace({
   const [investigationNote, setInvestigationNote] = useState("");
   const running = evaluations.some((item) => item.state === "Running");
   const previousHome = useRef(homeVersion);
+  useEffect(() => {
+    if (tourIndex === null) return;
+    const step = TOUR_STEPS[tourIndex];
+    setStage(step.stage);
+    if (step.stage === "evaluate") setEvaluationSettingsOpen(true);
+  }, [tourIndex]);
+  const closeTour = () => {
+    setTourIndex(null);
+    requestAnimationFrame(() => document.getElementById("maintenance-start-tour")?.focus());
+  };
   useEffect(() => {
     if (previousHome.current !== homeVersion) {
       previousHome.current = homeVersion;
@@ -363,6 +401,9 @@ export default function MaintenanceWorkspace({
             </div>
             <h1>AI maintenance</h1>
           </div>
+          <button id="maintenance-start-tour" className="button" onClick={() => setTourIndex(0)}>
+            Start tutorial
+          </button>
           {data && (
             <span className="maintenance-active">
               Active in demo{" "}
@@ -370,7 +411,11 @@ export default function MaintenanceWorkspace({
             </span>
           )}
         </header>
-        <nav className="maintenance-stages" aria-label="Maintenance stages">
+        <p className="maintenance-purpose">
+          Fix flagged extraction errors by improving AI instructions, testing the change, and reviewing the result.
+          <span> This preview tunes prompts, not model weights.</span>
+        </p>
+        <nav data-tour="stepper" className="maintenance-stages" aria-label="Maintenance stages">
           {stages.map((item, index) => (
             <button
               key={item.id}
@@ -397,6 +442,15 @@ export default function MaintenanceWorkspace({
             </button>
           ))}
         </nav>
+        <section className="maintenance-step-guide" aria-label="Step purpose">
+          <div className="maintenance-step-intent">
+            <span className="maintenance-eyebrow">Step {stages.findIndex(item => item.id === stage) + 1} of 4 · {stages.find(item => item.id === stage)?.label}</span>
+            <h2>{stageGuidance[stage].title}</h2>
+            <p>{stageGuidance[stage].purpose}</p>
+          </div>
+          <div><h3>What you do</h3><p>{stageGuidance[stage].action}</p></div>
+          <div><h3>What happens next</h3><p>{stageGuidance[stage].outcome}</p></div>
+        </section>
         {(overview.error || error) && (
           <div className="maintenance-alert" role="alert">
             <span>{error || overview.error}</span>
@@ -442,15 +496,15 @@ export default function MaintenanceWorkspace({
                   <span className="maintenance-tag">Seeded reports</span>
                 </div>
                 {!flags.length ? (
-                  <div className="maintenance-empty maintenance-seed">
+                  <div className="maintenance-empty maintenance-seed" data-tour="seed">
                     <div className="maintenance-empty-icon">
                       <Flag />
                     </div>
-                    <h2>A focused investigation, ready to begin</h2>
+                    <h2>Start with three example flags</h2>
                     <p>
-                      Load three demonstration reports for C-0911, C-0916 and
-                      C-0927. The twenty training cases and historical baseline
-                      are already frozen.
+                      The historical AI gets 17 of 20 claim amounts right.
+                      Load the three flagged examples to investigate the missing
+                      facts and see how better instructions can help.
                     </p>
                     <button
                       className="button primary"
@@ -480,6 +534,7 @@ export default function MaintenanceWorkspace({
                         <button
                           className={`maintenance-report ${report?.flag_id === item.flag_id ? "is-selected" : ""}`}
                           key={item.flag_id}
+                          data-tour={item.claim_id === "C-0911" ? "reports" : undefined}
                           onClick={() => setClaimId(item.claim_id)}
                         >
                           <span className="maintenance-report-top">
@@ -519,7 +574,7 @@ export default function MaintenanceWorkspace({
                               {human(report.state)}
                             </span>
                           </div>
-                          <details className="maintenance-note-details">
+                          <details className="maintenance-note-details" data-tour="actions" open>
                             <summary>Investigation note</summary>
                           <label className="maintenance-field">
                             Investigation note
@@ -646,9 +701,9 @@ export default function MaintenanceWorkspace({
                       </div>
                     </div>
                     <p className="maintenance-body-copy">
-                      The prepared version includes the retained v3 extraction
-                      instructions. Publish it as provided to compare its
-                      recorded results with the historical v1 baseline.
+                      Prepared v3 is a saved prompt improvement with recorded
+                      results. Use it unchanged to rehearse the workflow, or add
+                      your own extraction instruction below to test a new fix.
                     </p>
                     <label className="maintenance-field">
                       Candidate label
@@ -660,6 +715,7 @@ export default function MaintenanceWorkspace({
                     </label>
                     <label className="maintenance-field">
                       Change note
+                      <span>Explain the intended fix. This note does not change the AI prompt.</span>
                       <textarea
                         rows={4}
                         aria-label="Change note"
@@ -668,7 +724,7 @@ export default function MaintenanceWorkspace({
                         maxLength={2000}
                       />
                     </label>
-                    <details className="maintenance-instructions-details">
+                    <details className="maintenance-instructions-details" data-tour="addendum" open>
                       <summary>Additional extraction instructions · live evaluation</summary>
                     <label className="maintenance-field">
                       Additional extraction instructions{" "}
@@ -679,10 +735,16 @@ export default function MaintenanceWorkspace({
                         value={addendum}
                         onChange={(event) => setAddendum(event.target.value)}
                         maxLength={4000}
-                        placeholder="Leave empty to evaluate the prepared version with a recorded replay."
+                        placeholder="Example: Check every flight segment in the manifest before selecting the departure date. Leave empty to replay prepared v3."
                       />
                     </label>
                     </details>
+                    {!data.live_available && (
+                      <p className="maintenance-callout">
+                        This preview supports recorded replay. Live evaluation is
+                        disabled, so custom instructions can be saved but cannot be tested here yet.
+                      </p>
+                    )}
                     {addendum.trim() && (
                       <p className="maintenance-callout">
                         These edited instructions need a live evaluation.
@@ -695,14 +757,13 @@ export default function MaintenanceWorkspace({
                       <button
                         className="button primary"
                         disabled={busy || !label.trim() || !changeNote.trim()}
-                        onClick={publish}
+                        data-tour="publish" onClick={publish}
                       >
                         Publish candidate
                         <ArrowRight />
                       </button>
                       <span className="maintenance-fine-print">
-                        Published versions are kept with their evaluation
-                        history.
+                        Saves the instructions for testing. Does not activate them.
                       </span>
                     </div>
                   </section>
@@ -716,6 +777,10 @@ export default function MaintenanceWorkspace({
                         Use the original source and reviewed facts to understand
                         each difference. Expected facts are developer-reviewed
                         fictional references, checked against the source.
+                      </p>
+                      <p className="maintenance-tuning-help">
+                        Write a rule the AI can apply to other claims, grounded in
+                        the document evidence. Avoid inserting a single claim’s expected answer.
                       </p>
                       {flags.map((item) => (
                         <button
@@ -848,7 +913,7 @@ export default function MaintenanceWorkspace({
                       <div
                         className="maintenance-modes"
                         role="radiogroup"
-                        aria-label="Evaluation mode"
+                        aria-label="Evaluation mode" data-tour="mode"
                       >
                         <button
                           role="radio"
@@ -899,7 +964,7 @@ export default function MaintenanceWorkspace({
                             (mode === "replay" && !replayAllowed) ||
                             (mode === "live" && !data.live_available)
                           }
-                          onClick={evaluate}
+                          data-tour="run" onClick={evaluate}
                         >
                           {running
                             ? "Evaluation running…"
@@ -919,7 +984,7 @@ export default function MaintenanceWorkspace({
                     {evaluation && (
                       <section
                         className="maintenance-evaluation-result"
-                        aria-label="Evaluation result"
+                        aria-label="Evaluation result" data-tour="result"
                       >
                         <div className="maintenance-section-heading">
                           <div>
@@ -939,6 +1004,11 @@ export default function MaintenanceWorkspace({
                                   : "Evaluation needs attention"}
                             </h2>
                           </div>
+                          {!pass && evaluation.state === "Completed" && (
+                            <button className="button" onClick={() => setStage("improve")}>
+                              Revise instructions <ArrowLeft />
+                            </button>
+                          )}
                           {pass && (
                             <button
                               className="button primary"
@@ -1108,7 +1178,7 @@ export default function MaintenanceWorkspace({
                   <span className="maintenance-tag">Training demo only</span>
                 </div>
                 <div className="maintenance-release-grid">
-                  <section className="maintenance-card maintenance-active-card">
+                  <section className="maintenance-card maintenance-active-card" data-tour="rollback">
                     <span className="maintenance-eyebrow">
                       <span className="maintenance-dot" />
                       Active in this demo
@@ -1147,7 +1217,7 @@ export default function MaintenanceWorkspace({
                       <ArrowDownLeft />
                     </button>
                   </section>
-                  <section className="maintenance-card maintenance-release-candidate">
+                  <section className="maintenance-card maintenance-release-candidate" data-tour="activate">
                     <div className="maintenance-card-heading">
                       <span className="maintenance-card-icon">
                         <Rocket />
@@ -1239,6 +1309,11 @@ export default function MaintenanceWorkspace({
                     </p>
                   </div>
                 </div>
+                <div className="maintenance-close-loop" data-tour="verify">
+                  <p><strong>Finish the flag review.</strong> Activation does not close reports automatically.
+                    Return to each flag, record the evidence, and mark a fix in progress as verified after a passing check.</p>
+                  <button className="button" onClick={() => setStage("flags")}>Review flags <ArrowRight /></button>
+                </div>
                 <details className="maintenance-card maintenance-activity"><summary>Demo activity</summary>
                   {!data.activity.length ? (
                     <p className="maintenance-body-copy">
@@ -1286,6 +1361,7 @@ export default function MaintenanceWorkspace({
         )}
         </div>
       </div>
+      {tourIndex !== null && <MaintenanceTour index={tourIndex} onIndex={setTourIndex} onClose={closeTour} />}
     </main>
   );
 }

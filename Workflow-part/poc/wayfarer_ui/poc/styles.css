@@ -360,3 +360,16 @@
 .export-checkbox { align-self: center; margin: 0; }
 .reviewed-export-tools .button.primary { margin-left: auto; }
 .export-error { flex-basis: 100%; margin: 0; color: var(--warning); }
+
+/* Keep the full Finance walkthrough available during a presentation. */
+@media (max-width: 600px) { .finance-tour-start { padding: 6px; min-width: 30px; } .finance-tour-start span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* Keep review reasons visible beside the decision status. */
+.poc-app .inbox-view .queue-table { --queue-row-height: 68px; }
+.poc-app .inbox-view .cell-status { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+.poc-app .inbox-view .queue-review-note { color: var(--muted); font-size: 11px; line-height: 1.35; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.review-payment-summary { padding: 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; }
+.review-payment-summary p { margin: 8px 0; }
+@media (min-width: 981px) {
+  .poc-app .inbox-view :is(.queue-header, .queue-row) { grid-template-columns: 180px minmax(150px, 1fr) 155px 100px 100px minmax(240px, 1fr) 28px; }
+}

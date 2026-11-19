@@ -25,7 +25,7 @@ class SettlementTests(unittest.TestCase):
         self.seq += 1
         return 'operation-' + str(self.seq)
 
-    def arrive(self, amount, *, replace=True):
+    def arrive(self, amount, *, replace=True, tour_code=None):
         pack = trusted_pack_fixture()
         claim = deepcopy(pack['claims'][0])
         cid = 'C-PAY-' + str(self.seq + 1)
@@ -33,6 +33,8 @@ class SettlementTests(unittest.TestCase):
         for entry in claim['sections'] + claim['citations']:
             entry['document'] = entry['document'].replace(claim['claim_id'], cid)
         claim['claim_id'] = cid
+        if tour_code:
+            claim['tour_code'] = tour_code
         claim['ops_total'] = claim['claimed_amount'] = amount
         section = next(s for s in claim['sections'] if s['kind'] == 'claim')
         section['text'] = f'Total claimed S${amount}. Ops amended total S${amount}.'
@@ -67,6 +69,41 @@ class SettlementTests(unittest.TestCase):
         blob = self.app.export_payment_run(self.user, {**run, 'kind': kind, 'operation_key': self.key()})
         self.assertTrue(blob.startswith(b'PK'))
         return run
+
+    def test_claim_review_approval_is_bound_to_displayed_settlement(self):
+        record = self.arrive('1000.00')
+        claim = self.app.claim_view(self.user, record['run_id'], record['claim_id'])
+        settlement = claim['payment_review']
+        self.assertEqual(settlement['new_payment'], '1000.00')
+        self.assertEqual(settlement['blockers'], [])
+        request = {'family_id': claim['payment_family_id'], 'expected_token': settlement['token'],
+                   'consent': True, 'operation_key': self.key()}
+        self.arrive('900.00')
+        with self.assertRaisesRegex(WorkflowError, 'STALE_SETTLEMENT'):
+            self.app.approve_settlement(self.user, request)
+        self.assertEqual(self.account()['instructions'], [])
+
+    def test_direct_accounting_export_needs_no_payment_schedule(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+        self.arrive('1000.00')
+        iid = self.approve()['instruction_ids'][0]
+        request = {'purpose': 'accounting_handoff', 'instruction_ids': [iid], 'operation_key': self.key()}
+        exported = self.app.create_payment_run(self.user, request)
+        self.assertEqual(exported, self.app.create_payment_run(self.user, request))
+        record = self.app.payments_view(self.user)['runs'][0]
+        self.assertEqual(record['snapshot']['purpose'], 'accounting_handoff')
+        self.assertNotIn('date', record['snapshot'])
+        self.assertNotIn('slot', record['snapshot'])
+        content = self.app.export_payment_run(self.user, {**exported, 'kind': 'payment', 'operation_key': self.key()})
+        with ZipFile(BytesIO(content)) as book:
+            xml = book.read('xl/worksheets/sheet1.xml').decode()
+            self.assertIn('Export reference', xml)
+            self.assertIn('1000.00', xml)
+        self.assertEqual(self.account()['paid'], '0.00')
+        self.assertEqual(self.account()['instructions'][0]['state'], 'Exported')
+        with self.assertRaisesRegex(WorkflowError, 'INSTRUCTION_NOT_READY'):
+            self.app.create_payment_run(self.user, {**request, 'operation_key': self.key()})
 
     def test_unpaid_correction_replaces_pending_amount(self):
         self.arrive('1000.00'); old = self.approve()['instruction_ids'][0]
