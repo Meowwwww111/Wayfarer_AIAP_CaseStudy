@@ -33,6 +33,7 @@ test('published benchmark keeps training and retrospective test outcomes distinc
       }] } });
     });
     await page.goto(fixture.url);
+    await page.getByRole('button', { name: 'Advanced tools', exact: true }).click();
     await page.getByRole('button', { name: /^Evaluations/ }).click();
     const benchmark = page.getByRole('region', { name: 'Original claim benchmark' });
     await expect(benchmark).toBeVisible();

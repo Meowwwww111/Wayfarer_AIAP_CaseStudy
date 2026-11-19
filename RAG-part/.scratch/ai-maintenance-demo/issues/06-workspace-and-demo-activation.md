@@ -3,7 +3,7 @@
 Parent: [AI engineer maintenance demonstration](../map.md)
 Type: grilling
 Labels: wayfinder:grilling
-Status: open
+Status: resolved
 Blocked by: 04, 05
 
 ## Question
@@ -34,4 +34,4 @@ Activation should choose the evaluated version for new **demo** processing. It s
 3. Add reviewed field labels, metrics and source-to-extraction comparison across the selected training population.
 4. Add explicit demo activation, rollback and reset, then rehearse the full presentation path.
 
-These are draft vertical slices, not published ready-for-agent implementation tickets. Each slice must include the persistence, API, UI and behavioral checks needed to demonstrate its outcome.
+These slices were implemented under the user's build authorization. Active demo source inspection follows the release's exact candidate and evaluation identities. Rollback restores the earlier artifact; reset clears seeded feedback and restores historical v1 while retaining immutable evaluation and candidate history. Existing engineering tools remain available under Advanced tools. Public Application and real-server browser checks cover the complete journey, restart/idempotency and mobile accessibility.

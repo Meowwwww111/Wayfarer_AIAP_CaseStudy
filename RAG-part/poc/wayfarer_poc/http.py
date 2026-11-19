@@ -127,7 +127,11 @@ class POCHandler(BaseHTTPRequestHandler):
             return self._send(app.export_artifact(user, q.get('batch_id'), q.get('digest')), mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
         if name == 'document-file':
             return self._send(app.document_file(user, q.get('document_id'), q.get('expected_digest')), mime='application/pdf')
+        if name == 'maintenance-document':
+            return self._send(app.maintenance_document(user, q.get('claim_id'), q.get('document_id')), mime='application/pdf')
         routes = {
+            'maintenance': lambda: app.maintenance_overview(user),
+            'maintenance-case': lambda: app.maintenance_case(user, q.get('claim_id'), q.get('job_id')),
             'queue': lambda: app.queue_view(user, q.get('run_id')),
             'claim': lambda: app.claim_view(user, q.get('run_id'), q.get('claim_id')),
             'documents': lambda: app.document_manifest(user, q.get('run_id'), q.get('claim_id'), q.get('expected_revision')),
@@ -220,7 +224,11 @@ class POCHandler(BaseHTTPRequestHandler):
                       'candidate-adopt': app.adopt_candidate, 'operation-recover': app.recover_operation,
                       'flag': app.create_flag, 'flag-transition': app.transition_flag,
                       'flag-candidate': app.queue_flag_candidate, 'preferences': app.save_preferences,
-                      'draft': app.save_draft, 'job': app.run_job, 'dataset': app.register_dataset}
+                      'draft': app.save_draft, 'job': app.run_job, 'dataset': app.register_dataset,
+                      'maintenance/seed': app.maintenance_seed, 'maintenance/flag': app.maintenance_flag,
+                      'maintenance/candidate': app.maintenance_candidate, 'maintenance/evaluate': app.maintenance_evaluate,
+                      'maintenance/activate': app.maintenance_activate, 'maintenance/rollback': app.maintenance_rollback,
+                      'maintenance/reset': app.maintenance_reset}
             if name not in routes:
                 raise WorkflowError('ROUTE_NOT_FOUND')
             self._send(routes[name](user, body))

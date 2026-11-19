@@ -3,7 +3,7 @@
 Parent: [AI engineer maintenance demonstration](../map.md)
 Type: grilling
 Labels: wayfinder:grilling
-Status: open
+Status: resolved
 Blocked by: 01, 02
 
 ## Question
@@ -24,6 +24,6 @@ Current [engineering evaluation](../../../poc/wayfarer_poc/engineering.py) invok
 
 Live calls should execute through durable evaluation attempts outside long-running database transactions. Evaluation IDs must be independent of financial run IDs; both versions use the same frozen source population without admitting evaluation outputs into Finance state.
 
-## Open choice
+## Implementation ruling
 
-Prepared version registration versus an in-app prompt editor; genuine live evaluation versus an explicitly recorded replay for the presentation. No product implementation is authorized by this open decision.
+Under the user's build authorization, implement prepared v3 registration and optional additional extraction instructions. Published versions are immutable; effective prompt/code identities are checked before use. A fixed prepared-template compatibility pin limits historical replay to its approved adapter. Additional instructions require a genuine live evaluation. The host explicitly enables live execution; no provider calls occur on page load or publication.

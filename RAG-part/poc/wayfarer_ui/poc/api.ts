@@ -96,6 +96,17 @@ const errors = {
   NETWORK_ERROR: 'The local application could not be reached. Your entered notes remain visible.',
   INVALID_RESPONSE: 'The application returned an unreadable response. Check current state before continuing.',
   REQUEST_REJECTED: 'The application could not accept that request. Refresh current state and check the entered values.',
+  MAINTENANCE_NOT_READY: 'The training evidence is unavailable. Check the local demo setup and try again.',
+  MAINTENANCE_CASE_NOT_FOUND: 'This case is outside the twenty-case training demo.',
+  MAINTENANCE_DOCUMENT_NOT_FOUND: 'This document is unavailable in the frozen training evidence.',
+  MAINTENANCE_CANDIDATE_NOT_FOUND: 'Choose a published candidate version.',
+  MAINTENANCE_JOB_NOT_FOUND: 'This evaluation could not be found. Refresh the recorded results.',
+  MAINTENANCE_LIVE_DISABLED: 'Live evaluation is not enabled on this host. The prepared version can use a recorded replay.',
+  MAINTENANCE_REPLAY_MISMATCH: 'Recorded results apply only to the prepared instructions. Publish a candidate without additional instructions or use live evaluation.',
+  MAINTENANCE_EVALUATION_REQUIRED: 'Complete a passing evaluation before activating this candidate.',
+  MAINTENANCE_RELEASE_CONFLICT: 'The active demo version changed. Refresh Releases before trying again.',
+  MAINTENANCE_NO_PREVIOUS_VERSION: 'There is no previous demo version to restore.',
+  MAINTENANCE_JOB_RUNNING: 'An evaluation is already running. Wait for its recorded outcome.',
 } as const;
 export type ErrorCode = keyof typeof errors;
 export class ApiError extends Error {
@@ -121,6 +132,11 @@ async function request(route: string, body?: JsonObject, signal?: AbortSignal): 
   return response;
 }
 export const api = {
+  async maintenanceDocument(claim_id: string, document_id: string, signal?: AbortSignal): Promise<Uint8Array> {
+    const response = await request(`maintenance-document?${query({ claim_id, document_id })}`, undefined, signal);
+    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/pdf') throw new ApiError('INVALID_RESPONSE', response.status);
+    return new Uint8Array(await response.arrayBuffer());
+  },
   async document(document_id: string, expected_digest: string, signal?: AbortSignal): Promise<Uint8Array> {
     const response = await request(`document-file?${query({ document_id, expected_digest })}`, undefined, signal);
     if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/pdf') throw new ApiError('INVALID_RESPONSE', response.status);

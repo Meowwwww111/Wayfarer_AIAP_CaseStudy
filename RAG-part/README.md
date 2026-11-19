@@ -239,4 +239,6 @@ python -m poc.wayfarer_poc --seed-demo --open
 
 ## Original 30-claim training/test result
 
+The AI engineer home now includes a [guided maintenance demonstration](design/ai-maintenance-demo.md): seeded training reports, original-PDF/extraction comparison, versioned candidates, recorded or explicitly enabled live evaluation, and demo activation/rollback. The old engineering panels remain under **Advanced tools**.
+
 The current connected demo uses the original 30 claims. The requested 20/10 split scored **20/20 training and 10/10 retrospective test** for exact calculated amounts. The existing pipeline already passed training, so its prompt was retained. See [measured results, limitations and reproduction](design/claim-split-evaluation.md). The 400 C-DEMO claims remain separate load-test fixtures.

@@ -19,14 +19,17 @@ from .review import ReviewMixin
 from .benchmark import BenchmarkMixin
 from .intake import IntakeMixin
 from .originals import OriginalsMixin
+from .maintenance import MaintenanceMixin
 
 
-class Application(FeedbackMixin, EngineeringMixin, ReviewMixin, BenchmarkMixin, IntakeMixin, OriginalsMixin):
+class Application(FeedbackMixin, EngineeringMixin, ReviewMixin, BenchmarkMixin, IntakeMixin, OriginalsMixin, MaintenanceMixin):
     def __init__(self, path, *, export_dir=None):
         self.path = Path(path).resolve()
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.harness = FinanceHarness(self.path)
         self._admission_lock = RLock()
+        self._maintenance_lock = RLock()
+        self._maintenance_threads = {}
         os.chmod(self.path, 0o600)
         self.export_dir = Path(export_dir or self.path.parent / 'exports').resolve()
         self.export_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -42,6 +45,7 @@ class Application(FeedbackMixin, EngineeringMixin, ReviewMixin, BenchmarkMixin, 
             self.initialize_engineering(db)
             self.initialize_benchmark(db)
             self.initialize_intake(db)
+            self.initialize_maintenance(db)
 
     def _tx(self):
         return self.harness._transaction()

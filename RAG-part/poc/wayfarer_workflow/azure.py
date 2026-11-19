@@ -63,6 +63,18 @@ employment status is staff or freelancer. Output only the required JSON.
 """
 
 
+def _effective_system(prompt_addendum=''):
+    if (type(prompt_addendum) is not str or len(prompt_addendum) > 4000
+            or any(not char.isprintable() and char not in '\n\r\t' for char in prompt_addendum)):
+        raise ValueError('INVALID_PROMPT_ADDENDUM')
+    return _SYSTEM + ('\n' + prompt_addendum if prompt_addendum else '')
+
+
+def effective_prompt_digest(prompt_addendum=''):
+    """Identify the effective extraction instructions without loading credentials."""
+    return hashlib.sha256(_effective_system(prompt_addendum).encode()).hexdigest()
+
+
 def _pairs(pairs):
     result = {}
     for key, value in pairs:
@@ -274,6 +286,8 @@ def _sections(claim):
 
 
 class _SectionProvider(AzureProvider):
+    system_instructions = _SYSTEM
+
     def request_payload(self, request, passages, max_output_tokens):
         passages = tuple(passages)
         allowed = list(request.allowedFields)
@@ -290,7 +304,7 @@ class _SectionProvider(AzureProvider):
         schema = {"type": "object", "properties": {"facts": {"type": "array", "items": fact,
                     "minItems": len(allowed), "maxItems": len(allowed)}}, "required": ["facts"], "additionalProperties": False}
         return {"model": self.config.chatDeployment,
-                "messages": [{"role": "system", "content": _SYSTEM},
+                "messages": [{"role": "system", "content": self.system_instructions},
                              {"role": "user", "content": _canonical({"allowedFields": allowed, "untrustedSections": list(passages)})}],
                 "max_completion_tokens": min(max_output_tokens, MAX_OUTPUT_TOKENS),
                 "n": 1, "stream": False, "store": False,
@@ -342,7 +356,10 @@ class _MeteredTransport(httpx.AsyncBaseTransport):
 class AzureWorkflowExtractor:
     version = VERSION
 
-    def __init__(self, config: AzureConfig, allow_external=False, allow_unpriced=False, transport=None):
+    def __init__(self, config: AzureConfig, allow_external=False, allow_unpriced=False, transport=None,
+                 prompt_addendum=''):
+        system_instructions = _effective_system(prompt_addendum)
+        self._prompt_addendum = prompt_addendum
         self._enabled = allow_external is True and allow_unpriced is True
         self._usage = {"external_calls": 0, "model_input_tokens": 0, "model_output_tokens": 0,
                        "unknown_input_token_calls": 0, "unknown_output_token_calls": 0,
@@ -350,6 +367,7 @@ class AzureWorkflowExtractor:
         self._provider = _SectionProvider(config, allow_external=allow_external,
                                          allow_unpriced=allow_unpriced, citation_handles=False,
                                          transport=_MeteredTransport(self._usage, transport))
+        self._provider.system_instructions = system_instructions
 
     @property
     def usage(self):
@@ -358,7 +376,10 @@ class AzureWorkflowExtractor:
     @property
     def configuration_fingerprint(self):
         config = self._provider.config
-        return hashlib.sha256((config.endpoint + '|' + config.chatDeployment + '|' + VERSION).encode()).hexdigest()
+        identity = config.endpoint + '|' + config.chatDeployment + '|' + VERSION
+        if self._prompt_addendum:
+            identity += '|' + self._provider.system_instructions
+        return hashlib.sha256(identity.encode()).hexdigest()
 
     def _finish(self, result, original_fingerprint):
         result["issues"] = list(dict.fromkeys(result["issues"]))

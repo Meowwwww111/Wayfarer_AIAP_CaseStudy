@@ -31,6 +31,7 @@ async function setup(page: Page, fixture: Fixture) {
 async function login(page: Page, fixture: Fixture, role: 'finance' | 'engineer' = 'finance') {
   await page.goto(fixture.url); await page.getByLabel('Username', { exact: true }).fill(accounts[role].username); await page.getByLabel('Password', { exact: true }).fill(accounts[role].password); await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible();
+  if (role === 'engineer') await page.getByRole('button', { name: 'Advanced tools', exact: true }).click();
 }
 async function openClaim(page: Page, id: string) {
   await page.getByLabel('Search claims').fill(id); await page.getByRole('button', { name: `Review ${id}`, exact: true }).click(); await expect(page.locator('.review-heading h1')).toHaveText(id); await expect(page.getByRole('tab', { name: /claim/ }).first()).toBeVisible();
@@ -51,6 +52,8 @@ test.describe('quick demonstration sign-in', () => {
     await page.reload(); await expect(page.getByLabel('Search claims')).toBeVisible();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
     await page.getByRole('button', { name: 'Engineer AI workspace' }).click();
+    await expect(page.getByRole('heading', { name: 'AI maintenance', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Advanced tools', exact: true }).click();
     await expect(page.locator('.engineering-tile')).toHaveCount(10);
     expect((await jsonGet(page, fixture, 'session')).user.role).toBe('engineer');
     expect((await page.request.get(fixture.url + 'api/poc/queue')).status()).toBe(403);

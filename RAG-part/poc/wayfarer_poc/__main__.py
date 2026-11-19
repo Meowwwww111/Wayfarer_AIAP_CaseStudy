@@ -22,6 +22,10 @@ def main():
     parser.add_argument('--original-data-pack', type=Path, help='Attach original PDFs from a trusted source pack to matching stored claims without changing financial state')
     parser.add_argument('--predictions', type=Path, help='Existing frozen provider predictions; independently checked against --data-pack, no provider calls')
     parser.add_argument('--live-intake', action='store_true', help='Watch the configured read-only demo sources and run authorized Azure extraction')
+    parser.add_argument('--maintenance-live', action='store_true', help='Enable engineer-requested Azure evaluations of the twenty training demo cases')
+    parser.add_argument('--maintenance-input-price', help='Reviewed USD per million input tokens for a labeled estimate')
+    parser.add_argument('--maintenance-output-price', help='Reviewed USD per million output tokens for a labeled estimate')
+    parser.add_argument('--maintenance-pricing-reference', help='Source/date for the configured token-price estimate')
     parser.add_argument('--env-file', type=Path, default=Path('.env'))
     parser.add_argument('--reference-pack', type=Path, help='Trusted policy/HR/assignment references only; incoming evidence is never loaded from here')
     parser.add_argument('--intake-interval', type=int, default=30)
@@ -39,6 +43,15 @@ def main():
         parser.error('Original source pack does not exist')
     state = args.state or Path('poc/output/live-demo/poc.sqlite' if args.live_intake else 'poc/output/application/poc.sqlite')
     app = Application(state)
+    prices = (args.maintenance_input_price, args.maintenance_output_price, args.maintenance_pricing_reference)
+    if any(value is not None for value in prices):
+        if not all(value is not None for value in prices):
+            parser.error('Supply both maintenance token prices and their pricing reference together')
+        app.configure_maintenance_pricing(*prices)
+    if args.maintenance_live:
+        from poc.wayfarer_ai.azure_provider import AzureConfig
+        from .maintenance_execution import make_live_runner
+        app.maintenance_live_runner = make_live_runner(AzureConfig.from_env(args.env_file))
     worker = None
     if args.live_intake:
         from poc.wayfarer_intake.config import load_env, DEMO_IDS

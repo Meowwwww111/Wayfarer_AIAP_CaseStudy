@@ -1,7 +1,7 @@
 # AI engineer maintenance demonstration
 
 Labels: wayfinder:map
-Status: charted; product choices remain open
+Status: implemented and verified
 
 ## Destination
 
@@ -10,23 +10,24 @@ A buildable design for a guided AI engineer demonstration: investigate seeded fl
 ## Notes
 
 - User scope: "make up fake flags from the 20 questions in the train set then run the workflow, its a demo to show the tuning of new system works".
-- This is a Matt Pocock Wayfinder decision map, with domain modeling and research. It is planning; application functionality has not been changed.
+- This Matt Pocock Wayfinder map led to the user-authorized implementation. See the [implemented workflow and setup](../../design/ai-maintenance-demo.md) and [completed implementation plan](../../docs/superpowers/plans/2026-11-19-ai-maintenance-demo.md).
 - Local Markdown is the map's tracker. Child decisions live in [issues](issues/), one file per question. A decision becomes available when all entries in its `Blocked by` line are resolved.
 - Read [the glossary](../../CONTEXT.md) for the difference between a candidate version and a reprocessing candidate.
-- All UI and release behavior in open decisions is proposed, rather than approved scope. Once choices are settled, synthesize a specification and propose implementation slices using Matt Pocock's to-spec and to-tickets workflows.
+- Implementation rulings are identified as such in the resolved decisions and plan; they are engineering choices under the user's build authorization rather than quotations of user preferences.
 
 ## Decisions so far
 
 - [Use twenty training claims with seeded demo feedback](issues/01-training-demo-scope.md) — the user selected a training demonstration rather than a new unseen qualification exercise.
 - [Establish genuine historical failure evidence](issues/02-historical-failure-evidence.md) — recorded training results are v1 17/20, v2 19/20 and v3 20/20; three real v1 failures support the seeded-report story.
 - [Establish metric and label requirements](issues/03-metric-evidence.md) — amount labels support amount accuracy; field recall and precision require separate reviewed expectations; historical usage cannot be reassigned to a different population.
+- [Choose how the engineer publishes and runs a candidate](issues/04-candidate-workflow.md) — prepared v3 registration, optional effective prompt additions, explicit recorded replay or enabled live execution.
+- [Choose the demo metrics and target](issues/05-demo-metrics.md) — all twenty cases have fictional source-reviewed field references; the demo gates amount accuracy, field precision and recall at 99%.
+- [Choose the workspace and demo activation behavior](issues/06-workspace-and-demo-activation.md) — four stages, active-artifact source inspection, demo-only activation, rollback and reset.
 
-## Not yet specified
+## Future refinements
 
-- The end-to-end implementation slices and their acceptance tests, after the candidate workflow, metric coverage and screen flow are chosen.
-- The minimum reviewed field labels needed for the selected demo cases and the proposed recall population.
-- Presentation duration, live service failure behavior and whether a clearly labeled replay is available during the demonstration.
-- Exact reset behavior for repeated presentations and the storage lifetime of demo-only versions and feedback.
+- Larger unseen corpora, additional extraction fields and production acceptance require their own scope and reviewed labels.
+- Infrastructure rollout and retention automation remain outside this training demonstration.
 
 ## Out of scope
 

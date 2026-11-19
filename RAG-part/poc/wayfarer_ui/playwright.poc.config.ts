@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
-  testDir: './tests', testMatch: ['poc-workspace.spec.ts', 'benchmark-panel.spec.ts'], fullyParallel: false,
+  testDir: './tests', testMatch: ['poc-workspace.spec.ts', 'benchmark-panel.spec.ts', 'maintenance-workspace.spec.ts'], fullyParallel: false,
   workers: 1, timeout: 60_000, expect: { timeout: 8_000 }, retries: 0,
   reporter: [['list'], ['json', { outputFile: '../output/poc-checks/browser-results.json' }]],
   outputDir: '../output/poc-checks/browser-artifacts',

@@ -3,7 +3,7 @@
 Parent: [AI engineer maintenance demonstration](../map.md)
 Type: grilling
 Labels: wayfinder:grilling
-Status: open
+Status: resolved
 Blocked by: 01, 03
 
 ## Question
@@ -22,6 +22,6 @@ Show separate cards for exact amount accuracy, field precision, field recall, fa
 
 Label the experiment **Training demo — 20 cases**. A target badge describes the observed named metric, rather than claiming performance on unseen questions. Existing monetary answer labels cannot supply field or issue truth automatically.
 
-## Open choice
+## Implementation ruling
 
-Whether the first implementation includes independently reviewed field labels for all twenty cases, or ships amount accuracy first and displays unmeasured field metrics as unavailable. The user's requested recall/precision requires the labeling work if it is part of the first demo.
+Include all twenty cases: 64 positive field facts and 56 explicitly absent fields were reviewed against fictional source evidence independently of candidate outputs. Display developer-review provenance and distinguish it from independent client acceptance. Demo activation requires 99% amount accuracy, field precision and recall with no failed/duplicate/extra cases. Optional host-configured token prices yield an explicitly labeled frozen estimate; actual billing stays unavailable.

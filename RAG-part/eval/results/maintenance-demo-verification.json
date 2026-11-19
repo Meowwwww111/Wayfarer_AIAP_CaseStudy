@@ -1,0 +1,86 @@
+{
+  "schema_version": "maintenance-demo-verification-v1",
+  "verified_at_utc": "2026-11-19T03:28:14.541640+00:00",
+  "python": {
+    "command": "python -m unittest discover -s eval/tests -q",
+    "run": 662,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "log": "poc/output/maintenance-python-tests.log"
+  },
+  "browser": {
+    "command": "npm run test:poc",
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 121093.71,
+    "coverage": [
+      "complete maintenance journey",
+      "original PDF rendering",
+      "recorded versus live labels",
+      "desktop and mobile accessibility",
+      "mobile overflow",
+      "activation/reload/rollback",
+      "receipt recovery",
+      "Finance regression flows",
+      "advanced engineering tools"
+    ]
+  },
+  "final_ui_check": {
+    "command": "npm run poc:build && npm run test:poc -- --grep 'isolated maintenance journey'",
+    "purpose": "Confirm final release-target copy and complete journey after full regression run",
+    "passed": 1,
+    "failed": 0,
+    "build_and_typecheck": true
+  },
+  "training_evidence": {
+    "dataset_id": "wayfarer-user-20-10-v1:train",
+    "cases": 20,
+    "artifact_digest": "3357785877fa4791e041a700e8d68e301c1f3df564918840c1c06c021a1dc01c",
+    "source_digest": "604f112ef737fea912099517f048a48195be35ded6bee65dd7390ef142de2c6c",
+    "labels_digest": "edaec84fcc4dcc2b898c650857c01863203bc266f046a3d9e5db3d98eb6eafd3",
+    "historical_baseline": {
+      "total_cases": 20,
+      "correct_amounts": 17,
+      "amount_accuracy": 0.85,
+      "failed_cases": 3,
+      "correct_fields": 54,
+      "expected_fields": 64,
+      "emitted_fields": 54,
+      "field_precision": 1.0,
+      "field_recall": 0.84375,
+      "unknown_fields_total": 56,
+      "unknown_fields_correct": 56,
+      "extra_cases": 0,
+      "duplicate_cases": 0
+    },
+    "recorded_candidate": {
+      "total_cases": 20,
+      "correct_amounts": 20,
+      "amount_accuracy": 1.0,
+      "failed_cases": 0,
+      "correct_fields": 64,
+      "expected_fields": 64,
+      "emitted_fields": 64,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "unknown_fields_total": 56,
+      "unknown_fields_correct": 56,
+      "extra_cases": 0,
+      "duplicate_cases": 0
+    }
+  },
+  "model_calls_during_verification": 0,
+  "runtime": {
+    "url": "http://127.0.0.1:8881/",
+    "authenticated_engineer_overview_status": 200,
+    "live_maintenance_enabled": true,
+    "live_provider_response_not_retested": true
+  },
+  "review": {
+    "specification": "No remaining material findings after scoped re-review",
+    "code_quality": "Reported backend identity and replay findings resolved; UI evaluation identity and result inspection fixes verified"
+  },
+  "scope": "Training maintenance demonstration only; ten retrospective test cases excluded from new inference; replay does not constitute a fresh provider execution."
+}
