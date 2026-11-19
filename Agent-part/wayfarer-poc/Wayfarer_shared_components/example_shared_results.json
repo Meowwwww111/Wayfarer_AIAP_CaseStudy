@@ -1,0 +1,213 @@
+[
+  {
+    "claim_id": "C-0901",
+    "tour_code": "AS-VNM-2608-A",
+    "status": "ready_for_review",
+    "claimed_sgd": "350.00",
+    "calculated_sgd": "350.00",
+    "recomputed_line_items_sgd": "350.00",
+    "difference_sgd": "0.00",
+    "days": 5,
+    "region": "Asia",
+    "tour_leader_id": "TL-1365",
+    "hr_status": "staff",
+    "applied_status": "staff",
+    "daily_rate_sgd": "70.00",
+    "daily_allowance_sgd": "350.00",
+    "post_midnight_sgd": "0.00",
+    "large_group_sgd": "0.00",
+    "scheduled_departure": "08:45",
+    "guest_count": 18,
+    "sources": {
+      "tour": {
+        "document": "tour_assignments.csv",
+        "row": 2
+      },
+      "hr": {
+        "document": "hr_tour_leaders.csv",
+        "row": 57
+      },
+      "rate": {
+        "document": "master_rate_sheet.xlsx",
+        "sheet": "Rates",
+        "cell": "B6"
+      },
+      "applied_rate": {
+        "document": "master_rate_sheet.xlsx",
+        "sheet": "Rates",
+        "cell": "B6"
+      },
+      "flight": {
+        "document": "C-0901/Manifest XO351 03Aug2026.pdf",
+        "page": 1
+      },
+      "guests": {
+        "document": "C-0901/rooming list final.pdf",
+        "page": 1
+      }
+    },
+    "missing": [],
+    "flags": [],
+    "reference_versions": {
+      "tour_assignments.csv": "156dd9c3fc5e0aceed21d929fa57d3433c3e6316bf68c7f3b08300ec468f3885",
+      "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+      "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+      "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+      "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+    },
+    "rule_sources": [
+      "allowance_policy.md sections 2, 4, 5 and 8; footnote 1",
+      "finance_rules.md; original data_guide.docx sections 3.1\u20133.3"
+    ],
+    "input_mode": "development_demo_with_manual_guest_and_amendment_facts"
+  },
+  {
+    "claim_id": "C-0917",
+    "tour_code": "EU-ITA-2609-B",
+    "status": "ready_for_review",
+    "claimed_sgd": "1110.00",
+    "calculated_sgd": "950.00",
+    "recomputed_line_items_sgd": "950.00",
+    "difference_sgd": "-160.00",
+    "days": 10,
+    "region": "Europe",
+    "tour_leader_id": "TL-1067",
+    "hr_status": "freelancer",
+    "applied_status": "staff",
+    "daily_rate_sgd": "95.00",
+    "daily_allowance_sgd": "950.00",
+    "post_midnight_sgd": "0.00",
+    "large_group_sgd": "0.00",
+    "scheduled_departure": "23:55",
+    "guest_count": 29,
+    "sources": {
+      "tour": {
+        "document": "tour_assignments.csv",
+        "row": 10
+      },
+      "hr": {
+        "document": "hr_tour_leaders.csv",
+        "row": 15
+      },
+      "rate": {
+        "document": "master_rate_sheet.xlsx",
+        "sheet": "Rates",
+        "cell": "C8"
+      },
+      "applied_rate": {
+        "document": "master_rate_sheet.xlsx",
+        "sheet": "Rates",
+        "cell": "B8"
+      },
+      "flight": {
+        "document": "C-0917/XX816_GROUP_MANIFEST_14SEP26.pdf",
+        "page": 1
+      },
+      "guests": {
+        "document": "C-0917/Rooming list - Hotel Corso Lucente.pdf",
+        "page": 1
+      }
+    },
+    "missing": [],
+    "flags": [
+      {
+        "code": "ops_amendment",
+        "field": "status",
+        "old_value": "Freelancer",
+        "new_value": "Staff",
+        "source": {
+          "document": "C-0917/Claim_LimMeiLing_EU-ITA-2609-B.pdf",
+          "page": 1
+        }
+      },
+      {
+        "code": "amount_difference",
+        "difference_sgd": "-160.00"
+      }
+    ],
+    "reference_versions": {
+      "tour_assignments.csv": "156dd9c3fc5e0aceed21d929fa57d3433c3e6316bf68c7f3b08300ec468f3885",
+      "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+      "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+      "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+      "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+    },
+    "rule_sources": [
+      "allowance_policy.md sections 2, 4, 5 and 8; footnote 1",
+      "finance_rules.md; original data_guide.docx sections 3.1\u20133.3"
+    ],
+    "input_mode": "development_demo_with_manual_guest_and_amendment_facts"
+  },
+  {
+    "claim_id": "C-0917",
+    "tour_code": "EU-ITA-2609-B",
+    "status": "needs_information",
+    "claimed_sgd": "1110.00",
+    "calculated_sgd": null,
+    "recomputed_line_items_sgd": null,
+    "difference_sgd": null,
+    "days": 10,
+    "region": "Europe",
+    "tour_leader_id": "TL-1067",
+    "hr_status": "freelancer",
+    "applied_status": "staff",
+    "daily_rate_sgd": "95.00",
+    "daily_allowance_sgd": "950.00",
+    "post_midnight_sgd": "0.00",
+    "large_group_sgd": null,
+    "scheduled_departure": "23:55",
+    "guest_count": null,
+    "sources": {
+      "tour": {
+        "document": "tour_assignments.csv",
+        "row": 10
+      },
+      "hr": {
+        "document": "hr_tour_leaders.csv",
+        "row": 15
+      },
+      "rate": {
+        "document": "master_rate_sheet.xlsx",
+        "sheet": "Rates",
+        "cell": "C8"
+      },
+      "applied_rate": {
+        "document": "master_rate_sheet.xlsx",
+        "sheet": "Rates",
+        "cell": "B8"
+      },
+      "flight": {
+        "document": "C-0917/XX816_GROUP_MANIFEST_14SEP26.pdf",
+        "page": 1
+      },
+      "guests": null
+    },
+    "missing": [
+      "first_hotel_guest_total_and_rooming_list_source"
+    ],
+    "flags": [
+      {
+        "code": "ops_amendment",
+        "field": "status",
+        "old_value": "Freelancer",
+        "new_value": "Staff",
+        "source": {
+          "document": "C-0917/Claim_LimMeiLing_EU-ITA-2609-B.pdf",
+          "page": 1
+        }
+      }
+    ],
+    "reference_versions": {
+      "tour_assignments.csv": "156dd9c3fc5e0aceed21d929fa57d3433c3e6316bf68c7f3b08300ec468f3885",
+      "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+      "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+      "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+      "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+    },
+    "rule_sources": [
+      "allowance_policy.md sections 2, 4, 5 and 8; footnote 1",
+      "finance_rules.md; original data_guide.docx sections 3.1\u20133.3"
+    ],
+    "input_mode": "development_missing_guest_count_check"
+  }
+]

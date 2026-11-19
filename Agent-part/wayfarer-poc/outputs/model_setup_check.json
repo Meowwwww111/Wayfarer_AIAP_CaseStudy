@@ -1,0 +1,42 @@
+{
+  "synthetic_connection_check": "passed",
+  "model": "gpt-6-luna",
+  "settings": {
+    "model": "gpt-6-luna",
+    "api": "chat_completions",
+    "reasoning_effort": "low",
+    "max_calls": 12,
+    "claim_seconds": 120.0,
+    "request_seconds": 35.0,
+    "max_output_tokens": 2048,
+    "max_input_token_bound": 48000,
+    "max_total_token_bound": 160000,
+    "sdk_retries": 0,
+    "transient_retry_limit": 1,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "price_source": null,
+    "max_cost_usd": null
+  },
+  "model_calls": 1,
+  "prompt_tokens": 134,
+  "completion_tokens": 19,
+  "cached_prompt_tokens": 0,
+  "unknown_usage_calls": 0,
+  "model_cost_usd": null,
+  "known_usage_cost_ceiling_usd": null,
+  "reserved_cost_ceiling_usd": null,
+  "cost_basis": "prices_not_configured",
+  "elapsed_seconds": 2.274242,
+  "model_attempts": [
+    {
+      "call_number": 1,
+      "retry": 0,
+      "outcome": "response_received",
+      "elapsed_seconds": 2.273838,
+      "prompt_tokens": 134,
+      "completion_tokens": 19,
+      "cached_prompt_tokens": 0
+    }
+  ]
+}
