@@ -1,0 +1,693 @@
+{
+  "schema_version": "wayfarer.rules_baseline.v1",
+  "run_id": "38c00f58-2b8e-47d2-9a99-43808ae58d64",
+  "created_at_utc": "2026-11-19T06:11:42.357486+00:00",
+  "approach": "plain_python_rules_baseline",
+  "input_mode": "automatic_local_pdf_readers",
+  "dataset_label": "provided_input_folder",
+  "claim_count": 10,
+  "status_counts": {
+    "needs_manual_review": 10
+  },
+  "model_calls": 0,
+  "model_cost_usd": "0.00",
+  "elapsed_seconds": 0.402636,
+  "reference_versions": {
+    "tour_assignments.csv": "8c615d83cb1402febdec6f40f5c33da9c64de75ec4357488f14122dbc7db00a9",
+    "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+    "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+    "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+    "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+  },
+  "code_versions": {
+    "wayfarer_core/__init__.py": "c178c4cd92881c7c937ff257922798cd01e12850fffacf0ce4b2e8d448111374",
+    "wayfarer_core/calculation.py": "b4ee9ebf536f0d0f7034bc9729b2bde9396a6e9ef60d70431881ed1cf1f1ce47",
+    "wayfarer_core/evidence.py": "56aa1bfdb97c6cd5dca9c81e1f0e49320e85dac3c9d1d778d386f2d3e45638d8",
+    "wayfarer_core/references.py": "4ed3baf1f21a23e493e013bba9b67c135db295220649319f579d83acc7429c6b",
+    "manifest_reader.py": "7d2eb5018e61e37d950ce77c4508e53cfe8b811e20099f429fdd0cc54ff990c3",
+    "run_baseline.py": "5234d2bfccafe8dec6b6d698eaf1e74d54dc5f56e4ce66179943ad256bf145fb"
+  },
+  "dependencies": {
+    "pydantic": "2.14.3",
+    "openpyxl": "3.1.5",
+    "PyMuPDF": "1.28.2"
+  },
+  "limitations": [
+    "Development-template readers; unfamiliar layouts require review.",
+    "Boarding-pass presence is checked; identity, dates and both journey legs require officer inspection.",
+    "These records are prepared reviews; Finance must authorise any payment."
+  ],
+  "results": [
+    {
+      "claim_id": "C-0902",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "unreadable_claim_line_item",
+      "tour_code": "EU-FRA-2608-A",
+      "elapsed_seconds": 0.069208
+    },
+    {
+      "claim_id": "C-0903",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "unknown_or_ambiguous_document_role",
+      "tour_code": "AU-AUS-2608-A",
+      "elapsed_seconds": 0.03337
+    },
+    {
+      "claim_id": "C-0904",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "tour_code": "AS-JPN-2608-A",
+      "status": "needs_manual_review",
+      "claimed_sgd": "410.00",
+      "calculated_sgd": null,
+      "recomputed_line_items_sgd": "410.00",
+      "difference_sgd": "0.00",
+      "days": 5,
+      "region": "Asia",
+      "tour_leader_id": "TL-1357",
+      "hr_status": "staff",
+      "applied_status": "staff",
+      "daily_rate_sgd": "70.00",
+      "daily_allowance_sgd": "350.00",
+      "post_midnight_sgd": "60.00",
+      "large_group_sgd": "0.00",
+      "scheduled_departure": "05:45",
+      "guest_count": 26,
+      "sources": {
+        "tour": {
+          "document": "tour_assignments.csv",
+          "row": 4
+        },
+        "hr": {
+          "document": "hr_tour_leaders.csv",
+          "row": 56
+        },
+        "rate": {
+          "document": "master_rate_sheet.xlsx",
+          "sheet": "Rates",
+          "cell": "B6"
+        },
+        "applied_rate": {
+          "document": "master_rate_sheet.xlsx",
+          "sheet": "Rates",
+          "cell": "B6"
+        },
+        "flight": {
+          "document": "C-0904/ZK61_GroupManifest_20260812.pdf",
+          "page": 1
+        },
+        "guests": {
+          "document": "C-0904/Rooming List_Wayfarer Holidays_12.08.2026.pdf",
+          "page": 1
+        }
+      },
+      "missing": [],
+      "flags": [],
+      "reference_versions": {
+        "tour_assignments.csv": "8c615d83cb1402febdec6f40f5c33da9c64de75ec4357488f14122dbc7db00a9",
+        "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+        "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+        "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+        "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+      },
+      "rule_sources": [
+        "allowance_policy.md sections 2, 4, 5 and 8; footnote 1",
+        "finance_rules.md; original data_guide.docx sections 3.1\u20133.3"
+      ],
+      "reason": "batch_contains_unidentified_claim",
+      "evidence": {
+        "documents": [
+          {
+            "document": "C-0904/BP_TEO_KIX.pdf",
+            "role": "boarding_pass",
+            "pages": 1,
+            "sha256": "0c774857e3aa6fded8e3a0e32e6c08f62942a611115cc1eb2945ce879ce06c0d"
+          },
+          {
+            "document": "C-0904/Rooming List_Wayfarer Holidays_12.08.2026.pdf",
+            "role": "rooming_list",
+            "pages": 1,
+            "sha256": "e3e8a8d1f6e65093ba05a8f4e37359a115b8797be26260e4f983763eddccf83f"
+          },
+          {
+            "document": "C-0904/TL Claim Form - Teo Kok Wah - AS-JPN-2608-A.pdf",
+            "role": "claim",
+            "pages": 1,
+            "sha256": "4797031dee647760be9d5a2882692ef46c8fcdc604c0177f4c578b432e2be525"
+          },
+          {
+            "document": "C-0904/ZK61_GroupManifest_20260812.pdf",
+            "role": "manifest",
+            "pages": 1,
+            "sha256": "594fbdac160134d2907230e2674e49aa8c10f90eedf3b8c4ab52045011939b89"
+          }
+        ],
+        "claimed_amount_evidence": {
+          "claimed_sgd": "410.00",
+          "method": "written_total",
+          "sources": [
+            {
+              "document": "C-0904/TL Claim Form - Teo Kok Wah - AS-JPN-2608-A.pdf",
+              "page": 1,
+              "bbox": [
+                76.0,
+                258.38,
+                539.02,
+                267.68
+              ]
+            }
+          ]
+        },
+        "guest_total_evidence": {
+          "guest_count": 26,
+          "source": {
+            "document": "C-0904/Rooming List_Wayfarer Holidays_12.08.2026.pdf",
+            "page": 1,
+            "bbox": [
+              48.0,
+              473.52,
+              193.19,
+              483.02
+            ]
+          }
+        },
+        "flight_evidence": {
+          "status": "ready",
+          "layout": "kumo",
+          "tour_code": "AS-JPN-2608-A",
+          "flight_number": "ZK 61",
+          "departure_date": "2026-08-12",
+          "scheduled_departure": "05:45",
+          "origin_iata": "SIN",
+          "destination_iata": "KIX",
+          "time_basis": "scheduled",
+          "time_zone": "Asia/Singapore",
+          "evidence": {
+            "flight_number": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                87.02,
+                388.53,
+                96.02
+              ]
+            },
+            "tour_code": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                129.02,
+                475.54,
+                138.02
+              ]
+            },
+            "scheduled_departure": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                87.02,
+                388.53,
+                96.02
+              ]
+            },
+            "departure_date": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                101.02,
+                388.53,
+                110.02
+              ]
+            },
+            "route": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                115.02,
+                385.53,
+                124.02
+              ]
+            }
+          },
+          "source_document": "C-0904/ZK61_GroupManifest_20260812.pdf"
+        },
+        "correction": {
+          "explicit_replacement": false,
+          "submitted_date": null,
+          "replaces_submitted_date": null
+        },
+        "read_issues": []
+      },
+      "elapsed_seconds": 0.028728
+    },
+    {
+      "claim_id": "C-0910",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "unknown_or_ambiguous_document_role",
+      "tour_code": "AS-IDN-2608-A",
+      "elapsed_seconds": 0.049079
+    },
+    {
+      "claim_id": "C-0913",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "claimed_total_not_readable",
+      "tour_code": "EU-DEU-2609-A",
+      "elapsed_seconds": 0.047696
+    },
+    {
+      "claim_id": "C-0914",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "unknown_or_ambiguous_document_role",
+      "tour_code": "AS-NPL-2609-A",
+      "elapsed_seconds": 0.031939
+    },
+    {
+      "claim_id": "C-0915",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "unknown_or_ambiguous_document_role",
+      "tour_code": "EU-ESP-2609-A",
+      "elapsed_seconds": 0.044002
+    },
+    {
+      "claim_id": "C-0923",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "tour_code": "AS-JPN-2610-A",
+      "status": "needs_manual_review",
+      "claimed_sgd": "420.00",
+      "calculated_sgd": null,
+      "recomputed_line_items_sgd": "360.00",
+      "difference_sgd": "-60.00",
+      "days": 6,
+      "region": "Asia",
+      "tour_leader_id": "TL-1262",
+      "hr_status": "freelancer",
+      "applied_status": "freelancer",
+      "daily_rate_sgd": "60.00",
+      "daily_allowance_sgd": "360.00",
+      "post_midnight_sgd": "0.00",
+      "large_group_sgd": "0.00",
+      "scheduled_departure": "09:10",
+      "guest_count": 24,
+      "sources": {
+        "tour": {
+          "document": "tour_assignments.csv",
+          "row": 9
+        },
+        "hr": {
+          "document": "hr_tour_leaders.csv",
+          "row": 40
+        },
+        "rate": {
+          "document": "master_rate_sheet.xlsx",
+          "sheet": "Rates",
+          "cell": "C6"
+        },
+        "applied_rate": {
+          "document": "master_rate_sheet.xlsx",
+          "sheet": "Rates",
+          "cell": "C6"
+        },
+        "flight": {
+          "document": "C-0923/ZK15_GroupManifest_20261006.pdf",
+          "page": 1
+        },
+        "guests": {
+          "document": "C-0923/rooming_list_AS-JPN-2610-A.pdf",
+          "page": 1
+        }
+      },
+      "missing": [],
+      "flags": [
+        {
+          "code": "amount_difference",
+          "difference_sgd": "-60.00"
+        }
+      ],
+      "reference_versions": {
+        "tour_assignments.csv": "8c615d83cb1402febdec6f40f5c33da9c64de75ec4357488f14122dbc7db00a9",
+        "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+        "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+        "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+        "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+      },
+      "rule_sources": [
+        "allowance_policy.md sections 2, 4, 5 and 8; footnote 1",
+        "finance_rules.md; original data_guide.docx sections 3.1\u20133.3"
+      ],
+      "reason": "batch_contains_unidentified_claim",
+      "evidence": {
+        "documents": [
+          {
+            "document": "C-0923/ZK15_GroupManifest_20261006.pdf",
+            "role": "manifest",
+            "pages": 1,
+            "sha256": "976523f6176eb62d9c64c72600e6a1339a058dd4059f3773b0320767bdfdb9f1"
+          },
+          {
+            "document": "C-0923/claim_tokyo_fuji_kohjh.pdf",
+            "role": "claim",
+            "pages": 1,
+            "sha256": "a86bd96b5ad1d94ca12d5d7344eafbdea8ae11f1fb2fbe5d049bae3a5b9348aa"
+          },
+          {
+            "document": "C-0923/kohjh_boardingpasses.pdf",
+            "role": "boarding_pass",
+            "pages": 1,
+            "sha256": "7431eeba03869b2fc292d5ce8a41fa3d50e120cec793fd296d54b940a78ffa66"
+          },
+          {
+            "document": "C-0923/rooming_list_AS-JPN-2610-A.pdf",
+            "role": "rooming_list",
+            "pages": 1,
+            "sha256": "8dd0363e8f8178e3191d12d8dfe4a0f3e336caab00c6b239e6701508ea15e67f"
+          }
+        ],
+        "claimed_amount_evidence": {
+          "claimed_sgd": "420.00",
+          "method": "written_total",
+          "sources": [
+            {
+              "document": "C-0923/claim_tokyo_fuji_kohjh.pdf",
+              "page": 1,
+              "bbox": [
+                70.0,
+                207.84,
+                117.25,
+                217.84
+              ]
+            }
+          ]
+        },
+        "guest_total_evidence": {
+          "guest_count": 24,
+          "source": {
+            "document": "C-0923/rooming_list_AS-JPN-2610-A.pdf",
+            "page": 1,
+            "bbox": [
+              48.0,
+              439.63,
+              188.83,
+              449.13
+            ]
+          }
+        },
+        "flight_evidence": {
+          "status": "ready",
+          "layout": "kumo",
+          "tour_code": "AS-JPN-2610-A",
+          "flight_number": "ZK 15",
+          "departure_date": "2026-10-06",
+          "scheduled_departure": "09:10",
+          "origin_iata": "SIN",
+          "destination_iata": "HND",
+          "time_basis": "scheduled",
+          "time_zone": "Asia/Singapore",
+          "evidence": {
+            "flight_number": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                87.02,
+                388.53,
+                96.02
+              ]
+            },
+            "tour_code": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                129.02,
+                473.53,
+                138.02
+              ]
+            },
+            "scheduled_departure": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                87.02,
+                388.53,
+                96.02
+              ]
+            },
+            "departure_date": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                101.02,
+                388.53,
+                110.02
+              ]
+            },
+            "route": {
+              "page": 1,
+              "bbox": [
+                58.0,
+                115.02,
+                385.53,
+                124.02
+              ]
+            }
+          },
+          "source_document": "C-0923/ZK15_GroupManifest_20261006.pdf"
+        },
+        "correction": {
+          "explicit_replacement": false,
+          "submitted_date": null,
+          "replaces_submitted_date": null
+        },
+        "read_issues": []
+      },
+      "elapsed_seconds": 0.02493
+    },
+    {
+      "claim_id": "C-0925",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "tour_code": "AS-KOR-2610-A",
+      "status": "needs_manual_review",
+      "claimed_sgd": "480.00",
+      "calculated_sgd": null,
+      "recomputed_line_items_sgd": null,
+      "difference_sgd": null,
+      "days": 6,
+      "region": "Asia",
+      "tour_leader_id": "TL-1047",
+      "hr_status": "staff",
+      "applied_status": "staff",
+      "daily_rate_sgd": "70.00",
+      "daily_allowance_sgd": "420.00",
+      "post_midnight_sgd": "60.00",
+      "large_group_sgd": null,
+      "scheduled_departure": "00:35",
+      "guest_count": null,
+      "sources": {
+        "tour": {
+          "document": "tour_assignments.csv",
+          "row": 11
+        },
+        "hr": {
+          "document": "hr_tour_leaders.csv",
+          "row": 9
+        },
+        "rate": {
+          "document": "master_rate_sheet.xlsx",
+          "sheet": "Rates",
+          "cell": "B6"
+        },
+        "applied_rate": {
+          "document": "master_rate_sheet.xlsx",
+          "sheet": "Rates",
+          "cell": "B6"
+        },
+        "flight": {
+          "document": "C-0925/Manifest XO615 15Oct2026.pdf",
+          "page": 1
+        },
+        "guests": null
+      },
+      "missing": [
+        "first_hotel_guest_total_and_rooming_list_source"
+      ],
+      "flags": [],
+      "reference_versions": {
+        "tour_assignments.csv": "8c615d83cb1402febdec6f40f5c33da9c64de75ec4357488f14122dbc7db00a9",
+        "hr_tour_leaders.csv": "5ea1458d013c17fda31070eb7455f27251525c80c467de513f8232161a056e7c",
+        "master_rate_sheet.xlsx": "fcb883dd68b88268295111b3381ed92f2ab96faf8e3a2b0a05e2b47c3a31ab80",
+        "allowance_policy.md": "d0dc5b6e026b580e926b0aa14edefb77fff8f0e60050d18a3fef0ebe02f819b2",
+        "finance_rules.md": "e1adbc486db9278b7e0067454f815c10e443be44cca78b01acf072ffc2ff6f0d"
+      },
+      "rule_sources": [
+        "allowance_policy.md sections 2, 4, 5 and 8; footnote 1",
+        "finance_rules.md; original data_guide.docx sections 3.1\u20133.3"
+      ],
+      "reason": "batch_contains_unidentified_claim",
+      "evidence": {
+        "documents": [
+          {
+            "document": "C-0925/Manifest XO615 15Oct2026.pdf",
+            "role": "manifest",
+            "pages": 1,
+            "sha256": "1a6028cc333d079eee7347c4a418b75d370788b9002eb7c4eb41fb0daf780a2a"
+          },
+          {
+            "document": "C-0925/Namsan Crescent rooming list.pdf",
+            "role": "rooming_list",
+            "pages": 1,
+            "sha256": "46541776ddbb6a5f1ee09e7b244b07c8527c2506c87f125bc66199112b9dfbc3"
+          },
+          {
+            "document": "C-0925/TWM claim summary AS-KOR-2610-A.pdf",
+            "role": "claim",
+            "pages": 1,
+            "sha256": "4af350e9c7e40ec50cbce8c31a1c724adf98029093caf8a9ccd28aca8082641a"
+          },
+          {
+            "document": "C-0925/TWM_BP.pdf",
+            "role": "boarding_pass",
+            "pages": 1,
+            "sha256": "804df38f9260fc55898119ebefe079721203c1f0feff8185d4ea3c7b9c31aea8"
+          }
+        ],
+        "claimed_amount_evidence": {
+          "claimed_sgd": "480.00",
+          "method": "written_total",
+          "sources": [
+            {
+              "document": "C-0925/TWM claim summary AS-KOR-2610-A.pdf",
+              "page": 1,
+              "bbox": [
+                70.0,
+                181.22,
+                127.46,
+                192.22
+              ]
+            }
+          ]
+        },
+        "guest_total_evidence": null,
+        "flight_evidence": {
+          "status": "ready",
+          "layout": "straits_orient",
+          "tour_code": "AS-KOR-2610-A",
+          "flight_number": "XO 615",
+          "departure_date": "2026-10-15",
+          "scheduled_departure": "00:35",
+          "origin_iata": "SIN",
+          "destination_iata": "ICN",
+          "time_basis": "scheduled",
+          "time_zone": "Asia/Singapore",
+          "evidence": {
+            "flight_number": {
+              "page": 1,
+              "bbox": [
+                52.0,
+                97.47,
+                220.98,
+                105.77
+              ]
+            },
+            "tour_code": {
+              "page": 1,
+              "bbox": [
+                52.0,
+                175.47,
+                487.18,
+                183.77
+              ]
+            },
+            "scheduled_departure": {
+              "page": 1,
+              "bbox": [
+                52.0,
+                149.47,
+                230.48,
+                157.77
+              ]
+            },
+            "departure_date": {
+              "page": 1,
+              "bbox": [
+                52.0,
+                110.47,
+                304.85,
+                118.77
+              ]
+            },
+            "origin_iata": {
+              "page": 1,
+              "bbox": [
+                52.0,
+                123.47,
+                289.56,
+                131.77
+              ]
+            },
+            "destination_iata": {
+              "page": 1,
+              "bbox": [
+                52.0,
+                136.47,
+                275.63,
+                144.77
+              ]
+            }
+          },
+          "source_document": "C-0925/Manifest XO615 15Oct2026.pdf"
+        },
+        "correction": {
+          "explicit_replacement": false,
+          "submitted_date": null,
+          "replaces_submitted_date": null
+        },
+        "read_issues": [
+          "missing_or_ambiguous_hotel_guest_total"
+        ]
+      },
+      "elapsed_seconds": 0.024608
+    },
+    {
+      "claim_id": "C-0926",
+      "payment_approved": false,
+      "run_status": "completed",
+      "model_calls": 0,
+      "model_cost_usd": "0.00",
+      "status": "needs_manual_review",
+      "reason": "unknown_or_ambiguous_document_role",
+      "tour_code": null,
+      "elapsed_seconds": 0.029101
+    }
+  ],
+  "dataset": "final_test"
+}
