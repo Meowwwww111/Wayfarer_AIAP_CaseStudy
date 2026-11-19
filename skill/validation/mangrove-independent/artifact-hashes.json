@@ -1,0 +1,18 @@
+{
+  "before.md": {
+    "raw_agent_sha256": "cbc9526d0a5ec0042afc1fc2fd035336e995844026dae91242000bd3650099ce",
+    "repository_sha256": "b38d0d5af9b58b82041857624effd996db913e83ce2b01ae39e0c2546f7f7680"
+  },
+  "review.md": {
+    "raw_agent_sha256": "1f617ba98c49c67af6649091edea23a02e17af957e5184b41d893ee7b8bc47cd",
+    "repository_sha256": "eee3477d3bf53ed68ab8260d311915aefe444d3442ee74c478185c789b9f3dc3"
+  },
+  "after.md": {
+    "raw_agent_sha256": "c214c245dea4988255661465a0fd230f0af471c4a3c5e200b1912512f6d1f683",
+    "repository_sha256": "4ef24604063861046c19f36a15c6a085e40c9e6c7984b64f5a80f4dde3f34cb1"
+  },
+  "retest.md": {
+    "raw_agent_sha256": "c0b7c122b2e1bc93b93e49c5cf9028b15b36878bae4c07d6b8835bcfb8307dd2",
+    "repository_sha256": "5474d35d594d693d56eef4b7f3e873c97a90f98f1d1631bec6da34e67df9acd1"
+  }
+}

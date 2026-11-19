@@ -10,17 +10,17 @@ Whole-project deliverable; in/out/later; assumptions and what must be proven fir
 ## Product and examples
 Step-by-step behavior, permitted input, expected output, exception output; essential/optional features; UI and accessibility constraints.
 ## Data and integrations
-Inventory, owners, permission, versions, quality, processing boundary, access and downstream authority.
+For each source: owner; available/requested sample; coverage and layouts; version; quality; refresh/freshness; access mechanism; permitted purpose/provider/location/retention; restricted fields across originals, model inputs, logs, storage, UI and exports; fallback and access-blocked decision. State downstream authority separately.
 ## Requirements
-For each: ID, test, denominator, threshold, failure response, proposed/confirmed owner and evidence.
+Separate functional behavior (including exceptions) from non-functional quality, privacy/access, latency/freshness, reliability, usability and budget constraints. For each: ID, priority, source/evidence, observable behavior, test, denominator, proposed/confirmed threshold, failure response and proposed/confirmed owner. Record domain definitions and concrete boundary examples. Unagreed targets remain open.
 ## Design
 Simplest sufficient method per requirement; rejected alternative; stack; context/container diagrams.
 ## Evaluation
-Riskiest assumption, baseline, independent labels, grouped split, exposure history, freeze, final-run rules, counts and limits.
+Riskiest assumption, baseline, independent labels/adjudicator, representative sample coverage and sufficiency, domain-specific grouping/leakage rationale, exposure history, freeze, original final-run failures, separately labeled recovery runs, distinct cases versus attempts, comparable measurement boundaries, counts and limits.
 ## Risk and operations
 Risk, consequence, safeguard, owner, monitoring, budget, incident and recovery path.
 ## Value and cost
-Formula, units, measured/illustrative inputs, dominant sensitivity; human effort and unknown prices.
+Formula, units, measured/illustrative inputs and actual sensitivity scenarios or a symbolic break-even condition; human effort and unknown prices. Keep capacity released separate from cash savings.
 ## Plan and recommendation
 PoC/project/pilot/full-use gates; proceed/narrow/investigate/stop; unresolved items with owners and unagreed dates clearly marked.
 ## Evidence and changes

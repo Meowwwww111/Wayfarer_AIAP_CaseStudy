@@ -11,3 +11,6 @@
 | Retry after uncertain external action | Can we reconcile the original operation before resending? | Integration owner / handoff |
 | Scope expanded under fixed deadline | Which original test would lose time? Cut optional features first. | Sponsor / scope revision |
 | Reusable skill contains domain-specific metrics | Translate money, approval and duplicate-family concepts to the new domain's quality, commitment and related-document boundaries. | Skill author / cross-brief review |
+| Correct model input but restricted raw originals remain | Does the restriction cover storage, previews, logs and exports too? Check every applicable path, not only the payload. | Data owner / permitted-data gate |
+| Small perfect sample or repeated attempts | What population, coverage and unseen evidence does this support? Keep distinct cases, attempts and post-failure repairs separate. | Evaluation owner / qualification |
+| Correct-looking analytical answer | Have timezone, grain, join multiplicity, metric and denominator been checked independently? | Data/domain owner / numerical qualification |
