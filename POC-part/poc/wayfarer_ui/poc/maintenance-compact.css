@@ -149,3 +149,40 @@
   .maintenance-workspace { overflow: auto; }
   .maintenance-content { min-height: 650px; }
 }
+
+/* Explanations stay visible beside the work they describe. */
+.maintenance-purpose { margin: 0 0 4px; color: var(--ink); font-size: 13px; line-height: 1.6; }
+.maintenance-purpose > span { color: var(--muted); }
+.maintenance-stages > button em { display: block; font-style: normal; line-height: 1.4; margin-top: 4px; }
+.maintenance-step-guide { display: grid; grid-template-columns: 1.15fr 1.3fr 1fr; gap: 22px; padding: 17px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--focus); border-radius: 8px; }
+.maintenance-step-guide h2 { margin: 6px 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
+.maintenance-step-guide h3 { margin: 0 0 6px; font-size: 12px; color: var(--ink); }
+.maintenance-step-guide p { margin: 0; font-size: 12px; line-height: 1.65; color: var(--muted); }
+.maintenance-step-guide > div + div { border-left: 1px solid var(--line); padding-left: 20px; }
+.maintenance-stage-content > .maintenance-section-heading { display: none; }
+.maintenance-investigation-detail { gap: 12px; }
+.maintenance-improve-grid > .maintenance-card > .maintenance-body-copy,
+.maintenance-guidance > p, .maintenance-card-heading p { display: block; font-size: 12px; line-height: 1.6; }
+.maintenance-tuning-help { padding: 10px 0; color: var(--muted); }
+.maintenance-close-loop { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.maintenance-close-loop p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.maintenance-close-loop strong { color: var(--ink); }
+.maintenance-close-loop .button { flex-shrink: 0; }
+.maintenance-evaluation-settings .maintenance-evaluation-controls { grid-template-columns: minmax(160px, 1fr) minmax(300px, 1.6fr); }
+.maintenance-evaluation-controls > .maintenance-actions { grid-column: 1 / -1; grid-row: auto; }
+.maintenance-evaluation-controls > .maintenance-actions .maintenance-fine-print { display: block; }
+.maintenance-modes small { font-size: 11px; }
+.maintenance-stage-evaluate .maintenance-stage-content > details { max-height: none; }
+.maintenance-empty { padding: 28px; }
+@media (min-width: 1000px) {
+  .maintenance-content { gap: 12px; padding: 18px 24px 30px; }
+  .maintenance-stages > button { padding: 12px; }
+  .maintenance-stage-content { min-height: 0; }
+  .maintenance-improve-grid { align-items: start; }
+  .maintenance-improve-grid > .maintenance-card > .maintenance-actions { position: static; padding-bottom: 0; }
+}
+@media (max-width: 999px) {
+  .maintenance-step-guide { grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+  .maintenance-step-guide > div + div { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+  .maintenance-close-loop { align-items: flex-start; flex-direction: column; }
+}

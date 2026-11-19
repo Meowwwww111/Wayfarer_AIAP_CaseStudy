@@ -364,16 +364,19 @@ class SettlementMixin:
 
     def create_payment_run(self, user, body):
         require_role(user, 'finance')
-        when = event_date(body.get('date'))
-        cutoff = text(body.get('cutoff'), maximum=64)
+        handoff = body.get('purpose') == 'accounting_handoff'
+        prepared_at = datetime.now(ZoneInfo('Asia/Singapore'))
+        # Handoff exports have preparation metadata, not an invented payment schedule.
+        when = prepared_at.date().isoformat() if handoff else event_date(body.get('date'))
+        cutoff = prepared_at.isoformat() if handoff else text(body.get('cutoff'), maximum=64)
         try:
             parsed = datetime.fromisoformat(cutoff)
             if parsed.tzinfo is None or parsed.astimezone(ZoneInfo('Asia/Singapore')).date() > date.fromisoformat(when):
                 raise ValueError()
         except ValueError:
             raise WorkflowError('INVALID_DATE') from None
-        slot, ids = body.get('slot'), body.get('instruction_ids')
-        if type(slot) is not int or slot not in (1, 2) or type(ids) is not list or not ids or len(ids) > 1000 or len(set(ids)) != len(ids):
+        slot, ids = (0 if handoff else body.get('slot')), body.get('instruction_ids')
+        if type(slot) is not int or slot not in ((0,) if handoff else (1, 2)) or type(ids) is not list or not ids or len(ids) > 1000 or len(set(ids)) != len(ids):
             raise WorkflowError('INVALID_PAYMENT_RUN')
         for iid in ids:
             identifier(iid)
@@ -391,12 +394,15 @@ class SettlementMixin:
                     raise WorkflowError('AFTER_PAYMENT_CUTOFF')
                 rows.append(dict(instruction))
             version = db.execute('SELECT count(*) FROM pay_runs WHERE substr(pay_date,1,7)=? AND slot=?', (when[:7], slot)).fetchone()[0] + 1
-            rid = f'run-{when[:7]}-{slot}-v{version}'
+            rid = f'export-{when}-v{version}' if handoff else f'run-{when[:7]}-{slot}-v{version}'
             for item in rows:
                 item['payment_run'] = rid
             snapshot = {'run_id': rid, 'date': when, 'cutoff': cutoff, 'slot': slot, 'version': version, 'instructions': rows}
+            if handoff:
+                snapshot = {'run_id': rid, 'purpose': 'accounting_handoff',
+                            'prepared_at': cutoff, 'version': version, 'instructions': rows}
             digest = fingerprint(snapshot)
-            headers = ['Instruction ID', 'Family ID', 'Claim ID', 'Type', 'Currency', 'Approved entitlement', 'Net paid at preparation', 'Amount this instruction', 'Approval reference', 'Payment run', 'Version', 'Transfer references', 'Transferred to date', 'Recovered to date', 'Outstanding instruction amount', 'Claim revision']
+            headers = ['Instruction ID', 'Family ID', 'Claim ID', 'Type', 'Currency', 'Approved entitlement', 'Net paid at preparation', 'Amount this instruction', 'Approval reference', 'Export reference' if handoff else 'Payment run', 'Version', 'Transfer references', 'Transferred to date', 'Recovered to date', 'Outstanding instruction amount', 'Claim revision']
             books = {}
             for direction in ('payment', 'recovery'):
                 content = []
@@ -500,4 +506,6 @@ class SettlementMixin:
             status = 'Adjustment awaiting approval'
         else:
             status = 'Settled'
-        return {'payment_status': status, 'payment_approved': bool(approved), 'payment_family_id': fid}
+        return {'payment_status': status, 'payment_approved': bool(approved), 'payment_family_id': fid,
+                'payment_review': {key: account[key] for key in
+                    ('token', 'new_payment', 'new_recovery', 'net_paid', 'blockers')}}
