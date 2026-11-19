@@ -1,0 +1,7 @@
+.poc-app .claim-calculation { border-top: 1px solid var(--line); padding-top: 14px; min-width: 0; }
+.poc-app .claim-calculation h3 { font-size: 12px; margin: 0 0 10px; font-weight: 600; }
+.poc-app .calculation-equation { margin: 0 0 4px; padding: 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-size: 12px; line-height: 1.5; font-weight: 600; }
+.poc-app .breakdown-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.poc-app .breakdown-row small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.poc-app .breakdown-row strong, .poc-app .breakdown-total strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.poc-app .breakdown-total { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0 0; font-size: 12px; font-weight: 600; }

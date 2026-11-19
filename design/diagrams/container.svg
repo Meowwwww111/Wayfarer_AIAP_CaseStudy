@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#92a8b7"/></marker></defs>
+<rect width="1600" height="900" fill="#14171b"/>
+<text x="45" y="55" fill="#ffde59" font-family="sans-serif" font-size="30">Wayfarer S2 Workflow — container view</text>
+<text x="45" y="90" fill="#b1bdc9" font-family="sans-serif" font-size="18">Draft • 19 Nov 2026 • Local PoC; real-data region and retention unqualified</text>
+<rect x="345" y="125" width="780" height="685" rx="12" fill="none" stroke="#3dadc8" stroke-dasharray="9 6"/>
+<text x="360" y="153" fill="#3dadc8" font-family="sans-serif" font-size="18">Local application and offline tools • no production region approval</text>
+<polyline points="300,215 370,215" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="200" y="150" fill="#d8dee6" font-family="sans-serif" font-size="16">1 Review / consent</text>
+<polyline points="510,275 510,380" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="525" y="325" fill="#d8dee6" font-family="sans-serif" font-size="16">2 Authorized requests</text>
+<polyline points="655,420 810,420" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="663" y="402" fill="#d8dee6" font-family="sans-serif" font-size="16">3 Write revisions</text>
+<polyline points="810,470 655,470" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="660" y="495" fill="#d8dee6" font-family="sans-serif" font-size="16">Read current state</text>
+<polyline points="305,670 370,670" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="312" y="650" fill="#d8dee6" font-family="sans-serif" font-size="16">Read</text>
+<polyline points="510,615 510,505" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="520" y="560" fill="#d8dee6" font-family="sans-serif" font-size="16">4 Validated candidates</text>
+<polyline points="655,655 1220,655" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="700" y="635" fill="#d8dee6" font-family="sans-serif" font-size="16">5 Permitted passages; bounded calls / usage logged</text>
+<polyline points="1220,715 655,715" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="685" y="760" fill="#d8dee6" font-family="sans-serif" font-size="16">6 Candidate facts; schema + evidence checked before admission</text>
+<polyline points="655,385 720,385 720,310 1380,310 1380,295" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="745" y="340" fill="#d8dee6" font-family="sans-serif" font-size="16">7 Consent-gated workbook; Accounting import/release is separate</text>
+<polyline points="655,625 760,625 760,220 810,220" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="775" y="580" fill="#d8dee6" font-family="sans-serif" font-size="16">Frozen outputs to scoring</text>
+<rect x="45" y="165" width="255" height="100" rx="8" fill="#20282e" stroke="#ffde59" stroke-width="2"/>
+<circle cx="70" cy="192" r="9" fill="none" stroke="#ffde59" stroke-width="2"/><path d="M70,201v22 m-12,-13 h24" fill="none" stroke="#ffde59" stroke-width="2"/>
+<text x="93" y="200" fill="#ffffff" font-family="sans-serif" font-size="21">Finance officer</text>
+<text x="93" y="227" fill="#b9c6d1" font-family="sans-serif" font-size="17">Personal approval</text>
+<rect x="370" y="170" width="285" height="105" rx="8" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
+<text x="388" y="205" fill="#ffffff" font-family="sans-serif" font-size="21">React browser UI</text>
+<text x="388" y="232" fill="#b9c6d1" font-family="sans-serif" font-size="17">Queue + original PDFs</text>
+<rect x="370" y="380" width="285" height="125" rx="8" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
+<text x="388" y="415" fill="#ffffff" font-family="sans-serif" font-size="21">Python application</text>
+<text x="388" y="442" fill="#b9c6d1" font-family="sans-serif" font-size="17">Validation, roles, consent</text>
+<text x="388" y="469" fill="#b9c6d1" font-family="sans-serif" font-size="17">Workbook / recovery</text>
+<rect x="810" y="380" width="285" height="125" rx="25" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
+<ellipse cx="952.5" cy="392" rx="139.5" ry="10" fill="none" stroke="#3dadc8"/>
+<text x="828" y="415" fill="#ffffff" font-family="sans-serif" font-size="21">SQLite + file storage</text>
+<text x="828" y="442" fill="#b9c6d1" font-family="sans-serif" font-size="17">Revisions, audit, PDFs</text>
+<text x="828" y="469" fill="#b9c6d1" font-family="sans-serif" font-size="17">Approved export artifacts</text>
+<rect x="370" y="615" width="285" height="125" rx="8" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
+<text x="388" y="650" fill="#ffffff" font-family="sans-serif" font-size="21">Python processing CLI</text>
+<text x="388" y="677" fill="#b9c6d1" font-family="sans-serif" font-size="17">Intake / evidence / rules</text>
+<text x="388" y="704" fill="#b9c6d1" font-family="sans-serif" font-size="17">Fixed extraction pipeline</text>
+<rect x="45" y="615" width="260" height="125" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>
+<text x="63" y="650" fill="#ffffff" font-family="sans-serif" font-size="21">Approved source inputs</text>
+<text x="63" y="677" fill="#b9c6d1" font-family="sans-serif" font-size="17">Drive/email / local pack</text>
+<text x="63" y="704" fill="#b9c6d1" font-family="sans-serif" font-size="17">Policy and reference data</text>
+<rect x="1220" y="615" width="330" height="125" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>
+<text x="1238" y="650" fill="#ffffff" font-family="sans-serif" font-size="21">Configured Azure API</text>
+<text x="1238" y="677" fill="#b9c6d1" font-family="sans-serif" font-size="17">Candidate extraction</text>
+<text x="1238" y="704" fill="#b9c6d1" font-family="sans-serif" font-size="17">No payment authority</text>
+<rect x="1220" y="170" width="330" height="125" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>
+<text x="1238" y="205" fill="#ffffff" font-family="sans-serif" font-size="21">Accounting / operator</text>
+<text x="1238" y="232" fill="#b9c6d1" font-family="sans-serif" font-size="17">Import and release</text>
+<text x="1238" y="259" fill="#b9c6d1" font-family="sans-serif" font-size="17">Separate external evidence</text>
+<rect x="810" y="170" width="285" height="105" rx="8" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
+<text x="828" y="205" fill="#ffffff" font-family="sans-serif" font-size="21">Offline evaluator</text>
+<text x="828" y="232" fill="#b9c6d1" font-family="sans-serif" font-size="17">Frozen outputs + labels</text>
+<text x="828" y="259" fill="#b9c6d1" font-family="sans-serif" font-size="17">Independent scoring</text>
+<text x="45" y="850" fill="#b1bdc9" font-family="sans-serif" font-size="17">Key: person icon = human • rounded store = persistence • dashed boundary = local scope • arrows = labeled data/actions</text></svg>

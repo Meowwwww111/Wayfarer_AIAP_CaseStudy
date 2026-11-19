@@ -1,0 +1,62 @@
+.maintenance-source-pane {
+  min-height: 0;
+}
+
+.maintenance-source-pane > .maintenance-source-controls,
+.maintenance-source-pane > .maintenance-source-caption,
+.maintenance-source-pane > .maintenance-citation-quote,
+.maintenance-source-pane > .maintenance-document-tools,
+.maintenance-source-pane > .maintenance-source-reading-hint {
+  flex: none;
+}
+
+.maintenance-document-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 8px 12px 0;
+}
+
+.maintenance-document-tools .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+}
+
+.maintenance-document-tools output {
+  min-width: 42px;
+  text-align: center;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.maintenance-source-pane > .maintenance-source-scroll {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.maintenance-source-pane .maintenance-source-text {
+  box-sizing: border-box;
+  min-width: 100%;
+  user-select: text;
+}
+
+.maintenance-source-pane .document-pan-enabled .maintenance-source-text {
+  user-select: none;
+}
+
+.maintenance-source-reading-hint {
+  padding: 6px 12px;
+  font-size: 9px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
