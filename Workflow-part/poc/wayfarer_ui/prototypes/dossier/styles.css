@@ -45,6 +45,7 @@ button:disabled { cursor: not-allowed; }
   -webkit-font-smoothing: antialiased;
 }
 .dossier-app[data-theme="dark"], .dialog-content[data-theme="dark"] {
+  --brand-accent: #3dadc8;
   --canvas: #14171b;
   --surface: #1d2228;
   --paper: #252b32;
