@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#92a8b7"/></marker></defs>
+<rect width="1600" height="900" fill="#14171b"/>
+<text x="45" y="55" fill="#ffde59" font-family="sans-serif" font-size="30">Wayfarer — system context</text>
+<text x="45" y="90" fill="#b1bdc9" font-family="sans-serif" font-size="18">Draft • 19 Nov 2026 • Local PoC; real-data region and retention unqualified</text>
+<rect x="530" y="280" width="510" height="280" rx="12" fill="none" stroke="#3dadc8" stroke-dasharray="9 6"/>
+<text x="545" y="308" fill="#3dadc8" font-family="sans-serif" font-size="18">Local PoC boundary</text>
+<polyline points="340,275 460,275 460,390 570,390" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="350" y="250" fill="#d8dee6" font-family="sans-serif" font-size="16">1 Review / personal consent</text>
+<polyline points="340,605 480,605 480,465 570,465" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="350" y="635" fill="#d8dee6" font-family="sans-serif" font-size="16">Maintenance / evaluation</text>
+<polyline points="1190,210 1080,210 1080,380 1000,380" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1000" y="185" fill="#d8dee6" font-family="sans-serif" font-size="16">Permitted inputs</text>
+<polyline points="1000,415 1190,415" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1005" y="400" fill="#d8dee6" font-family="sans-serif" font-size="16">2 Permitted evidence</text>
+<polyline points="1190,465 1000,465" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1010" y="495" fill="#d8dee6" font-family="sans-serif" font-size="16">3 Candidate facts</text>
+<polyline points="1000,475 1090,475 1090,675 1190,675" fill="none" stroke="#92a8b7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="900" y="710" fill="#d8dee6" font-family="sans-serif" font-size="16">4 Approved workbook</text>
+<rect x="60" y="220" width="280" height="110" rx="8" fill="#20282e" stroke="#ffde59" stroke-width="2"/>
+<circle cx="85" cy="247" r="9" fill="none" stroke="#ffde59" stroke-width="2"/><path d="M85,256v22 m-12,-13 h24" fill="none" stroke="#ffde59" stroke-width="2"/>
+<text x="108" y="255" fill="#ffffff" font-family="sans-serif" font-size="21">Finance officer</text>
+<text x="108" y="282" fill="#b9c6d1" font-family="sans-serif" font-size="17">Reviews and approves</text>
+<rect x="60" y="550" width="280" height="110" rx="8" fill="#20282e" stroke="#ffde59" stroke-width="2"/>
+<circle cx="85" cy="577" r="9" fill="none" stroke="#ffde59" stroke-width="2"/><path d="M85,586v22 m-12,-13 h24" fill="none" stroke="#ffde59" stroke-width="2"/>
+<text x="108" y="585" fill="#ffffff" font-family="sans-serif" font-size="21">AI Engineer</text>
+<text x="108" y="612" fill="#b9c6d1" font-family="sans-serif" font-size="17">Maintains and evaluates</text>
+<rect x="570" y="350" width="430" height="140" rx="8" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
+<text x="588" y="385" fill="#ffffff" font-family="sans-serif" font-size="21">Wayfarer review system</text>
+<text x="588" y="412" fill="#b9c6d1" font-family="sans-serif" font-size="17">Evidence, exact entitlement,</text>
+<text x="588" y="439" fill="#b9c6d1" font-family="sans-serif" font-size="17">consent and audit</text>
+<rect x="1190" y="160" width="340" height="100" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>
+<text x="1208" y="195" fill="#ffffff" font-family="sans-serif" font-size="21">Source systems</text>
+<text x="1208" y="222" fill="#b9c6d1" font-family="sans-serif" font-size="17">Drive/email; policy and HR</text>
+<rect x="1190" y="390" width="340" height="110" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>
+<text x="1208" y="425" fill="#ffffff" font-family="sans-serif" font-size="21">Configured model provider</text>
+<text x="1208" y="452" fill="#b9c6d1" font-family="sans-serif" font-size="17">Candidate extraction only</text>
+<rect x="1190" y="620" width="340" height="110" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>
+<text x="1208" y="655" fill="#ffffff" font-family="sans-serif" font-size="21">Accounting / operator</text>
+<text x="1208" y="682" fill="#b9c6d1" font-family="sans-serif" font-size="17">Imports and releases payment</text>
+<text x="45" y="850" fill="#b1bdc9" font-family="sans-serif" font-size="17">Key: person icon = human • rounded store = persistence • dashed boundary = local scope • arrows = labeled data/actions</text></svg>
