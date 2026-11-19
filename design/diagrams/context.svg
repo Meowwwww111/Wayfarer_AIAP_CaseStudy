@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#92a8b7"/></marker></defs>
 <rect width="1600" height="900" fill="#14171b"/>
-<text x="45" y="55" fill="#ffde59" font-family="sans-serif" font-size="30">Wayfarer — system context</text>
+<text x="45" y="55" fill="#ffde59" font-family="sans-serif" font-size="30">Wayfarer S2 Workflow — system context</text>
 <text x="45" y="90" fill="#b1bdc9" font-family="sans-serif" font-size="18">Draft • 19 Nov 2026 • Local PoC; real-data region and retention unqualified</text>
 <rect x="530" y="280" width="510" height="280" rx="12" fill="none" stroke="#3dadc8" stroke-dasharray="9 6"/>
 <text x="545" y="308" fill="#3dadc8" font-family="sans-serif" font-size="18">Local PoC boundary</text>
@@ -26,7 +26,7 @@
 <text x="108" y="585" fill="#ffffff" font-family="sans-serif" font-size="21">AI Engineer</text>
 <text x="108" y="612" fill="#b9c6d1" font-family="sans-serif" font-size="17">Maintains and evaluates</text>
 <rect x="570" y="350" width="430" height="140" rx="8" fill="#20282e" stroke="#3dadc8" stroke-width="2"/>
-<text x="588" y="385" fill="#ffffff" font-family="sans-serif" font-size="21">Wayfarer review system</text>
+<text x="588" y="385" fill="#ffffff" font-family="sans-serif" font-size="21">S2 Workflow application</text>
 <text x="588" y="412" fill="#b9c6d1" font-family="sans-serif" font-size="17">Evidence, exact entitlement,</text>
 <text x="588" y="439" fill="#b9c6d1" font-family="sans-serif" font-size="17">consent and audit</text>
 <rect x="1190" y="160" width="340" height="100" rx="8" fill="#27333b" stroke="#3dadc8" stroke-width="2"/>

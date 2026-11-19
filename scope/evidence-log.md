@@ -14,10 +14,14 @@
 
 | E09 | Brief: ~300 claims/month, peak ~450, 3 Finance officers; original request for zero-touch agentic payment | Workflow-part/study-guide/content/day1-usecases.html#s1-uc2 | Fictional brief figures, not a measured operating baseline; discovery clarifies the approval boundary. |
 
+| E10 | Development review reports S1 agent and its fixed comparator each matched 20/20 payable amounts; 182 vs 20 attempts; medians 17.13s vs 2.56s | Agent-part/wayfarer-poc/Wayfarer_review_fix/development_run_review.md | Saved development review; fixed comparator is not S2; human complete-review assessment/cost unknown. |
+| E11 | Team submission has three systems: friend’s agent, requesting teammate’s Workflow, other friend’s non-LLM baseline | Project-owner clarification in this working session, 19 November 2026; implementation mapping checked against package READMEs and orchestration.py/run_baseline.py | Team organization, not inferred code authorship; contributor names pending. |
+
 ## Draft decisions and changes
 D01: prefer deterministic authority and compare model alternatives; source E03–E06; proposed recommendation, not sponsor ratification.
 D02: separate receipt/review improvement from overall trip-end-to-payment ambition; source E01; requires sponsor agreement.
 D03: label the 20/10 split retrospective and require prospective unseen qualification; source E07.
+D05: clarify three submitted systems across two directories; distinguish Agent-part’s fixed comparator from S2 and retain per-system evidence boundaries. Source E10/E11.
 D04: draft gates, economics and role assignments are explicit proposals; no approval or measured saving inferred.
 
 ## Follow-up register

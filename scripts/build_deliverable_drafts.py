@@ -27,25 +27,36 @@ def diagram(name,title,nodes,edges,boundary):
  parts.append('<text x="45" y="850" fill="#b1bdc9" font-family="sans-serif" font-size="17">Key: person icon = human • rounded store = persistence • dashed boundary = local scope • arrows = labeled data/actions</text></svg>')
  path=ROOT/'design/diagrams'/f'{name}.svg'; path.write_text('\n'.join(parts)); cairosvg.svg2png(url=str(path),write_to=str(path.with_suffix('.png')))
 
-diagram('context','Wayfarer — system context',[
+diagram('context','Wayfarer S2 Workflow — system context',[
 (60,220,280,110,['Finance officer','Reviews and approves'],'human'),
 (60,550,280,110,['AI Engineer','Maintains and evaluates'],'human'),
-(570,350,430,140,['Wayfarer review system','Evidence, exact entitlement,','consent and audit'],'local'),
+(570,350,430,140,['S2 Workflow application','Evidence, exact entitlement,','consent and audit'],'local'),
 (1190,160,340,100,['Source systems','Drive/email; policy and HR'],'external'),
 (1190,390,340,110,['Configured model provider','Candidate extraction only'],'external'),
 (1190,620,340,110,['Accounting / operator','Imports and releases payment'],'external')],
 [('340,275 460,275 460,390 570,390','1 Review / personal consent',350,250),('340,605 480,605 480,465 570,465','Maintenance / evaluation',350,635),('1190,210 1080,210 1080,380 1000,380','Permitted inputs',1000,185),('1000,415 1190,415','2 Permitted evidence',1005,400),('1190,465 1000,465','3 Candidate facts',1010,495),('1000,475 1090,475 1090,675 1190,675','4 Approved workbook',900,710)],(530,280,510,280,'Local PoC boundary'))
-diagram('container','Wayfarer — container view',[
+diagram('container','Wayfarer S2 Workflow — container view',[
 (45,165,255,100,['Finance officer','Personal approval'],'human'),
 (370,170,285,105,['React browser UI','Queue + original PDFs'],'local'),
 (370,380,285,125,['Python application','Validation, roles, consent','Workbook / recovery'],'local'),
 (810,380,285,125,['SQLite + file storage','Revisions, audit, PDFs','Approved export artifacts'],'store'),
-(370,615,285,125,['Python processing CLI','Intake / evidence / rules','Bounded workflow or agent'],'local'),
+(370,615,285,125,['Python processing CLI','Intake / evidence / rules','Fixed extraction pipeline'],'local'),
 (45,615,260,125,['Approved source inputs','Drive/email / local pack','Policy and reference data'],'external'),
 (1220,615,330,125,['Configured Azure API','Candidate extraction','No payment authority'],'external'),
 (1220,170,330,125,['Accounting / operator','Import and release','Separate external evidence'],'external'),
 (810,170,285,105,['Offline evaluator','Frozen outputs + labels','Independent scoring'],'local')],
 [('300,215 370,215','1 Review / consent',200,150),('510,275 510,380','2 Authorized requests',525,325),('655,420 810,420','3 Write revisions',663,402),('810,470 655,470','Read current state',660,495),('305,670 370,670','Read',312,650),('510,615 510,505','4 Validated candidates',520,560),('655,655 1220,655','5 Permitted passages; bounded calls / usage logged',700,635),('1220,715 655,715','6 Candidate facts; schema + evidence checked before admission',685,760),('655,385 720,385 720,310 1380,310 1380,295','7 Consent-gated workbook; Accounting import/release is separate',745,340),('655,625 760,625 760,220 810,220','Frozen outputs to scoring',775,580)],(345,125,780,685,'Local application and offline tools • no production region approval'))
+
+# Overview is a comparison map, not a claim that the systems are integrated.
+diagram('systems-overview','Wayfarer — three submitted systems, two source directories',[
+(80,210,435,160,['S1 Agent | Agent contributor','Agent-part / llm_comparison','Model chooses permitted tools','Python validates and calculates'],'local'),
+(580,210,435,160,['S2 Workflow | Workflow contributor','Workflow-part','Programmed processing + review','Consent, export and recovery'],'local'),
+(1080,210,435,160,['S3 Baseline | Baseline contributor','Agent-part / Wayfarer_baseline','Deterministic readers and rules','No model calls'],'local'),
+(340,570,900,150,['Shared evaluation task (planned matched comparison)','Permitted cases + policy + independent expected outcomes','Amount / evidence quality, referrals, latency, calls and human effort','Score S2-only application controls separately'],'local')],
+[('295,370 295,485 500,485 500,570','S1 frozen outputs',315,465),
+ ('795,370 795,570','S2 frozen outputs',815,485),
+ ('1295,370 1295,485 1100,485 1100,570','S3 frozen outputs',1120,465)],
+(50,140,1490,650,'Comparison boundary: alternatives, not connected runtime services'))
 
 def clean(s): return re.sub(r'\*\*|`','',s)
 def append_md(doc,path):
@@ -87,6 +98,15 @@ def box(slide,x,y,w,h,text,size,color=TEXT,bold=False):
   p=tf.paragraphs[0] if idx==0 else tf.add_paragraph(); p.text=line; p.space_before=Pt(0); p.space_after=Pt(0); p.line_spacing=1.1; p.font.name='Aptos'; p.font.size=Pt(size); p.font.bold=bold; p.font.color.rgb=RGBColor.from_string(color)
  return sh
 slides=json.loads((ROOT/'deck/slides.json').read_text())
+# Keep the readable narration synchronized with the PowerPoint source.
+slide_markdown = '# Wayfarer — 10-slide draft\n\n19 November 2026. Three submitted systems; import the PowerPoint into Google Slides.\n\n'
+slide_markdown += '\n\n---\n\n'.join(
+    f"## {i}. {d['title'].replace(chr(10), ' — ')}\n\n" +
+    '\n'.join('- ' + bullet for bullet in d['bullets']) +
+    '\n\n**Speaker notes:** ' + d['notes']
+    for i, d in enumerate(slides, 1))
+(ROOT/'deck/wayfarer-10-slides.md').write_text(slide_markdown + '\n')
+
 for i,d in enumerate(slides,1):
  slide=prs.slides.add_slide(prs.slide_layouts[6]); slide.background.fill.solid(); slide.background.fill.fore_color.rgb=RGBColor.from_string(BG)
  shape=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(.55),Inches(.5),Inches(.55),Inches(.055)); shape.fill.solid(); shape.fill.fore_color.rgb=RGBColor.from_string(YELLOW); shape.line.fill.background()
@@ -104,4 +124,11 @@ for i,d in enumerate(slides,1):
  box(slide,12.25,6.97,.5,.35,f'{i:02}',16,TEAL)
  slide.notes_slide.notes_text_frame.text=d['notes']
 prs.save(ROOT/'deck/wayfarer-10-slides-draft.pptx')
-print('Built Word scope with attached evidence log, 10-slide PowerPoint with notes, and SVG/PNG architecture diagrams.')
+validation_doc = Document()
+validation_doc.styles['Normal'].font.name = 'Calibri'
+validation_doc.styles['Normal'].font.size = DP(11)
+validation_doc.sections[0].header.paragraphs[0].text = 'WAYFARER TEAM / SCOPING SKILL VALIDATION'
+validation_doc.sections[0].footer.paragraphs[0].text = 'Brightwater is a separate practice case, not the team implementation project.'
+append_md(validation_doc, ROOT/'skill/validation/brightwater-walkthrough.md')
+validation_doc.save(ROOT/'skill/validation/brightwater-skill-test-draft.docx')
+print('Built Word scope, cross-case skill-test Word report, 10-slide PowerPoint and architecture diagrams.')

@@ -6,6 +6,8 @@
 
 ## Draft deliverables
 
+- [Three-system inventory and comparison](system-comparison.md): S1 Agent, S2 Workflow, S3 baseline, owners and evidence boundaries.
+
 - [Word project case](wayfarer-project-case-draft.docx), including the attached evidence log.
 - [Editable scope source](project-case.md) and [evidence log](evidence-log.md).
 - [Study-guide requirements check](deliverables-requirements-check.md), with explicit remaining gaps.

@@ -4,10 +4,10 @@
     "kicker": "01 / VALUE",
     "bullets": [
       "Help Finance review claims with the right evidence, calculation and control.",
-      "One project • Agent experiments + Workflow application",
+      "One project • Three systems: S1 Agent / S2 Workflow / S3 Python baseline",
       "Draft recommendation: narrow to representative validation before a pilot."
     ],
-    "notes": "45 seconds. Introduce the Finance officer as the primary user and the Finance Director as sponsor. Value is a proposed improvement to review, not a promise of autonomous payment. This draft was prepared on 19 November 2026. E01, E06, E09."
+    "notes": "45 seconds. Introduce the Finance officer as the primary user and the Finance Director as sponsor. Value is a proposed improvement to review, not a promise of autonomous payment. This draft was prepared on 19 November 2026. E01, E06, E09. Ownership: S1 by the Agent contributor (friend), S2 by the requesting teammate, S3 by the baseline contributor (other friend); names to be filled in. Two source folders do not mean two systems. E11."
   },
   {
     "title": "The problem discovery revealed",
@@ -24,12 +24,12 @@
     "title": "Scope the review, preserve authority",
     "kicker": "03 / SCOPE",
     "bullets": [
-      "IN • Permitted intake, candidate facts, exact calculation, cited review and approved export.",
+      "IN • Three claim-review systems; S2 adds personal approval, export and recovery.",
       "OUT • Autonomous approval/payment, production certification and guaranteed 99% reliability.",
       "LATER • Approved real-data pilot, organizational identity and Accounting qualification.",
       "ASSUMPTION • Fictional development performance supports investigation, not acceptance."
     ],
-    "notes": "60 seconds. Explain the scope change: the system helps Finance decide; it does not replace the officer’s approval or Accounting’s release. Show design/diagrams/context.svg before the container diagram on slide 6. Scope draft sections 3–4; E01–E06."
+    "notes": "60 seconds. Explain the scope change: the system helps Finance decide; it does not replace the officer’s approval or Accounting’s release. Show design/diagrams/context.svg before the container diagram on slide 6. Scope draft sections 3–4; E01–E06. S1 and S3 produce proposed reviews; S2-only financial controls are not implied for them."
   },
   {
     "title": "Five requirements with explicit gates",
@@ -41,39 +41,39 @@
       "R4 • Workbook/recovery tests: exact agreement, no replay duplication; Accounting + Engineering.",
       "R5 • Matched task timing: proposed ≥20% median review-time reduction; Sponsor + Finance."
     ],
-    "notes": "75 seconds. These thresholds and owners are proposals awaiting agreement. R1 is not a statistical claim of 100% reliability. Explain denominator, negative cases and failure response using scope section 7. R5 requires a measured baseline before scoring. E02, E06."
+    "notes": "75 seconds. These thresholds and owners are proposals awaiting agreement. R1 is not a statistical claim of 100% reliability. Explain denominator, negative cases and failure response using scope section 7. R5 requires a measured baseline before scoring. E02, E06. R1/R2 apply to the shared three-system task; R3/R4 are S2-specific. Compare R5 using matched review tasks."
   },
   {
-    "title": "Choose the simplest sufficient method",
+    "title": "Three systems, distinct responsibilities",
     "kicker": "05 / APPROACH",
     "bullets": [
-      "Plain software → policy arithmetic, identity, consent, replay control and export validation.",
-      "Fixed LLM workflow → candidate extraction from varied permitted evidence.",
-      "Bounded agent → experimental tool selection, using the same readers and validators.",
-      "Rejected default → autonomous payment; no measured benefit justifies that authority.",
-      "No fine-tuning: the recorded 20/10 run used the existing extraction pipeline."
+      "S1 AGENT • Friend: model selects permitted tools; Python validates and calculates.",
+      "S2 WORKFLOW • You: programmed processing + Finance review, consent and export.",
+      "S3 BASELINE • Other friend: deterministic readers/rules; zero model calls.",
+      "Extra comparator in Agent-part: fixed LLM workflow. This is not S2.",
+      "Rejected default: autonomous payment. Added autonomy must earn its cost."
     ],
-    "notes": "60 seconds. The ladder is per requirement, not one technology for the whole project. The baseline already handles the supplied layouts well. Model flexibility must earn its added latency and cost. Completion does not show superiority. E03, E04, E07."
+    "notes": "60 seconds. Replace contributor roles with agreed names before presenting. S1 and S3 live under Agent-part; S2 lives under Workflow-part. S3 is plain software, with programmed steps but no model workflow. The Agent-part fixed comparator is an experimental control, not a fourth submitted system or the requesting teammate’s application. Keep money calculation deterministic. E03, E04, E06, E10, E11."
   },
   {
-    "title": "Wayfarer • container boundaries",
+    "title": "S2 Workflow • container boundaries",
     "kicker": "06 / ARCHITECTURE",
     "bullets": [
       "Diagram inserted by the build script."
     ],
-    "notes": "75 seconds. Read the numbered flow: Finance uses React; Python authorizes requests; intake/evidence worker reads approved sources and invokes configured Azure only for permitted passages. Candidates return to deterministic validation; SQLite persists revisions/audit. Human consent gates workbook export; Accounting import/release is external. Offline evaluation reads frozen predictions separately. Agent experiments are a separate CLI runtime sharing the conceptual reader/calculator boundary, not a second approval service. Provider processing region/retention need real-data approval. E06; design/diagrams/container.svg."
+    "notes": "75 seconds. Show the S2 context first. This diagram describes S2 only: Finance browser, Python application, validation/consent, state, processing and provider boundary; Accounting release stays external. S1 is a separate tool-selecting experiment, S3 a separate deterministic runner; neither is shown as an integrated S2 service. Their inputs, authority and results are described in scope/system-comparison.md. Use the optional systems overview to orient reviewers. Real-data provider terms remain unqualified. E06, E11."
   },
   {
     "title": "Useful evidence. Limited claims.",
     "kicker": "07 / PROOF",
     "bullets": [
-      "30-claim exposed development: baseline 30/30; Azure v1 26/30 → v2 28/30 → v3 30/30.",
-      "Abstentions: 4 → 2 → 0. Keep them in the denominator.",
-      "Later replay: 20/20 training + 10/10 retrospective test—not an unseen holdout.",
-      "Agent track: 20 baseline cases; 40 model runs completed ≠ 40 correct reviews.",
-      "Next proof: untouched cases, independent labels and separate citation/field quality."
+      "S1 AGENT • Review report: 20/20 development amounts; 182 request attempts.",
+      "S2 WORKFLOW • Azure v1 26/30 → v2 28/30 → v3 30/30; own baseline 30/30.",
+      "S3 PYTHON • README: 20/20 development amounts; zero model calls.",
+      "S2 later replay: 20/20 + 10/10 retrospective—not an unseen holdout.",
+      "Not a matched three-way benchmark. Agree common cases, scoring and limits."
     ],
-    "notes": "60 seconds narration, then 180-second live demo: open a ready case, inspect original evidence and exact amount; open a replacement or exception; show revision/revalidation and explicit approval boundary; demonstrate export only in a disposable prepared demo state with permitted data. If a model-backed path fails, show the recorded failure/referral and fallback honestly. Saved results are backup, not a live run. Earlier variants abstained; investigate their reports rather than asserting a causal fix from counts alone. E03–E07."
+    "notes": "60 seconds narration, then 180 seconds demo. Each contributor prepares reproducible evidence and a short run path. Suggested rehearsal: 30s baseline output/evidence, 45s agent tool trace and a limitation, 105s S2 normal/exception review and explicit consent/export boundary. Only call a rerun live if actually executed; saved results/trace are labeled recorded evidence. Use disposable local state, preserve failures and respect provider permissions. Agent-part’s extra fixed comparator achieved 20/20 in its review report with 20 attempts; it is not S2. Amount correctness does not prove every field/citation or human-review usefulness. No controlled three-way winner can be claimed. E03–E07, E10, E11."
   },
   {
     "title": "Risks need owners and stop paths",
@@ -94,16 +94,16 @@
       "Illustration: 300 claims × 5 min ÷ 60 × SGD30/hour = SGD750/month gross.",
       "At 2–10 minutes saved: SGD300–1,500/month. Minutes and hourly rate are assumptions.",
       "Subtract review, model, hosting, support and expected error costs.",
-      "Later split run: 25,436 input + 5,758 output tokens; 94.946s inference loop.",
+      "S2 split run: 25,436 input + 5,758 output tokens; 94.946s inference loop.",
       "Verified prices unavailable. Model cost is unknown; payment time is not API time."
     ],
-    "notes": "60 seconds. Volume comes from the fictional brief; saved minutes and wage are illustrative. The dominant assumption is actual review effort saved. At peak volume 450 and 5 minutes saved, gross is SGD1,125/month. Formula per claim: (25436*input price + 5758*output price)/1e6/30, with prices per million tokens. Baseline zero model calls does not mean zero total cost. E03, E07, E09."
+    "notes": "60 seconds. Volume comes from the fictional brief; saved minutes and wage are illustrative. The dominant assumption is actual review effort saved. At peak volume 450 and 5 minutes saved, gross is SGD1,125/month. Formula per claim: (25436*input price + 5758*output price)/1e6/30, with prices per million tokens. Baseline zero model calls does not mean zero total cost. E03, E07, E09. These usage figures are S2 only. S1 has separate reported usage; S3 has zero model calls. Compare total cost and review effort on matched cases before ranking."
   },
   {
     "title": "Proceed narrowly, with evidence gates",
     "kicker": "10 / RECOMMENDATION",
     "bullets": [
-      "NOW • Review scope, rehearse failure handling, resolve owner and data decisions.",
+      "NOW • Verify all three systems; align comparison cases, criteria and contributor names.",
       "PROJECT • Qualify unseen cases, policy, identity and Accounting; acceptance + handover gate.",
       "PILOT • Small authorized Finance group; measured benefit + controls + fallback gate.",
       "FULL USE • Monitoring, support, recovery and budget; sponsor go-live gate.",
