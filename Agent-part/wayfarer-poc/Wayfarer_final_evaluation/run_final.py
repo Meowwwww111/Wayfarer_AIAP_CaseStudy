@@ -33,7 +33,11 @@ def main():
     parser.add_argument('--data',type=Path,default=Path('final_test/data-pack'))
     parser.add_argument('--output-dir',type=Path,default=Path('outputs/final_evaluation'))
     parser.add_argument('--repeats',type=int,default=4)
+    parser.add_argument('--post-evaluation', action='store_true', help='Label a diagnostic rerun after fixes on exposed cases.')
     args=parser.parse_args()
+    dataset = 'post_evaluation' if args.post_evaluation else 'final_test'
+    if args.post_evaluation and args.output_dir == Path('outputs/final_evaluation'):
+        args.output_dir = Path('outputs/post_evaluation_reader_v2')
     if not 1 <= args.repeats <= 4: parser.error('Use 1–4 repeats, chosen before running.')
     # Check names only before freezing; do not inspect expected outcomes.
     folders={p.name for p in (args.data/'claims').iterdir() if p.is_dir()}
@@ -46,23 +50,23 @@ def main():
     args.output_dir.mkdir(parents=True,exist_ok=False)
     before=fingerprint_code()
     dump(args.output_dir/'freeze.json',{'created_at_utc':datetime.now(timezone.utc).isoformat(),
-         'git_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+         'dataset':dataset,'git_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
          'code_versions':before,'selected_claims':sorted(IDS),'repeats':args.repeats,
          'settings':settings.public(),'endpoint_fingerprint':hashlib.sha256(settings.endpoint.encode()).hexdigest(),
-         'limitations':['Earlier planning review saw the answer key; do not claim wholly unseen evaluation.',
+         'limitations':(['Reader improved after inspecting frozen-evaluation failures; this is not an unseen test.'] if args.post_evaluation else []) + ['Earlier planning review saw the answer key; do not claim wholly unseen evaluation.',
                         'One frozen evaluation batch; repeats assess variation, not additional independent cases.',
                         'Human payment approval is required.']})
     # Reuse the existing baseline with the same core imports as the model approaches.
     spec=importlib.util.spec_from_file_location('final_baseline',ROOT/'Wayfarer_baseline/run_baseline.py')
     baseline=importlib.util.module_from_spec(spec);spec.loader.exec_module(baseline)
     report=baseline.run_batch(args.data)
-    report['dataset']='final_test';safe_payload(report)
+    report['dataset']=dataset;safe_payload(report)
     dump(args.output_dir/'baseline.json',report)
     # Explicitly scope the reused runner to reserved IDs in this process only.
     # The installed development runner and its guard remain unchanged on disk.
     comparison.DEVELOPMENT_IDS=IDS
     path=asyncio.run(comparison.run(args.data,sorted(IDS),['workflow','agent'],args.repeats,settings,args.output_dir))
-    report=json.loads(path.read_text());report['dataset']='final_test'
+    report=json.loads(path.read_text());report['dataset']=dataset
     report['evaluation_freeze']='freeze.json'
     report['notes'].append('Reserved-input batch; prior planning exposure disclosed in freeze.json.')
     dump(args.output_dir/'model_results.json',report)

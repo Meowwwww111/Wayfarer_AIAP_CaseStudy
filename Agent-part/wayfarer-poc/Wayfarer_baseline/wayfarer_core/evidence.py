@@ -22,7 +22,7 @@ TOUR = r"\b(?:AS|AU|EU)-[A-Z]{3}-\d{4}-[A-Z]\b"
 AMOUNT = r"(?<![\d.,+-])(?:S?\$\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?(?![\d,]|\.\d)"
 PASSPORT = re.compile(r"\b[A-Z]\d{7}[A-Z]\b", re.I)
 OPS_NOTE = re.compile(r"\[amended\s+by\s+Ops,\s*was\s+([^\]]+)\]", re.I)
-HOTEL = re.compile(r"rooming\s+list|group\s+guest\s+list|guest\s+list\s+for\s+group", re.I)
+HOTEL = re.compile(r"rooming\s+list|guest\s+list|gruppenliste|zimmerliste|lista\s+de\s+huéspedes|liste\s+des\s+chambres", re.I)
 MANIFEST = re.compile(r"\bmanifest\b|group\s+passenger\s+list|passenger\s+name\s+list", re.I)
 
 
@@ -98,11 +98,15 @@ def read_document(path, claim_id):
         heading = "\n".join(row.text for row in rows[:12])
         claim_heading = "\n".join(row.text for row in rows[:6])
         roles = []
-        if re.search(r"\bclaims?\b", claim_heading, re.I):
+        if (re.search(r"\bclaims?\b", claim_heading, re.I)
+                or (re.search(TOUR, text) and re.search(r"dear\s+finance|hi\s+finance|I.?m\s+claiming|I\s+am\s+(?:also\s+)?claiming", text, re.I))):
             roles.append("claim")
         if not roles and re.search(r"boarding\s+pass", claim_heading, re.I):
             roles.append("boarding_pass")
-        if not roles and HOTEL.search(heading) and re.search(r"hotel|hôtel|lodge|resort|albergo", heading, re.I):
+        if not roles and (HOTEL.search(heading) or (
+                re.search(r"hotel|hôtel|lodge|resort|albergo", heading, re.I)
+                and re.search(TOUR, text) and re.search(r"\b(?:guests|pax)\b", text, re.I)
+                and re.search(r"\b(?:rooms|room\s+type|twin|single|double)\b", text, re.I))):
             roles.append("rooming_list")
         require(len(roles) == 1, "unknown_or_ambiguous_document_role")
         return RegisteredDocument(claim_id, path.name, roles[0], len(pdf), digest, rows)
@@ -118,11 +122,13 @@ def read_guest_count(document):
     require(document.role == "rooming_list", "wrong_document_role_for_guest_total")
     matches = []
     patterns = [r"\b(?:group\s+guests|number\s+of\s+guests|guests(?:\s+in\s+house)?)\s*:?\s*(\d+)\b",
-                r"\b(\d+)\s+(?:guests|pax)\b"]
+                r"\b(\d+)\s+(?:guests|pax)\b",
+                r"\b(?:total\s+)?pax\s*:?\s*(\d+)\s*/\s*rooms\b",
+                r"\btotal\s+pax\s*:?\s*(\d+)\b"]
     for row in document.rows:
         # Totals must reference the group/guests with a room total or explicit total
         # label. A table's per-room PAX value or number of rooms never qualifies.
-        if not re.search(r"total|group\s+guests|rooms|camere|chambres", row.text, re.I):
+        if not re.search(r"total|group\s+guests|rooms|camere|chambres|zimmer", row.text, re.I):
             continue
         for pattern in patterns:
             for match in re.finditer(pattern, row.text, re.I):
@@ -183,6 +189,23 @@ def read_claimed_amount(document):
         require(len(totals) == 1, "ambiguous_claimed_total")
         value, row = totals[0]
         return {"claimed_sgd": value, "method": "written_total", "sources": [document.citation(row)]}
+
+    joined = "\n".join(row.text for row in document.rows)
+    prose = list(re.finditer(r"\b(?:which\s+(?:comes\s+to|is)|comes\s+to)\s*(" + AMOUNT + r")", joined, re.I))
+    if prose:
+        require(len(prose) == 1, "ambiguous_claimed_total")
+        match = prose[0]
+        # A prose subtotal is not a final total if other positive items follow.
+        tail = joined[match.end():]
+        require(not re.search(r"\bplus\b|also\s+claiming|in\s+addition", tail, re.I), "prose_subtotal_needs_review")
+        offset = 0
+        sources = []
+        for row in document.rows:
+            end = offset + len(row.text)
+            if offset < match.end() and end > match.start():
+                sources.append(document.citation(row))
+            offset = end + 1
+        return {"claimed_sgd": amount_string(match.group(1)), "method": "explicit_prose_amount", "sources": sources}
 
     # No written total: sum explicit line items, never recalculate what the
     # claimant should have requested. Unsupported free-text maths needs a person.
@@ -305,7 +328,12 @@ def read_claim_folder(folder, references):
             issues.append(str(error))
     # Boarding passes establish document presence only in this version. Date,
     # traveller identity and both journey legs still require officer inspection.
-    return ClaimEvidence(folder.name, tour, documents, read_claimed_amount(claim),
+    try:
+        claimed = read_claimed_amount(claim)
+    except NeedsReview as error:
+        claimed = {"claimed_sgd": None, "method": "requires_review", "sources": []}
+        issues.append(str(error))
+    return ClaimEvidence(folder.name, tour, documents, claimed,
                          guests, read_amendments(claim), read_correction(claim), issues)
 
 

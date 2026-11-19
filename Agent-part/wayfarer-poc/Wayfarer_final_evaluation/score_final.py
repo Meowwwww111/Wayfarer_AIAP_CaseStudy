@@ -25,11 +25,14 @@ def main():
         labels=list(csv.DictReader(io.StringIO(archive.read(matches[0]).decode('utf-8-sig'))))
     if {r['claim_id'] for r in labels}!=IDS or len(labels)!=10:p.error('Scoring labels do not match the reserved set.')
     outputs=[]
+    dataset=None
     hashes={}
     for name in ['baseline.json','model_results.json']:
         raw=(a.run_dir/name).read_bytes();hashes[name]=hashlib.sha256(raw).hexdigest()
         report=json.loads(raw)
-        if report.get('dataset')!='final_test':p.error('Final-test predictions required.')
+        if report.get('dataset') not in {'final_test','post_evaluation'}:p.error('Frozen evaluation predictions required.')
+        if dataset is not None and dataset != report['dataset']:p.error('Mixed evaluation datasets.')
+        dataset=report['dataset']
         report=deepcopy(report)
         # Reuse the checked scoring arithmetic; this local adapter does not
         # change the saved final-test dataset classification or input files.
@@ -38,9 +41,9 @@ def main():
             report.update(batch_id=report['run_id'],selected_claims=sorted(IDS),approaches=['python'],repeats=1)
             for row in report['results']:row.update(approach='python',repeat=1)
         if set(report['selected_claims'])!=IDS:p.error('Unexpected prediction IDs.')
-        result=evaluate(report,labels);result['dataset']='final_test';outputs.append(result)
+        result=evaluate(report,labels);result['dataset']=dataset;outputs.append(result)
     with (a.run_dir/'scores.json').open('x') as f:
-        json.dump({'dataset':'final_test','prediction_hashes':hashes,'evaluations':outputs,
+        json.dump({'dataset':dataset,'prediction_hashes':hashes,'evaluations':outputs,
                    'complete_review_passes':None,'note':'Exact amounts only; human assessment remains separate.'},f,indent=2)
     for result in outputs:
         for row in result['summaries']:
