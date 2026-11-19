@@ -1,0 +1,85 @@
+{
+  "classification": "fictional_development_runs",
+  "independent_holdout": false,
+  "runs": [
+    {
+      "name": "single-claim qualification",
+      "artifact": "poc/output/azure-workflow-qualification/predictions.json",
+      "claim_count": 1,
+      "usage": {
+        "external_calls": 1,
+        "model_input_tokens": 661,
+        "model_output_tokens": 309,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0,
+        "external_provider_spend_usd": null,
+        "retries": 0
+      },
+      "code_sha256": "06f6f075843c6e5e56d5ec64b29bd733aabf2d8bc25d23866dd721215f93fada"
+    },
+    {
+      "name": "initial full AI run",
+      "artifact": "poc/output/wayfarer-azure-v1/predictions.json",
+      "claim_count": 30,
+      "usage": {
+        "external_calls": 30,
+        "model_input_tokens": 19498,
+        "model_output_tokens": 10731,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0,
+        "external_provider_spend_usd": null,
+        "retries": 0
+      },
+      "code_sha256": "06f6f075843c6e5e56d5ec64b29bd733aabf2d8bc25d23866dd721215f93fada"
+    },
+    {
+      "name": "targeted four-case diagnostics",
+      "artifact": "poc/output/azure-workflow-targeted-v2/predictions.json",
+      "claim_count": 4,
+      "usage": {
+        "external_calls": 4,
+        "model_input_tokens": 3416,
+        "model_output_tokens": 1973,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0,
+        "external_provider_spend_usd": null,
+        "retries": 0
+      },
+      "code_sha256": "08c0e4ff4fe4e0a6e1986e8be9179650358942137a83553e1ca40f48fbd008ce"
+    },
+    {
+      "name": "second full AI run",
+      "artifact": "poc/output/wayfarer-azure-v2/predictions.json",
+      "claim_count": 30,
+      "usage": {
+        "external_calls": 30,
+        "model_input_tokens": 25378,
+        "model_output_tokens": 9195,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0,
+        "external_provider_spend_usd": null,
+        "retries": 0
+      },
+      "code_sha256": "e8fb7f34ec4dafc7b5a9ea5ec0d08bd8ac9c4d1c66d21bf95cd8197c6ded3ea6"
+    },
+    {
+      "name": "final full AI run, source-conditioned fields v3",
+      "artifact": "poc/output/wayfarer-azure-v3/predictions.json",
+      "claim_count": 30,
+      "usage": {
+        "external_calls": 30,
+        "model_input_tokens": 25436,
+        "model_output_tokens": 5576,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0,
+        "external_provider_spend_usd": null,
+        "retries": 0
+      },
+      "code_sha256": "a171bdfa7d8161e7f09b2e3fe8dd55f17c08583d08aa9d25382d54fa3dfeddf0"
+    }
+  ],
+  "provider_spend_usd": null,
+  "total_external_calls": 95,
+  "total_model_input_tokens": 74389,
+  "total_model_output_tokens": 27784
+}

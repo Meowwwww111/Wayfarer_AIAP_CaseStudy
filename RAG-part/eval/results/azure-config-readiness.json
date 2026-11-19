@@ -1,0 +1,7 @@
+{
+  "mode": "azure",
+  "configured": true,
+  "hasTokenPriceCeiling": false,
+  "hasPricingReference": false,
+  "externalCalls": 0
+}

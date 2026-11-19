@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-NORMAL",
+  "correlationId": "COR-SYN-NORMAL",
+  "claimId": "CLM-SYN-NORMAL",
+  "claimVersion": 1,
+  "outcome": "PolicyBlocked",
+  "error": {
+    "code": "PROVIDER_DISABLED",
+    "retryable": false
+  },
+  "usage": {
+    "mode": "fixture",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 5,
+    "inputTokensEstimated": 1312,
+    "outputTokensEstimated": 0,
+    "elapsedMs": 3.035,
+    "externalCalls": 0,
+    "modelInputTokens": null,
+    "modelOutputTokens": null,
+    "modelCostUsd": null
+  }
+}

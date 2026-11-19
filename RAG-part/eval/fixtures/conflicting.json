@@ -1,0 +1,254 @@
+{
+  "dataClassification": "synthetic",
+  "request": {
+    "schemaVersion": "1.0",
+    "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+    "operationId": "OP-SYN-CONFLICTING",
+    "correlationId": "COR-SYN-CONFLICTING",
+    "claimId": "CLM-SYN-CONFLICTING",
+    "claimVersion": 1,
+    "evidenceRefs": [
+      {
+        "evidenceId": "conflicting-manifest",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-manifest-artifact",
+        "version": "v1",
+        "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+        "documentType": "manifest",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "evidenceId": "conflicting-rooming",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-rooming-artifact",
+        "version": "v1",
+        "digest": "b43d22054d1d75d4c7a87d7a1ad7998ea92e55930284c72455b7ec34e3774830",
+        "documentType": "rooming_list",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "evidenceId": "conflicting-claim",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-claim-artifact",
+        "version": "v1",
+        "digest": "b3345ee005749cf2354095fe23f20fda6796c2488304e5ba313be620a734aa5f",
+        "documentType": "claim",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "policyRefs": [
+      {
+        "evidenceId": "conflicting-policy",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-policy-artifact",
+        "version": "v1",
+        "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+        "documentType": "policy",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ],
+        "policyId": "SYNTHETIC-POLICY",
+        "authorityRef": "SYNTHETIC-FINANCE-AUTHORITY",
+        "policyStatus": "approved"
+      }
+    ],
+    "hrRefs": [
+      {
+        "evidenceId": "conflicting-hr",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-hr-artifact",
+        "version": "v1",
+        "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+        "documentType": "hr",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "allowedFields": [
+      "passengerCount",
+      "staffStatus"
+    ],
+    "promptVersion": "fixture-prompt-v1",
+    "configurationVersion": "local-fixture-v1",
+    "limits": {
+      "maxAttempts": 2,
+      "timeoutSeconds": 5.0,
+      "maxPages": 20,
+      "maxInputTokens": 10000,
+      "maxOutputTokens": 10000,
+      "maxCostUsd": "0"
+    }
+  },
+  "artifacts": [
+    {
+      "reference": {
+        "evidenceId": "conflicting-manifest",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-manifest-artifact",
+        "version": "v1",
+        "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+        "documentType": "manifest",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC MANIFEST\npassengerCount: 12",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "conflicting-rooming",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-rooming-artifact",
+        "version": "v1",
+        "digest": "b43d22054d1d75d4c7a87d7a1ad7998ea92e55930284c72455b7ec34e3774830",
+        "documentType": "rooming_list",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC ROOMING LIST\npassengerCount: 13",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "conflicting-hr",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-hr-artifact",
+        "version": "v1",
+        "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+        "documentType": "hr",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC STATUS\nstaffStatus: staff",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "conflicting-claim",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-claim-artifact",
+        "version": "v1",
+        "digest": "b3345ee005749cf2354095fe23f20fda6796c2488304e5ba313be620a734aa5f",
+        "documentType": "claim",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC CLAIM\nstaffStatus: freelancer",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "conflicting-policy",
+        "claimId": "CLM-SYN-CONFLICTING",
+        "artifactId": "conflicting-policy-artifact",
+        "version": "v1",
+        "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+        "documentType": "policy",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ],
+        "policyId": "SYNTHETIC-POLICY",
+        "authorityRef": "SYNTHETIC-FINANCE-AUTHORITY",
+        "policyStatus": "approved"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC POLICY ONLY\nRelevant fields: leaderRef tourRef tripStartDate tripEndDate scheduledDeparture actualDeparture timeZone passengerCount staffStatus claimedAmount currency. Scheduled and actual departure are separate evidence fields.\nThis development fixture defines no payable rates, qualifying window or entitlement.",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

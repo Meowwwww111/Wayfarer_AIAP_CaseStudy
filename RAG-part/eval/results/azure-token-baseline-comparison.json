@@ -1,0 +1,73 @@
+{
+  "measurementKind": "Actual configured-provider synthetic development runs, not a heldout/client acceptance test",
+  "sameDatasetFingerprint": "d683384b80128273a1d0ceb7faf7b9de7a02ab64d1d8e25884e9c6756ad875be",
+  "cases": 6,
+  "expectedFacts": 32,
+  "baseline": {
+    "wireFormat": "full-citations-v1",
+    "correctFacts": 20,
+    "failedCases": 2,
+    "inputTokens": 4505,
+    "outputTokens": 3190,
+    "totalTokens": 7695,
+    "meanLatencyMs": 5874.184
+  },
+  "optimized": {
+    "wireFormat": "citation-handles-v1",
+    "correctFacts": 32,
+    "failedCases": 0,
+    "inputTokens": 2910,
+    "outputTokens": 1109,
+    "totalTokens": 4019,
+    "correctFactCitations": 32,
+    "correctReferralCases": 6,
+    "meanLatencyMs": 3229.075
+  },
+  "tokenReduction": {
+    "inputFraction": 0.35405105438401774,
+    "outputFraction": 0.6523510971786834,
+    "combinedFraction": 0.477712800519818
+  },
+  "actualCallLedger": [
+    {
+      "phase": "initial live flight qualification",
+      "calls": 1,
+      "inputTokens": 602,
+      "outputTokens": 359
+    },
+    {
+      "phase": "full-citation baseline",
+      "calls": 6,
+      "inputTokens": 4505,
+      "outputTokens": 3190
+    },
+    {
+      "phase": "two targeted diagnostics/retests",
+      "calls": 2,
+      "inputTokens": 1595,
+      "outputTokens": 1273
+    },
+    {
+      "phase": "compact-citation live cases",
+      "calls": 6,
+      "inputTokens": 2910,
+      "outputTokens": 1109
+    }
+  ],
+  "totalActualCalls": 15,
+  "totalInputTokens": 9612,
+  "totalOutputTokens": 5931,
+  "actualCostUsd": null,
+  "pricingStatus": "unverified; user explicitly authorized live synthetic baseline/tests with no USD cap",
+  "embeddingsCalls": 0,
+  "automaticRetries": 0,
+  "limitations": [
+    "All six cases are visible synthetic development prose, not real claims or untouched holdout.",
+    "Baseline failures remain in denominators; full baseline is preserved without replacing failures.",
+    "Missing-unknown normalization and citation wire format both changed before optimized run; correctness gains cannot be attributed to a single isolated change.",
+    "One run per case per variant with the same configured deployment; model variability and service conditions are unmeasured.",
+    "Combined token reduction is not a verified dollar saving or proof this is the cheapest available deployment.",
+    "Optimized report retains its as-run source fingerprints; later counts-only diagnostics and accounting tests do not alter the recorded requests.",
+    "Real-client policy/Finance labels, passport-safe upstream boundary, custody and Person 2 integration remain incomplete."
+  ]
+}

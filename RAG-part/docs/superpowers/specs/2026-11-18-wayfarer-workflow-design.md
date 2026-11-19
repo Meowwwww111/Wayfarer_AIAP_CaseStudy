@@ -1,0 +1,11 @@
+# Wayfarer automated fictional-benchmark workflow
+
+The user authorized building the workflow discussed in this session. This implements one local runnable demonstration using the supplied fictional data pack; existing Person 1 contracts remain compatible. The preexisting modified eval/results/fixture-evaluation.json is preserved.
+
+Batch import reads tour assignments, HR, rates, policy and privacy-minimized text PDF evidence. It does not read checked_claims.csv. Link by tour code and leader ID. Retain exact document/page evidence. Manifest passenger tables and fictional passport values never enter extracted text, model context, dashboard, logs or exports. The data guide explicitly labels all pack data fictional; this supersedes the earlier assumption that the pack contains live client claims.
+
+A deterministic extractor supplies an honest zero-call baseline; an optional explicitly enabled Azure extractor may use only safe prepared sections. Monetary calculations remain Decimal code using pack policy: days from tour name, region/status rates, scheduled outbound Singapore 00:00–05:59 inclusive, hotel guests >=31 excluding leader, once-per-tour extras, guide Ops overrides flagged for review, corrected claim supersession. Missing/conflicting material inputs block review-ready amounts.
+
+The local Finance dashboard shows claim queue, source evidence, claimed/calculated values and reasons. Demo identity is explicitly labelled. A user click approves an exact immutable versioned batch snapshot. A material change invalidates approval. Export requires current approval and produces a local synthetic spreadsheet, never payment execution or an assertion of Accounting compatibility. Audit records contain only permitted metadata. Loopback hosting is for a local demonstration, not production identity/hosting.
+
+Evaluation is a separate consumer: predictions are frozen before checked_claims.csv is loaded. Score exact cents for all expected claims, including failures/abstentions. Report numerator/denominator, under/overpayments, missing/extra/duplicates, sample limits and the >=99% observed target. Thirty records include related claims; this is an exposed fictional development benchmark, not an independent holdout or client-standard qualification. Preserve current synthetic failure tests.

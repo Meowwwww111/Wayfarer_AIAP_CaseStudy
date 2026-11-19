@@ -1,0 +1,97 @@
+{
+  "verifiedAt": "2026-11-18T16:13:50.793607+08:00",
+  "scope": "React interface and safe same-origin harness asset bridge",
+  "runtime": {
+    "node": "26.10.0",
+    "python": "3.14.7",
+    "platform": "Linux"
+  },
+  "checks": {
+    "productionBuild": {
+      "command": "npm --prefix poc/wayfarer_ui run build",
+      "status": "passed"
+    },
+    "pythonRegression": {
+      "command": "python -m unittest discover -s eval/tests -q",
+      "tests": 427,
+      "failures": 0
+    },
+    "browserRegression": {
+      "command": "npm --prefix poc/wayfarer_ui run test:e2e",
+      "tests": 9,
+      "failures": 0,
+      "durationSeconds": 23.7,
+      "classification": "isolated fictional fixtures"
+    },
+    "accessibility": {
+      "engine": "axe-core via Playwright",
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa"
+      ],
+      "states": [
+        "populated claims",
+        "source evidence drawer",
+        "personal consent dialog",
+        "policy-blocked queue",
+        "financial difference and zero-delta Ops review"
+      ],
+      "violations": 0,
+      "excludedRules": [],
+      "limitation": "Automated checks of these states; not a general accessibility certification."
+    },
+    "developmentBridge": {
+      "status": "passed",
+      "checks": [
+        "CSRF bootstrap",
+        "same-origin demo session",
+        "foreign-Origin rejection",
+        "synthetic .env access rejection"
+      ],
+      "actualCredentialFilesRead": false
+    },
+    "existingRunPreview": {
+      "claimsDisplayed": 30,
+      "financialAttentionCount": 10,
+      "financialMutationRequests": 0,
+      "newProviderCalls": 0,
+      "screenshots": "poc/output/ui-preview/"
+    }
+  },
+  "sourceSha256": {
+    "poc/wayfarer_ui/index.html": "40118fbade4e052c9167a9629f188b662fdd3d3cb579ca3b523ddb4055d7c035",
+    "poc/wayfarer_ui/package-lock.json": "e431ee603a9402db3d026e2b1a32508df2ee28822151bb61bc3bec0e41972424",
+    "poc/wayfarer_ui/package.json": "074150c57535fad9072a1014bf2b721869a1ee7e0d3fec85b2af12da4a1320e8",
+    "poc/wayfarer_ui/playwright.config.ts": "c90a0f757dab4849d8097d85e471340b197152196cbdfb09320c7b983935f711",
+    "poc/wayfarer_ui/src/App.tsx": "7f7bb798cfe7139d4cbcf7df888b1ad4cf9b7a1aee66643e4d044862062d0c1b",
+    "poc/wayfarer_ui/src/api.ts": "ba943d984e3b8a2918291d103d3efd914209ff1b26e1496fc9f5e71ab950828e",
+    "poc/wayfarer_ui/src/components/BatchDialog.tsx": "c11e20472723fa2c3863c81d54113e2c24f8e9bb78ec81d0df6a1b110409bbfb",
+    "poc/wayfarer_ui/src/components/ClaimDrawer.tsx": "d64a6555df04b79cef2e979066a80404cfd4b0110a346c32a761e6ae0c14a685",
+    "poc/wayfarer_ui/src/components/ClaimsTable.tsx": "0c8a6a90a475a70f0868903ea44a6a307a82883d1f350a623232939bc4418b04",
+    "poc/wayfarer_ui/src/components/shared.tsx": "45b8edccfd8e24a03c731b7746390acc458db2d066417c8fcbe85d3cad8b037d",
+    "poc/wayfarer_ui/src/favicon.svg": "0472c88a4938653a286c8a46651fb542ad47188e92b7fe2b9eb12b2801f71324",
+    "poc/wayfarer_ui/src/main.tsx": "a5f3a8aaf21ef90e856dd4459d17177dd3a75a7576b21db4bfc7808d8f0acb1d",
+    "poc/wayfarer_ui/src/styles.css": "67420f1e9d7fd5589734e087e80af41bac92d3358cb6a46141451c7e3851530e",
+    "poc/wayfarer_ui/src/types.ts": "4cf97f708a0c244ecdab29f515213e546bb2e306b9c3892aa6275e5d447a6246",
+    "poc/wayfarer_ui/tests/README.md": "9b0a5997e052a843063909b81e0b0b97cf5c1afcb65c5dfb114271b614c4c6cd",
+    "poc/wayfarer_ui/tests/fixture_server.py": "202a8d013929b7b05deed84c6eb8c7e3523910d4c6cca1405435ed5e43d5653b",
+    "poc/wayfarer_ui/tests/fixtures.ts": "be95fd804af9815488b08b1405261a2c44345ae7621a22d8c4a44d0e1d03e6b7",
+    "poc/wayfarer_ui/tests/workspace.spec.ts": "764718151430537d592152a21a5a55c22ff42d1b75a543977bc98ad508df1bf9",
+    "poc/wayfarer_ui/tsconfig.json": "7deb6326eb21bd6864dd273cc9ab322ebbb90988752b627ed6d02823834f5cca",
+    "poc/wayfarer_ui/vite.config.ts": "eb5b86a3aec91a7ddbd961f22267ad538abb6ef91547c1a8e0853a3126e3d643",
+    "poc/wayfarer_workflow/harness_dashboard.py": "672fb540dff60cd8386574eb4229e9c615527575af5f665d9f5e03e20db62478",
+    "eval/tests/test_harness_dashboard.py": "ea5ff1cb3a80d3058ccedd26da8a845e534871ef93d670f627726db7db11a76b",
+    "eval/tests/test_harness_react_assets.py": "8d4e1ee07fc417f0f08c170dc3f28f3600545c48337431eb9b79e9de4fb90dec",
+    "design/react-finance-workspace.md": "b207bfb4b51b5c26c6ab886dc399c9766d51ad8ca765050195ead931480178c8",
+    "docs/superpowers/plans/2026-11-18-react-finance-workspace.md": "eb1f5272d01b8bc05320bfe4b20a4723baf2568b0117bd474719525ff43505e2"
+  },
+  "boundaries": [
+    "Fictional data and fixed local demo identities.",
+    "No real-client privacy or production identity qualification.",
+    "No Gmail intake, automatic worker or automatic approval/export capability added.",
+    "No Accounting integration, payment execution or deployment.",
+    "Existing user state and preexisting modifications preserved."
+  ]
+}

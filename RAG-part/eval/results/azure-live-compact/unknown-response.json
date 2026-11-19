@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.2",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-UNKNOWN",
+  "correlationId": "COR-SYN-UNKNOWN",
+  "claimId": "CLM-SYN-UNKNOWN",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-UNKNOWN",
+      "field": "passengerCount",
+      "value": null,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "376aa6d4ffaf418ba1449708161a3ec91a64aee233940745b6603e8120132601",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "factId": "fact-2",
+      "claimId": "CLM-SYN-UNKNOWN",
+      "field": "staffStatus",
+      "value": null,
+      "unit": "status",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "376aa6d4ffaf418ba1449708161a3ec91a64aee233940745b6603e8120132601",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [
+    {
+      "field": "passengerCount",
+      "reason": "AMBIGUOUS",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "376aa6d4ffaf418ba1449708161a3ec91a64aee233940745b6603e8120132601",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    },
+    {
+      "field": "staffStatus",
+      "reason": "AMBIGUOUS",
+      "citations": [
+        {
+          "evidenceId": "unknown-claim",
+          "version": "v1",
+          "digest": "376aa6d4ffaf418ba1449708161a3ec91a64aee233940745b6603e8120132601",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    }
+  ],
+  "discrepancies": [],
+  "policyPassages": [
+    {
+      "evidenceId": "unknown-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "REVIEW_REQUIRED",
+  "outcome": "NeedsInformation",
+  "extractorVersion": "azure-extractor-v1",
+  "promptVersion": "azure-extraction-prompt-v1",
+  "configurationVersion": "azure-synthetic-unpriced-v1",
+  "usage": {
+    "mode": "azure",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 2,
+    "inputTokensEstimated": 3207,
+    "outputTokensEstimated": 115,
+    "elapsedMs": 1518.988,
+    "externalCalls": 1,
+    "modelInputTokens": 379,
+    "modelOutputTokens": 49,
+    "modelCostUsd": null,
+    "reservedCostUsd": null,
+    "billingUnknown": false,
+    "spendPolicy": "user_approved_unpriced",
+    "pricingStatus": "unverified"
+  }
+}

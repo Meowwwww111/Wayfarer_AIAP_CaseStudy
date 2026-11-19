@@ -1,0 +1,124 @@
+{
+  "dataClassification": "synthetic",
+  "request": {
+    "schemaVersion": "1.0",
+    "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+    "operationId": "OP-SYN-UNKNOWN",
+    "correlationId": "COR-SYN-UNKNOWN",
+    "claimId": "CLM-SYN-UNKNOWN",
+    "claimVersion": 1,
+    "evidenceRefs": [
+      {
+        "evidenceId": "unknown-claim",
+        "claimId": "CLM-SYN-UNKNOWN",
+        "artifactId": "unknown-claim-artifact",
+        "version": "v1",
+        "digest": "101e5fa8479d299ce9b91efb2570fb1119cb64a260c778b102911830f7f0a408",
+        "documentType": "claim",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "policyRefs": [
+      {
+        "evidenceId": "unknown-policy",
+        "claimId": "CLM-SYN-UNKNOWN",
+        "artifactId": "unknown-policy-artifact",
+        "version": "v1",
+        "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+        "documentType": "policy",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ],
+        "policyId": "SYNTHETIC-POLICY",
+        "authorityRef": "SYNTHETIC-FINANCE-AUTHORITY",
+        "policyStatus": "approved"
+      }
+    ],
+    "hrRefs": [],
+    "allowedFields": [
+      "passengerCount",
+      "staffStatus"
+    ],
+    "promptVersion": "fixture-prompt-v1",
+    "configurationVersion": "local-fixture-v1",
+    "limits": {
+      "maxAttempts": 2,
+      "timeoutSeconds": 5.0,
+      "maxPages": 20,
+      "maxInputTokens": 10000,
+      "maxOutputTokens": 10000,
+      "maxCostUsd": "0"
+    }
+  },
+  "artifacts": [
+    {
+      "reference": {
+        "evidenceId": "unknown-claim",
+        "claimId": "CLM-SYN-UNKNOWN",
+        "artifactId": "unknown-claim-artifact",
+        "version": "v1",
+        "digest": "101e5fa8479d299ce9b91efb2570fb1119cb64a260c778b102911830f7f0a408",
+        "documentType": "claim",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC UNCERTAIN CLAIM\npassengerCount: unknown\nstaffStatus: unknown",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "unknown-policy",
+        "claimId": "CLM-SYN-UNKNOWN",
+        "artifactId": "unknown-policy-artifact",
+        "version": "v1",
+        "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+        "documentType": "policy",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ],
+        "policyId": "SYNTHETIC-POLICY",
+        "authorityRef": "SYNTHETIC-FINANCE-AUTHORITY",
+        "policyStatus": "approved"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC POLICY ONLY\nRelevant fields: leaderRef tourRef tripStartDate tripEndDate scheduledDeparture actualDeparture timeZone passengerCount staffStatus claimedAmount currency. Scheduled and actual departure are separate evidence fields.\nThis development fixture defines no payable rates, qualifying window or entitlement.",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

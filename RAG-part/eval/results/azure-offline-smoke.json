@@ -1,0 +1,34 @@
+{
+  "measurementKind": "OFFLINE HTTP mock; canned response, no model extraction measured",
+  "actualProviderCalls": 0,
+  "mockTransportRequests": 1,
+  "checks": {
+    "singleMockPost": true,
+    "strictSchema": true,
+    "noTools": true,
+    "storeFalse": true,
+    "completionCap": true,
+    "version1_1": true,
+    "separateFlightTimes": true,
+    "allUnverified": true
+  },
+  "passed": true,
+  "observedOutcome": "ExtractedUnverified",
+  "simulatedUsage": {
+    "mode": "azure",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 2,
+    "inputTokensEstimated": 4060,
+    "outputTokensEstimated": 209,
+    "elapsedMs": 5.994,
+    "externalCalls": 1,
+    "modelInputTokens": 300,
+    "modelOutputTokens": 200,
+    "modelCostUsd": null,
+    "reservedCostUsd": "0.01864",
+    "billingUnknown": false
+  },
+  "liveAzureStatus": "not run",
+  "clientDataStatus": "not opened/not run"
+}

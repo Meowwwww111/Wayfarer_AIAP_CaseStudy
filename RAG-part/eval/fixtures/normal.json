@@ -1,0 +1,263 @@
+{
+  "dataClassification": "synthetic",
+  "request": {
+    "schemaVersion": "1.0",
+    "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+    "operationId": "OP-SYN-NORMAL",
+    "correlationId": "COR-SYN-NORMAL",
+    "claimId": "CLM-SYN-NORMAL",
+    "claimVersion": 1,
+    "evidenceRefs": [
+      {
+        "evidenceId": "normal-claim",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-claim-artifact",
+        "version": "v1",
+        "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+        "documentType": "claim",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "evidenceId": "normal-manifest",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-manifest-artifact",
+        "version": "v1",
+        "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+        "documentType": "manifest",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "evidenceId": "normal-boarding",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-boarding-artifact",
+        "version": "v1",
+        "digest": "100e4db4f840f0b2e8406ddff1b9663214e4024bd0b78d74ff8fb95470067099",
+        "documentType": "boarding_pass",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "policyRefs": [
+      {
+        "evidenceId": "normal-policy",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-policy-artifact",
+        "version": "v1",
+        "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+        "documentType": "policy",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ],
+        "policyId": "SYNTHETIC-POLICY",
+        "authorityRef": "SYNTHETIC-FINANCE-AUTHORITY",
+        "policyStatus": "approved"
+      }
+    ],
+    "hrRefs": [
+      {
+        "evidenceId": "normal-hr",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-hr-artifact",
+        "version": "v1",
+        "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+        "documentType": "hr",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "allowedFields": [
+      "leaderRef",
+      "tourRef",
+      "tripStartDate",
+      "tripEndDate",
+      "claimedAmount",
+      "currency",
+      "passengerCount",
+      "scheduledDeparture",
+      "actualDeparture",
+      "timeZone",
+      "staffStatus"
+    ],
+    "promptVersion": "fixture-prompt-v1",
+    "configurationVersion": "local-fixture-v1",
+    "limits": {
+      "maxAttempts": 2,
+      "timeoutSeconds": 5.0,
+      "maxPages": 20,
+      "maxInputTokens": 10000,
+      "maxOutputTokens": 10000,
+      "maxCostUsd": "0"
+    }
+  },
+  "artifacts": [
+    {
+      "reference": {
+        "evidenceId": "normal-claim",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-claim-artifact",
+        "version": "v1",
+        "digest": "7bc2315fe991d264d5a85a90f6fa586fb42974b46ce5f51e136396ccac646d9e",
+        "documentType": "claim",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC CLAIM\nleaderRef: TL-SYN-001\ntourRef: TOUR-SYN-001\ntripStartDate: 2026-11-10\ntripEndDate: 2026-11-14\nclaimedAmount: 420.00\ncurrency: SGD",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "normal-manifest",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-manifest-artifact",
+        "version": "v1",
+        "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+        "documentType": "manifest",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC MANIFEST\npassengerCount: 12",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "normal-boarding",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-boarding-artifact",
+        "version": "v1",
+        "digest": "100e4db4f840f0b2e8406ddff1b9663214e4024bd0b78d74ff8fb95470067099",
+        "documentType": "boarding_pass",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC BOARDING EVIDENCE\nscheduledDeparture: 2026-11-10T10:00:00+08:00\nactualDeparture: 2026-11-10T10:15:00+08:00\ntimeZone: Asia/Singapore",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "normal-hr",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-hr-artifact",
+        "version": "v1",
+        "digest": "2faea9e048bb2b5869b4a2cbba7897d377ee8739cfafac578b13f45b25086abb",
+        "documentType": "hr",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC STATUS\nstaffStatus: staff",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": {
+        "evidenceId": "normal-policy",
+        "claimId": "CLM-SYN-NORMAL",
+        "artifactId": "normal-policy-artifact",
+        "version": "v1",
+        "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+        "documentType": "policy",
+        "origin": "synthetic",
+        "attestationRef": "SYNTHETIC-ATTESTATION-v1",
+        "validationState": "permitted",
+        "pages": [
+          1
+        ],
+        "policyId": "SYNTHETIC-POLICY",
+        "authorityRef": "SYNTHETIC-FINANCE-AUTHORITY",
+        "policyStatus": "approved"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "sections": [
+            {
+              "section": "details",
+              "anchor": "details-1",
+              "text": "SYNTHETIC POLICY ONLY\nRelevant fields: leaderRef tourRef tripStartDate tripEndDate scheduledDeparture actualDeparture timeZone passengerCount staffStatus claimedAmount currency. Scheduled and actual departure are separate evidence fields.\nThis development fixture defines no payable rates, qualifying window or entitlement.",
+              "readable": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

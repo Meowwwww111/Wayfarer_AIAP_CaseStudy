@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+  "operationId": "OP-SYN-MISSING",
+  "correlationId": "COR-SYN-MISSING",
+  "claimId": "CLM-SYN-MISSING",
+  "claimVersion": 1,
+  "facts": [
+    {
+      "factId": "fact-1",
+      "claimId": "CLM-SYN-MISSING",
+      "field": "passengerCount",
+      "value": 12,
+      "unit": "persons",
+      "citations": [
+        {
+          "evidenceId": "missing-manifest",
+          "version": "v1",
+          "digest": "be90c2ca11922a05e9d14bb81ff7009f3990db314395808a7db984dd6cb6ef30",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "missingInformation": [
+    {
+      "field": "scheduledDeparture",
+      "reason": "MISSING",
+      "citations": []
+    },
+    {
+      "field": null,
+      "reason": "UNREADABLE",
+      "citations": [
+        {
+          "evidenceId": "missing-boarding",
+          "version": "v1",
+          "digest": "1cb7ab4d60764f941ad165f2f7710b4d7cc72959e5a48495a2fc3c9a7e64cdbf",
+          "page": 1,
+          "section": "details",
+          "anchor": "details-1"
+        }
+      ]
+    }
+  ],
+  "discrepancies": [],
+  "policyPassages": [
+    {
+      "evidenceId": "missing-policy",
+      "version": "v1",
+      "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+      "page": 1,
+      "section": "details",
+      "anchor": "details-1"
+    }
+  ],
+  "explanation": "REVIEW_REQUIRED",
+  "outcome": "NeedsInformation",
+  "extractorVersion": "fixture-extractor-v1",
+  "promptVersion": "fixture-prompt-v1",
+  "configurationVersion": "local-fixture-v1",
+  "usage": {
+    "mode": "fixture",
+    "attempts": 1,
+    "retries": 0,
+    "pagesRead": 3,
+    "inputTokensEstimated": 915,
+    "outputTokensEstimated": 357,
+    "elapsedMs": 3.465,
+    "externalCalls": 0,
+    "modelInputTokens": null,
+    "modelOutputTokens": null,
+    "modelCostUsd": null
+  }
+}

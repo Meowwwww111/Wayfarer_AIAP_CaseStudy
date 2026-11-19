@@ -1,0 +1,10 @@
+{
+  "classification": "fictional_temporary_verification",
+  "exported_claim_rows": 30,
+  "numeric_amount_cells": 60,
+  "formula_cells": 0,
+  "explicit_demo_approval": true,
+  "material_correction_invalidates_approval": true,
+  "stale_export_denied": true,
+  "user_dashboard_state_modified": false
+}

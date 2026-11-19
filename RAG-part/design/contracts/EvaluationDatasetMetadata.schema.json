@@ -1,0 +1,133 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "caseCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Casecount",
+      "type": "integer"
+    },
+    "classification": {
+      "enum": [
+        "synthetic",
+        "sanitized_client"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "custody": {
+      "enum": [
+        "trusted_custodian",
+        "not_required"
+      ],
+      "title": "Custody",
+      "type": "string"
+    },
+    "datasetId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Datasetid",
+      "type": "string"
+    },
+    "exposureState": {
+      "enum": [
+        "synthetic_demo",
+        "custodian_asserted_unseen",
+        "development_exposed"
+      ],
+      "title": "Exposurestate",
+      "type": "string"
+    },
+    "fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Fingerprint",
+      "type": "string"
+    },
+    "heldOutCaseCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Heldoutcasecount",
+      "type": "integer"
+    },
+    "inventoryCaseCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Inventorycasecount",
+      "type": "integer"
+    },
+    "labelAuthority": {
+      "enum": [
+        "developer_synthetic",
+        "finance_confirmed"
+      ],
+      "title": "Labelauthority",
+      "type": "string"
+    },
+    "labelledCaseCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Labelledcasecount",
+      "type": "integer"
+    },
+    "permissionRef": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Permissionref"
+    },
+    "schemaVersion": {
+      "const": "evaluation-metadata-v1",
+      "default": "evaluation-metadata-v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "unlabelledCaseCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Unlabelledcasecount",
+      "type": "integer"
+    },
+    "version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "datasetId",
+    "version",
+    "classification",
+    "split",
+    "fingerprint",
+    "caseCount",
+    "inventoryCaseCount",
+    "labelledCaseCount",
+    "unlabelledCaseCount",
+    "heldOutCaseCount",
+    "labelAuthority",
+    "custody",
+    "exposureState"
+  ],
+  "title": "DatasetMetadata",
+  "type": "object"
+}

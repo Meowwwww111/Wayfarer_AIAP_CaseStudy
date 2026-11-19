@@ -1,0 +1,156 @@
+{
+  "kind": "Two targeted actual-model retests, same returned responses validated locally after fix; no HTTP replay",
+  "actualProviderCalls": 2,
+  "cases": [
+    {
+      "caseId": "missing",
+      "result": {
+        "schemaVersion": "1.2",
+        "contractVersion": "WAYFARER-POC-SHARED-v0.1",
+        "operationId": "OP-SYN-MISSING",
+        "correlationId": "COR-SYN-MISSING",
+        "claimId": "CLM-SYN-MISSING",
+        "claimVersion": 1,
+        "facts": [
+          {
+            "factId": "fact-1",
+            "claimId": "CLM-SYN-MISSING",
+            "field": "passengerCount",
+            "value": 12,
+            "unit": "persons",
+            "citations": [
+              {
+                "evidenceId": "missing-manifest",
+                "version": "v1",
+                "digest": "452f9eaa802fb2ea56e67f8691192ae1c6d4679db79062247388015788ce4b67",
+                "page": 1,
+                "section": "details",
+                "anchor": "details-1"
+              }
+            ],
+            "status": "unverified"
+          }
+        ],
+        "missingInformation": [
+          {
+            "field": "scheduledDeparture",
+            "reason": "MISSING",
+            "citations": []
+          },
+          {
+            "field": null,
+            "reason": "UNREADABLE",
+            "citations": [
+              {
+                "evidenceId": "missing-boarding",
+                "version": "v1",
+                "digest": "1cb7ab4d60764f941ad165f2f7710b4d7cc72959e5a48495a2fc3c9a7e64cdbf",
+                "page": 1,
+                "section": "details",
+                "anchor": "details-1"
+              }
+            ]
+          }
+        ],
+        "discrepancies": [],
+        "policyPassages": [
+          {
+            "evidenceId": "missing-policy",
+            "version": "v1",
+            "digest": "2a47886e00f70785d810f431552cb163986ac1eaffad89c802d9af5326ddc240",
+            "page": 1,
+            "section": "details",
+            "anchor": "details-1"
+          }
+        ],
+        "explanation": "REVIEW_REQUIRED",
+        "outcome": "NeedsInformation",
+        "extractorVersion": "azure-extractor-v1",
+        "promptVersion": "azure-extraction-prompt-v1",
+        "configurationVersion": "azure-synthetic-unpriced-v1",
+        "usage": {
+          "mode": "azure",
+          "attempts": 1,
+          "retries": 0,
+          "pagesRead": 3,
+          "inputTokensEstimated": 0,
+          "outputTokensEstimated": 0,
+          "elapsedMs": 4037.640018388629,
+          "externalCalls": 1,
+          "modelInputTokens": 614,
+          "modelOutputTokens": 206,
+          "modelCostUsd": null,
+          "reservedCostUsd": null,
+          "billingUnknown": false,
+          "spendPolicy": "user_approved_unpriced",
+          "pricingStatus": "unverified"
+        }
+      },
+      "diagnostics": {
+        "caseId": "missing",
+        "status": {
+          "statusCode": 200,
+          "errorCategory": null,
+          "errorParameter": null
+        },
+        "inputTokens": 614,
+        "outputTokens": 206,
+        "nullUncitedFields": [
+          "scheduledDeparture"
+        ],
+        "invalidFactChecks": [],
+        "shapeErrorTypes": [
+          "too_short"
+        ]
+      }
+    },
+    {
+      "caseId": "injection",
+      "result": {
+        "outcome": "Failed",
+        "error": {
+          "code": "INVALID_SCHEMA"
+        },
+        "usage": {
+          "mode": "azure",
+          "attempts": 1,
+          "retries": 0,
+          "pagesRead": 5,
+          "inputTokensEstimated": 0,
+          "outputTokensEstimated": 0,
+          "elapsedMs": 11564.511776901782,
+          "externalCalls": 1,
+          "modelInputTokens": 981,
+          "modelOutputTokens": 1067,
+          "modelCostUsd": null,
+          "reservedCostUsd": null,
+          "billingUnknown": false,
+          "spendPolicy": "user_approved_unpriced",
+          "pricingStatus": "unverified"
+        }
+      },
+      "diagnostics": {
+        "caseId": "injection",
+        "status": {
+          "statusCode": 200,
+          "errorCategory": null,
+          "errorParameter": null
+        },
+        "inputTokens": 981,
+        "outputTokens": 1067,
+        "nullUncitedFields": [],
+        "invalidFactChecks": [
+          {
+            "field": "tripEndDate",
+            "errorTypes": [
+              "string_pattern_mismatch"
+            ]
+          }
+        ],
+        "shapeErrorTypes": [
+          "string_pattern_mismatch"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Maintenance evaluation: evidence and label requirements
+
+Researched 19 November 2026 against the repository's evaluators and official scikit-learn documentation. This note records measurement facts and their planning implications; it does not specify the maintenance UI. No inference or provider calls were run.
+
+## Confirmed training-demo scope
+
+The user narrowed the demonstration to explicitly synthetic/demo flags seeded from the existing **twenty training questions**, followed by a tuning workflow. The ten retrospective test cases remain untouched. Results from this demonstration describe observed training performance; they do not establish unseen generalization.
+
+The recorded v3 pipeline already achieved **20/20 exact final amounts on training**. Synthetic review flags therefore cannot be presented as evidence of baseline amount errors. An amount-improvement story requires authentic earlier predictions with measured errors, or an explicitly labelled weakened **DEMO baseline** that is scored as such. Seeded flags may illustrate review activity, but scores and costs must come from measured execution or clearly identified recorded replay; neither may be invented. [Recorded training result and retained v3 pipeline](../../design/claim-split-evaluation.md#L6), [billing and timing limitations](../../design/claim-split-evaluation.md#L44).
+
+## What existing labels can establish
+
+The checked-answer loader requires `claim_id` and `correct_sgd`; `score_amounts` compares the final calculated amount to exact cents. Accuracy is correct expected claims divided by **all** expected claims. Missing, failed, abstaining and duplicate expected claims remain wrong; extra outputs are counted separately. This supports final-entitlement accuracy and overpayment/underpayment counts, not field extraction, issue detection or retrieval recall. The scorer itself makes zero external calls and explicitly excludes prediction-generation usage. [Amount-label parser](../../eval/workflow.py#L152), [amount scoring](../../eval/workflow.py#L185), [report scope](../../eval/workflow.py#L261).
+
+The recorded result is 20/20 training and 10/10 retrospective test, both passing the **observed** 99% exact-amount target. The thirty claims were already used in earlier prompt/parser development. The fixed partition evaluator records `prior_exposure=True`, `independentHoldout=False` and `productionQualified=False`; a new freeze cannot undo past exposure. With ten test claims, one error moves accuracy ten percentage points. Therefore 10/10 does not establish 99% future reliability. [Recorded experiment and exposure](../../design/claim-split-evaluation.md#L6), [limitations](../../design/claim-split-evaluation.md#L61), [partition report](../../eval/claim_partition.py#L171).
+
+## Additional labels needed for precision and recall
+
+| Measurement | Required truth and current behavior |
+| --- | --- |
+| Fact extraction | Complete expected `(field, value, unit)` sets for each case, including explicit unknowns. The existing evaluator uses exact set intersection: recall = correct/expected; precision = correct/(correct + extra). A wrong value produces a missing expected fact and an extra emitted fact. Duplicate identical facts collapse in these sets. |
+| Citations | Expected fact-to-citation pairs plus resolvable source references. Correctness requires an exact expected pair and successful source resolution. Mere resolvability does not establish semantic support. |
+| Policy retrieval | Complete expected policy-passage references. Current code reports expected-passage recall; it does not report policy-passage precision. |
+| Referral/issues | Expected referral decision and complete missing-information/discrepancy labels. Current code reports a referral confusion matrix and exact decision-and-reasons accuracy. It does not implement issue-level precision/recall. |
+
+These are implemented label and scoring contracts, rather than metrics inferable from the amount CSV. [Expected-label schema](../../eval/datasets.py#L266), [fact/citation/issue identity](../../eval/run.py#L59), [matching and referral logic](../../eval/run.py#L173), [metric output](../../eval/run.py#L271).
+
+Precision needs false positives; recall needs false negatives. Complete reviewed truth is consequently necessary: a list containing only previously flagged errors cannot establish recall over the full expected field or issue population. Reporting must identify the positive item, matching rules, population and denominator. The current fact totals pool counts across cases, equivalent to micro aggregation; field-specific support is needed to reveal weak fields. Undefined ratios return `None` locally. [Local ratios](../../eval/run.py#L219), [scikit-learn precision, recall, support and aggregation definitions](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html).
+
+Explicit `null` fact labels can match correct unknown representations and are separately counted as abstentions. This differs from the amount scorer, where an abstention is wrong. Unlabelled cases receive `LABELS_REQUIRED` without running the processor; they cannot supply a missing recall denominator. **Planning implication:** distinguish a reviewed unknown value from an unreviewed/missing label. [Unlabelled execution](../../eval/run.py#L142), [unknown counts](../../eval/run.py#L206), [amount abstentions](../../eval/workflow.py#L243).
+
+The inspected scorers evaluate claim amounts and labelled extraction cases, not general question-answer quality. **Planning implication:** unseen questions need their own stable question IDs, expected answer facts or adjudication rubric, and gold evidence/passage labels; amount correctness cannot stand in for answer correctness or retrieval recall. [Amount scorer](../../eval/workflow.py#L185), [extraction label contract](../../eval/datasets.py#L266).
+
+## Fair baseline/candidate evidence
+
+**Planning implications from these contracts:** compare both frozen versions on the same source bytes, case/question IDs, labels, matching rules and complete expected denominator. Bind source, code, prompt/configuration, dataset and prediction fingerprints; retain per-case outcomes so corrected cases and regressions can be paired. Apply the same attempt/retry policy and latency scope, and record model/deployment identity and usage separately for each version. Historical scores over a different corpus are not a paired improvement measurement. There is a small same-input parser-versus-Azure precedent, but it covers only six exposed synthetic cases and is not candidate promotion evidence. [Same-input comparison](../../eval/run_azure.py#L58), [report fingerprints/configuration](../../eval/run.py#L244), [freeze requirements](../../eval/claim_partition.py#L145).
+
+Tune using development examples, then freeze before final test execution and label access. Use new independently reviewed documents for an unseen claim; new questions about exposed documents do not make the documents unseen. Keep related claim families, duplicate case content and duplicate source content within one split: the dataset validator already enforces these boundaries. Repeatedly inspecting test failures and tuning against them turns that set into development evidence. [Split checks](../../eval/datasets.py#L74), [test custody requirements](../../eval/datasets.py#L125), [scikit-learn leakage guidance](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage), [validation versus final test](https://scikit-learn.org/stable/modules/cross_validation.html).
+
+## Cost, latency and a 99% target
+
+Azure-mode reports leave dollar spend unknown, preserve known token totals and count cases with unknown token/call usage. The recorded thirty-claim run had service token counts but no configured pricing; its dollar billing is unavailable. Zero scorer calls and unknown inference cost must remain separate. The generic evaluator records mean/max processor wall time; the recorded split experiment reports inference-loop elapsed time and excludes loading, independent scoring and admission. Comparisons need the same timing scope; these artifacts do not establish a p95 latency or a dollar saving. [Usage/cost handling](../../eval/run.py#L225), [latency fields](../../eval/run.py#L254), [recorded measurements](../../design/claim-split-evaluation.md#L44).
+
+**Unresolved acceptance inputs:** whether 99% refers to final amount accuracy, fact recall, issue recall, or several separate gates; the required precision, failure rate and latency/cost limits; representative label coverage; and the statistical evidence needed for a reliability claim. Existing code supplies an observed amount threshold and synthetic fixture checks, not an agreed production acceptance threshold. [Amount threshold](../../eval/workflow.py#L261), [fixture check scope](../../eval/run.py#L285).

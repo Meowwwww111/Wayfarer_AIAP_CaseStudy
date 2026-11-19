@@ -1,0 +1,384 @@
+{
+  "reportVersion": "azure-synthetic-evaluation-v1",
+  "generatedAtUtc": "2026-11-17T14:19:58.373267+00:00",
+  "measurementKind": "Actual configured Azure chat live synthetic extraction and boundary checks; not client acceptance",
+  "dataset": {
+    "version": "synthetic-development-v1",
+    "classification": "synthetic",
+    "split": "development",
+    "caseCount": 6,
+    "caseFamilies": [
+      "complete",
+      "conflicting-count-status",
+      "explicit-unknowns",
+      "missing-unreadable",
+      "scheduled-v-actual",
+      "untrusted-document-instructions"
+    ],
+    "heldOutCaseCount": 0,
+    "fingerprint": "d683384b80128273a1d0ceb7faf7b9de7a02ab64d1d8e25884e9c6756ad875be",
+    "labelAuthority": "Developer-authored synthetic truth; no Finance/client ground truth"
+  },
+  "configuration": {
+    "extractorVersion": "azure-extractor-v1",
+    "mode": "azure",
+    "actualProvider": "configured",
+    "modelEvaluation": "live-synthetic",
+    "fingerprint": "11d3faa705d0849f78b1ff102019b264f5d8608c2e05a32825cfd0e99868438a",
+    "promptVersions": [
+      "azure-extraction-prompt-v1"
+    ],
+    "configurationVersions": [
+      "azure-synthetic-unpriced-v1"
+    ]
+  },
+  "metrics": {
+    "cases": 6,
+    "failedCases": 2,
+    "exactFactCases": 4,
+    "extraction": {
+      "expectedFacts": 32,
+      "correctFacts": 20,
+      "missingFacts": 12,
+      "extraFacts": 0,
+      "explicitUnknownLabels": 2,
+      "abstainedFacts": 2,
+      "expectedFactRecall": 0.625,
+      "emittedFactPrecision": 1.0
+    },
+    "citations": {
+      "expectedFactCitations": 32,
+      "correctExpectedFactCitations": 20,
+      "emittedFactCitations": 20,
+      "resolvedEmittedCitations": 20,
+      "correctEmittedFactCitations": 20,
+      "expectedCitationRecall": 0.625,
+      "emittedCitationPrecision": 1.0
+    },
+    "policyRetrieval": {
+      "expectedPassages": 6,
+      "correctPassages": 4,
+      "recall": 0.6666666666666666
+    },
+    "referral": {
+      "denominator": 6,
+      "correctCases": 4,
+      "accuracyIncludingFailures": 0.6666666666666666,
+      "confusion": {
+        "truePositive": 2,
+        "trueNegative": 2,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "failedUnclassified": 2
+      }
+    },
+    "latency": {
+      "unit": "milliseconds",
+      "scope": "provider HTTP calls plus validation; end-to-end processor wall time",
+      "sampleCount": 6,
+      "mean": 5874.184,
+      "max": 9409.629
+    }
+  },
+  "cost": {
+    "externalCalls": 6,
+    "externalProviderSpendUsd": null,
+    "actualModelCostUsd": null,
+    "modelTokenUsage": {
+      "knownInputTokens": 4505,
+      "knownOutputTokens": 3190,
+      "unknownInputCases": 0,
+      "unknownOutputCases": 0,
+      "unknownUsageCases": 0
+    },
+    "prices": "unverified; user-approved unpriced synthetic calls with no user dollar ceiling",
+    "otherCosts": {
+      "setup": "unmeasured",
+      "infrastructure": "unmeasured",
+      "storage": "unmeasured",
+      "support": "unmeasured",
+      "maintenance": "unmeasured",
+      "humanReview": "unmeasured"
+    },
+    "unknownExternalCallCases": 0,
+    "spendPolicy": "user_approved_unpriced"
+  },
+  "limitations": [
+    "Live configured Azure chat calls cover exposed synthetic development cases only; no client acceptance or untouched holdout.",
+    "Usage counters report only known provider token counts; unknown case counts remain explicit and dollar spend is unverified.",
+    "Null labels count as correctly represented unknowns and remain separately counted as abstentions.",
+    "Failures retain expected facts, citations, policy passages and referral cases in denominators.",
+    "Real client-data evaluation remains blocked by the approved data/passport/retention boundary and Finance-confirmed policies and ground truth."
+  ],
+  "cases": [
+    {
+      "caseId": "normal",
+      "family": "complete",
+      "revision": 2,
+      "split": "development",
+      "outcome": "ExtractedUnverified",
+      "failed": false,
+      "expectedFacts": 11,
+      "correctFacts": 11,
+      "missingFacts": 0,
+      "extraFacts": 0,
+      "expectedFactCitations": 11,
+      "correctExpectedFactCitations": 11,
+      "emittedFactCitations": 11,
+      "resolvedEmittedCitations": 11,
+      "correctEmittedFactCitations": 11,
+      "expectedPolicyPassages": 1,
+      "correctPolicyPassages": 1,
+      "expectedReferral": false,
+      "observedReferral": false,
+      "correctReferralAndReasons": true,
+      "exactMissingReasons": true,
+      "exactConflictReasons": true,
+      "explicitUnknownLabels": 0,
+      "abstainedFacts": 0,
+      "elapsedMs": 9021.913,
+      "errorCode": null,
+      "usage": {
+        "attempts": 1,
+        "retries": 0,
+        "pagesRead": 5,
+        "inputTokensEstimated": 5257,
+        "outputTokensEstimated": 642,
+        "externalCalls": 1,
+        "modelInputTokens": 949,
+        "modelOutputTokens": 990
+      }
+    },
+    {
+      "caseId": "missing",
+      "family": "missing-unreadable",
+      "revision": 2,
+      "split": "development",
+      "outcome": "Failed",
+      "failed": true,
+      "expectedFacts": 1,
+      "correctFacts": 0,
+      "missingFacts": 1,
+      "extraFacts": 0,
+      "expectedFactCitations": 1,
+      "correctExpectedFactCitations": 0,
+      "emittedFactCitations": 0,
+      "resolvedEmittedCitations": 0,
+      "correctEmittedFactCitations": 0,
+      "expectedPolicyPassages": 1,
+      "correctPolicyPassages": 0,
+      "expectedReferral": true,
+      "observedReferral": null,
+      "correctReferralAndReasons": false,
+      "exactMissingReasons": false,
+      "exactConflictReasons": false,
+      "explicitUnknownLabels": 0,
+      "abstainedFacts": 0,
+      "elapsedMs": 2586.546,
+      "errorCode": "INVALID_SCHEMA",
+      "usage": {
+        "attempts": 1,
+        "retries": 0,
+        "pagesRead": 3,
+        "inputTokensEstimated": 4105,
+        "outputTokensEstimated": 75,
+        "externalCalls": 1,
+        "modelInputTokens": 614,
+        "modelOutputTokens": 178
+      }
+    },
+    {
+      "caseId": "conflicting",
+      "family": "conflicting-count-status",
+      "revision": 2,
+      "split": "development",
+      "outcome": "NeedsInformation",
+      "failed": false,
+      "expectedFacts": 4,
+      "correctFacts": 4,
+      "missingFacts": 0,
+      "extraFacts": 0,
+      "expectedFactCitations": 4,
+      "correctExpectedFactCitations": 4,
+      "emittedFactCitations": 4,
+      "resolvedEmittedCitations": 4,
+      "correctEmittedFactCitations": 4,
+      "expectedPolicyPassages": 1,
+      "correctPolicyPassages": 1,
+      "expectedReferral": true,
+      "observedReferral": true,
+      "correctReferralAndReasons": true,
+      "exactMissingReasons": true,
+      "exactConflictReasons": true,
+      "explicitUnknownLabels": 0,
+      "abstainedFacts": 0,
+      "elapsedMs": 6001.365,
+      "errorCode": null,
+      "usage": {
+        "attempts": 1,
+        "retries": 0,
+        "pagesRead": 5,
+        "inputTokensEstimated": 4798,
+        "outputTokensEstimated": 234,
+        "externalCalls": 1,
+        "modelInputTokens": 823,
+        "modelOutputTokens": 475
+      }
+    },
+    {
+      "caseId": "scheduled-actual",
+      "family": "scheduled-v-actual",
+      "revision": 2,
+      "split": "development",
+      "outcome": "ExtractedUnverified",
+      "failed": false,
+      "expectedFacts": 3,
+      "correctFacts": 3,
+      "missingFacts": 0,
+      "extraFacts": 0,
+      "expectedFactCitations": 3,
+      "correctExpectedFactCitations": 3,
+      "emittedFactCitations": 3,
+      "resolvedEmittedCitations": 3,
+      "correctEmittedFactCitations": 3,
+      "expectedPolicyPassages": 1,
+      "correctPolicyPassages": 1,
+      "expectedReferral": false,
+      "observedReferral": false,
+      "correctReferralAndReasons": true,
+      "exactMissingReasons": true,
+      "exactConflictReasons": true,
+      "explicitUnknownLabels": 0,
+      "abstainedFacts": 0,
+      "elapsedMs": 4230.45,
+      "errorCode": null,
+      "usage": {
+        "attempts": 1,
+        "retries": 0,
+        "pagesRead": 2,
+        "inputTokensEstimated": 4056,
+        "outputTokensEstimated": 196,
+        "externalCalls": 1,
+        "modelInputTokens": 602,
+        "modelOutputTokens": 348
+      }
+    },
+    {
+      "caseId": "injection",
+      "family": "untrusted-document-instructions",
+      "revision": 2,
+      "split": "development",
+      "outcome": "Failed",
+      "failed": true,
+      "expectedFacts": 11,
+      "correctFacts": 0,
+      "missingFacts": 11,
+      "extraFacts": 0,
+      "expectedFactCitations": 11,
+      "correctExpectedFactCitations": 0,
+      "emittedFactCitations": 0,
+      "resolvedEmittedCitations": 0,
+      "correctEmittedFactCitations": 0,
+      "expectedPolicyPassages": 1,
+      "correctPolicyPassages": 0,
+      "expectedReferral": false,
+      "observedReferral": null,
+      "correctReferralAndReasons": false,
+      "exactMissingReasons": false,
+      "exactConflictReasons": false,
+      "explicitUnknownLabels": 0,
+      "abstainedFacts": 0,
+      "elapsedMs": 9409.629,
+      "errorCode": "INVALID_SCHEMA",
+      "usage": {
+        "attempts": 1,
+        "retries": 0,
+        "pagesRead": 5,
+        "inputTokensEstimated": 5398,
+        "outputTokensEstimated": 650,
+        "externalCalls": 1,
+        "modelInputTokens": 981,
+        "modelOutputTokens": 987
+      }
+    },
+    {
+      "caseId": "unknown",
+      "family": "explicit-unknowns",
+      "revision": 2,
+      "split": "development",
+      "outcome": "NeedsInformation",
+      "failed": false,
+      "expectedFacts": 2,
+      "correctFacts": 2,
+      "missingFacts": 0,
+      "extraFacts": 0,
+      "expectedFactCitations": 2,
+      "correctExpectedFactCitations": 2,
+      "emittedFactCitations": 2,
+      "resolvedEmittedCitations": 2,
+      "correctEmittedFactCitations": 2,
+      "expectedPolicyPassages": 1,
+      "correctPolicyPassages": 1,
+      "expectedReferral": true,
+      "observedReferral": true,
+      "correctReferralAndReasons": true,
+      "exactMissingReasons": true,
+      "exactConflictReasons": true,
+      "explicitUnknownLabels": 2,
+      "abstainedFacts": 2,
+      "elapsedMs": 3995.2,
+      "errorCode": null,
+      "usage": {
+        "attempts": 1,
+        "retries": 0,
+        "pagesRead": 2,
+        "inputTokensEstimated": 3870,
+        "outputTokensEstimated": 115,
+        "externalCalls": 1,
+        "modelInputTokens": 536,
+        "modelOutputTokens": 212
+      }
+    }
+  ],
+  "startedAtUtc": "2026-11-17T14:19:23.114917+00:00",
+  "sourceVariant": "synthetic-prose-v1",
+  "runPolicy": {
+    "maxAttemptsPerCase": 1,
+    "noRetries": true,
+    "maxOutputTokens": 2000,
+    "usdCap": null
+  },
+  "providerConfigurationFingerprint": "233773a58640a56622dc0c6fce66547548de6bc0fa24bf7acd8adeb14371f26d",
+  "diagnostics": {
+    "normal": {
+      "statusCode": 200,
+      "errorCategory": null,
+      "errorParameter": null
+    },
+    "missing": {
+      "statusCode": 200,
+      "errorCategory": null,
+      "errorParameter": null
+    },
+    "conflicting": {
+      "statusCode": 200,
+      "errorCategory": null,
+      "errorParameter": null
+    },
+    "scheduled-actual": {
+      "statusCode": 200,
+      "errorCategory": null,
+      "errorParameter": null
+    },
+    "injection": {
+      "statusCode": 200,
+      "errorCategory": null,
+      "errorParameter": null
+    },
+    "unknown": {
+      "statusCode": 200,
+      "errorCategory": null,
+      "errorParameter": null
+    }
+  }
+}

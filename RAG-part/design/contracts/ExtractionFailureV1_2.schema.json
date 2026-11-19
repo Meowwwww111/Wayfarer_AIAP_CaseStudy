@@ -1,0 +1,253 @@
+{
+  "$defs": {
+    "AzureUnpricedUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "azure",
+          "default": "azure",
+          "title": "Mode",
+          "type": "string"
+        },
+        "attempts": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "retries": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "pagesRead": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pagesread",
+          "type": "integer"
+        },
+        "inputTokensEstimated": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Inputtokensestimated",
+          "type": "integer"
+        },
+        "outputTokensEstimated": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Outputtokensestimated",
+          "type": "integer"
+        },
+        "elapsedMs": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Elapsedms",
+          "type": "number"
+        },
+        "externalCalls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Externalcalls",
+          "type": "integer"
+        },
+        "modelInputTokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modelinputtokens"
+        },
+        "modelOutputTokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modeloutputtokens"
+        },
+        "modelCostUsd": {
+          "default": null,
+          "title": "Modelcostusd",
+          "type": "null"
+        },
+        "reservedCostUsd": {
+          "default": null,
+          "title": "Reservedcostusd",
+          "type": "null"
+        },
+        "billingUnknown": {
+          "default": false,
+          "title": "Billingunknown",
+          "type": "boolean"
+        },
+        "spendPolicy": {
+          "const": "user_approved_unpriced",
+          "default": "user_approved_unpriced",
+          "title": "Spendpolicy",
+          "type": "string"
+        },
+        "pricingStatus": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Pricingstatus",
+          "type": "string"
+        }
+      },
+      "title": "AzureUnpricedUsage",
+      "type": "object"
+    },
+    "FailureReason": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_SCHEMA",
+            "INVALID_PROVENANCE",
+            "UNAUTHORIZED_SCOPE",
+            "PRIVACY_BLOCKED",
+            "POLICY_BLOCKED",
+            "BUDGET_EXHAUSTED",
+            "TRANSIENT_PROVIDER_FAILURE",
+            "PROVIDER_FAILURE",
+            "PROVIDER_DISABLED",
+            "STALE_VERSION",
+            "TIMEOUT",
+            "UNSUPPORTED_VERSION"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "retryable": {
+          "const": false,
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "FailureReason",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.2",
+      "default": "1.2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "contractVersion": {
+      "const": "WAYFARER-POC-SHARED-v0.1",
+      "default": "WAYFARER-POC-SHARED-v0.1",
+      "title": "Contractversion",
+      "type": "string"
+    },
+    "operationId": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Operationid"
+    },
+    "correlationId": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Correlationid"
+    },
+    "claimId": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Claimid"
+    },
+    "claimVersion": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Claimversion"
+    },
+    "outcome": {
+      "enum": [
+        "Failed",
+        "PolicyBlocked"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "error": {
+      "$ref": "#/$defs/FailureReason"
+    },
+    "usage": {
+      "$ref": "#/$defs/AzureUnpricedUsage"
+    },
+    "promptVersion": {
+      "const": "azure-extraction-prompt-v1",
+      "default": "azure-extraction-prompt-v1",
+      "title": "Promptversion",
+      "type": "string"
+    },
+    "configurationVersion": {
+      "const": "azure-synthetic-unpriced-v1",
+      "default": "azure-synthetic-unpriced-v1",
+      "title": "Configurationversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "operationId",
+    "correlationId",
+    "claimId",
+    "claimVersion",
+    "outcome",
+    "error"
+  ],
+  "title": "ExtractionFailureV1_2",
+  "type": "object"
+}

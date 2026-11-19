@@ -1,0 +1,396 @@
+{
+  "measurementKind": "Exposed synthetic development/test CONTROL DEMONSTRATION; no independent heldout data",
+  "actualProviderCalls": 0,
+  "actualClientEvaluation": "not run",
+  "actualPerson2Custodian": "not connected",
+  "checks": {
+    "arbitraryCaseIds": true,
+    "actualSplitMetadata": true,
+    "testCountNotHardcodedZero": true,
+    "syntheticExposureExplicit": true,
+    "frozenVersionsRecorded": true,
+    "oneAttemptLedger": true,
+    "realClaimsNeedTrustedPermission": true,
+    "developmentFactsCorrect": true,
+    "finalDemoFactsCorrect": true
+  },
+  "passed": true,
+  "developmentReport": {
+    "reportVersion": "fixture-evaluation-v1",
+    "generatedAtUtc": "2026-11-18T05:53:58.443666+00:00",
+    "measurementKind": "Deterministic fixture adapter and boundary checks; not measured model extraction performance or client acceptance",
+    "dataset": {
+      "schemaVersion": "evaluation-metadata-v1",
+      "datasetId": "synthetic-generic-demo",
+      "version": "synthetic-v1",
+      "classification": "synthetic",
+      "split": "development",
+      "fingerprint": "bffc12702a6eeda900b4b128a9e1fcfde1e3fef7effc55d70b6d52947ab7cbc0",
+      "caseCount": 1,
+      "inventoryCaseCount": 2,
+      "labelledCaseCount": 1,
+      "unlabelledCaseCount": 0,
+      "heldOutCaseCount": 0,
+      "labelAuthority": "developer_synthetic",
+      "custody": "not_required",
+      "exposureState": "synthetic_demo",
+      "permissionRef": "synthetic-custody",
+      "caseFamilies": [
+        "synthetic-family-A"
+      ],
+      "resolvedCasesFingerprint": "377fca5b93a4c447ad2924e3a22799a1fda3e45429a7eeca24985bc8ea7ad442"
+    },
+    "configuration": {
+      "extractorVersion": "fixture-extractor-v1",
+      "mode": "fixture",
+      "actualProvider": "disabled",
+      "modelEvaluation": "not run",
+      "fingerprint": "fd924443fbcdb3b198dae184fded10d857292ee426ea5be8984c3d2032971662",
+      "promptVersions": [
+        "fixture-prompt-v1"
+      ],
+      "configurationVersions": [
+        "local-fixture-v1"
+      ]
+    },
+    "metrics": {
+      "cases": 1,
+      "failedCases": 0,
+      "exactFactCases": 1,
+      "unlabelledCases": 0,
+      "extraction": {
+        "expectedFacts": 11,
+        "correctFacts": 11,
+        "missingFacts": 0,
+        "extraFacts": 0,
+        "explicitUnknownLabels": 0,
+        "abstainedFacts": 0,
+        "expectedFactRecall": 1.0,
+        "emittedFactPrecision": 1.0
+      },
+      "citations": {
+        "expectedFactCitations": 11,
+        "correctExpectedFactCitations": 11,
+        "emittedFactCitations": 11,
+        "resolvedEmittedCitations": 11,
+        "correctEmittedFactCitations": 11,
+        "expectedCitationRecall": 1.0,
+        "emittedCitationPrecision": 1.0
+      },
+      "policyRetrieval": {
+        "expectedPassages": 1,
+        "correctPassages": 1,
+        "recall": 1.0
+      },
+      "referral": {
+        "denominator": 1,
+        "correctCases": 1,
+        "accuracyIncludingFailures": 1.0,
+        "confusion": {
+          "truePositive": 0,
+          "trueNegative": 1,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "failedUnclassified": 0
+        }
+      },
+      "latency": {
+        "unit": "milliseconds",
+        "scope": "local fixture processing; no provider latency",
+        "sampleCount": 1,
+        "mean": 12.148,
+        "max": 12.148
+      }
+    },
+    "cost": {
+      "externalCalls": 0,
+      "externalProviderSpendUsd": "0",
+      "actualModelCostUsd": null,
+      "modelTokenUsage": null,
+      "prices": "unknown/unverified; no paid calls",
+      "otherCosts": {
+        "setup": "unmeasured",
+        "infrastructure": "unmeasured",
+        "storage": "unmeasured",
+        "support": "unmeasured",
+        "maintenance": "unmeasured",
+        "humanReview": "unmeasured"
+      }
+    },
+    "limitations": [
+      "All cases are exposed development fixtures; no untouched holdout or statistical acceptance threshold.",
+      "Deterministic labelled field parsing is a mock extraction adapter, not an actual model.",
+      "Null labels count as correctly represented unknowns and remain separately counted as abstentions.",
+      "Failures retain expected facts, citations, policy passages and referral cases in denominators.",
+      "Real provider and client-data evaluation remain blocked by OPEN-004/005/006 and policy/Finance ground truth."
+    ],
+    "cases": [
+      {
+        "caseId": "arbitrary-development-id",
+        "family": "synthetic-family-A",
+        "revision": 1,
+        "split": "development",
+        "outcome": "ExtractedUnverified",
+        "failed": false,
+        "labelled": true,
+        "expectedFacts": 11,
+        "correctFacts": 11,
+        "missingFacts": 0,
+        "extraFacts": 0,
+        "expectedFactCitations": 11,
+        "correctExpectedFactCitations": 11,
+        "emittedFactCitations": 11,
+        "resolvedEmittedCitations": 11,
+        "correctEmittedFactCitations": 11,
+        "expectedPolicyPassages": 1,
+        "correctPolicyPassages": 1,
+        "expectedReferral": false,
+        "observedReferral": false,
+        "correctReferralAndReasons": true,
+        "exactMissingReasons": true,
+        "exactConflictReasons": true,
+        "explicitUnknownLabels": 0,
+        "abstainedFacts": 0,
+        "elapsedMs": 12.148,
+        "errorCode": null,
+        "usage": {
+          "attempts": 1,
+          "retries": 0,
+          "pagesRead": 5,
+          "inputTokensEstimated": 1312,
+          "outputTokensEstimated": 1078,
+          "externalCalls": 0,
+          "modelInputTokens": null,
+          "modelOutputTokens": null
+        }
+      }
+    ],
+    "freeze": {
+      "fingerprint": "838f9afe947411da408b89704f6e0ef65c93a52a03ee3755fd0e14b5015a52f2",
+      "versions": {
+        "schemaVersion": "evaluation-freeze-v1",
+        "extraction": {
+          "version": "synthetic-extraction-v1",
+          "digest": "ecfad67a1f0b6201e00bf563f26f91a4bc0db9e0f8ce3b69c39e8a211810ec98"
+        },
+        "prompt": {
+          "version": "synthetic-prompt-v1",
+          "digest": "db849ee04baed58e3cef7ff245d73d75b61a604c21175c54de577226f850ea00"
+        },
+        "configuration": {
+          "version": "synthetic-configuration-v1",
+          "digest": "9c9cc57e3201dbe43de824cca33fe5702191c5521880330c3d37d375ae45ede3"
+        },
+        "provider": {
+          "version": "synthetic-provider-v1",
+          "digest": "ecfad67a1f0b6201e00bf563f26f91a4bc0db9e0f8ce3b69c39e8a211810ec98"
+        },
+        "policy": {
+          "version": "synthetic-policy-v1",
+          "digest": "60ca006550062b262f306da1aba78c528a9698a3d349a38ca8ed7c89cf859dfe"
+        },
+        "harness": {
+          "version": "synthetic-harness-v1",
+          "digest": "d6ca7401326207e2cd0736b11ade37dd1316efe279633a1e63a7eff4f4f70c37"
+        },
+        "evaluator": {
+          "version": "synthetic-evaluator-v1",
+          "digest": "f02f0a31d7e4675bc9d26514a157a389edf57ae26b721e92e2d7a9c9d7e9a56a"
+        }
+      }
+    }
+  },
+  "syntheticTestReport": {
+    "reportVersion": "fixture-evaluation-v1",
+    "generatedAtUtc": "2026-11-18T05:53:58.456911+00:00",
+    "measurementKind": "Deterministic fixture adapter and boundary checks; not measured model extraction performance or client acceptance",
+    "dataset": {
+      "schemaVersion": "evaluation-metadata-v1",
+      "datasetId": "synthetic-generic-demo",
+      "version": "synthetic-v1",
+      "classification": "synthetic",
+      "split": "test",
+      "fingerprint": "bffc12702a6eeda900b4b128a9e1fcfde1e3fef7effc55d70b6d52947ab7cbc0",
+      "caseCount": 1,
+      "inventoryCaseCount": 2,
+      "labelledCaseCount": 1,
+      "unlabelledCaseCount": 0,
+      "heldOutCaseCount": 1,
+      "labelAuthority": "developer_synthetic",
+      "custody": "trusted_custodian",
+      "exposureState": "synthetic_demo",
+      "permissionRef": "synthetic-custody",
+      "caseFamilies": [
+        "synthetic-family-B"
+      ],
+      "resolvedCasesFingerprint": "03404e876e3ea0e3f95942bb742ef3e2cdb0eb89688211066b15f4c326b65c91"
+    },
+    "configuration": {
+      "extractorVersion": "fixture-extractor-v1",
+      "mode": "fixture",
+      "actualProvider": "disabled",
+      "modelEvaluation": "not run",
+      "fingerprint": "fd924443fbcdb3b198dae184fded10d857292ee426ea5be8984c3d2032971662",
+      "promptVersions": [
+        "fixture-prompt-v1"
+      ],
+      "configurationVersions": [
+        "local-fixture-v1"
+      ]
+    },
+    "metrics": {
+      "cases": 1,
+      "failedCases": 0,
+      "exactFactCases": 1,
+      "unlabelledCases": 0,
+      "extraction": {
+        "expectedFacts": 2,
+        "correctFacts": 2,
+        "missingFacts": 0,
+        "extraFacts": 0,
+        "explicitUnknownLabels": 2,
+        "abstainedFacts": 2,
+        "expectedFactRecall": 1.0,
+        "emittedFactPrecision": 1.0
+      },
+      "citations": {
+        "expectedFactCitations": 2,
+        "correctExpectedFactCitations": 2,
+        "emittedFactCitations": 2,
+        "resolvedEmittedCitations": 2,
+        "correctEmittedFactCitations": 2,
+        "expectedCitationRecall": 1.0,
+        "emittedCitationPrecision": 1.0
+      },
+      "policyRetrieval": {
+        "expectedPassages": 1,
+        "correctPassages": 1,
+        "recall": 1.0
+      },
+      "referral": {
+        "denominator": 1,
+        "correctCases": 1,
+        "accuracyIncludingFailures": 1.0,
+        "confusion": {
+          "truePositive": 1,
+          "trueNegative": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "failedUnclassified": 0
+        }
+      },
+      "latency": {
+        "unit": "milliseconds",
+        "scope": "local fixture processing; no provider latency",
+        "sampleCount": 1,
+        "mean": 4.446,
+        "max": 4.446
+      }
+    },
+    "cost": {
+      "externalCalls": 0,
+      "externalProviderSpendUsd": "0",
+      "actualModelCostUsd": null,
+      "modelTokenUsage": null,
+      "prices": "unknown/unverified; no paid calls",
+      "otherCosts": {
+        "setup": "unmeasured",
+        "infrastructure": "unmeasured",
+        "storage": "unmeasured",
+        "support": "unmeasured",
+        "maintenance": "unmeasured",
+        "humanReview": "unmeasured"
+      }
+    },
+    "limitations": [
+      "This is a synthetic custodian demonstration, not an independent unseen client holdout.",
+      "All cases are exposed development fixtures; no untouched holdout or statistical acceptance threshold.",
+      "Deterministic labelled field parsing is a mock extraction adapter, not an actual model.",
+      "Null labels count as correctly represented unknowns and remain separately counted as abstentions.",
+      "Failures retain expected facts, citations, policy passages and referral cases in denominators.",
+      "Real provider and client-data evaluation remain blocked by OPEN-004/005/006 and policy/Finance ground truth."
+    ],
+    "cases": [
+      {
+        "caseId": "arbitrary-final-id",
+        "family": "synthetic-family-B",
+        "revision": 1,
+        "split": "test",
+        "outcome": "NeedsInformation",
+        "failed": false,
+        "labelled": true,
+        "expectedFacts": 2,
+        "correctFacts": 2,
+        "missingFacts": 0,
+        "extraFacts": 0,
+        "expectedFactCitations": 2,
+        "correctExpectedFactCitations": 2,
+        "emittedFactCitations": 2,
+        "resolvedEmittedCitations": 2,
+        "correctEmittedFactCitations": 2,
+        "expectedPolicyPassages": 1,
+        "correctPolicyPassages": 1,
+        "expectedReferral": true,
+        "observedReferral": true,
+        "correctReferralAndReasons": true,
+        "exactMissingReasons": true,
+        "exactConflictReasons": true,
+        "explicitUnknownLabels": 2,
+        "abstainedFacts": 2,
+        "elapsedMs": 4.446,
+        "errorCode": null,
+        "usage": {
+          "attempts": 1,
+          "retries": 0,
+          "pagesRead": 2,
+          "inputTokensEstimated": 768,
+          "outputTokensEstimated": 477,
+          "externalCalls": 0,
+          "modelInputTokens": null,
+          "modelOutputTokens": null
+        }
+      }
+    ],
+    "freeze": {
+      "fingerprint": "838f9afe947411da408b89704f6e0ef65c93a52a03ee3755fd0e14b5015a52f2",
+      "versions": {
+        "schemaVersion": "evaluation-freeze-v1",
+        "extraction": {
+          "version": "synthetic-extraction-v1",
+          "digest": "ecfad67a1f0b6201e00bf563f26f91a4bc0db9e0f8ce3b69c39e8a211810ec98"
+        },
+        "prompt": {
+          "version": "synthetic-prompt-v1",
+          "digest": "db849ee04baed58e3cef7ff245d73d75b61a604c21175c54de577226f850ea00"
+        },
+        "configuration": {
+          "version": "synthetic-configuration-v1",
+          "digest": "9c9cc57e3201dbe43de824cca33fe5702191c5521880330c3d37d375ae45ede3"
+        },
+        "provider": {
+          "version": "synthetic-provider-v1",
+          "digest": "ecfad67a1f0b6201e00bf563f26f91a4bc0db9e0f8ce3b69c39e8a211810ec98"
+        },
+        "policy": {
+          "version": "synthetic-policy-v1",
+          "digest": "60ca006550062b262f306da1aba78c528a9698a3d349a38ca8ed7c89cf859dfe"
+        },
+        "harness": {
+          "version": "synthetic-harness-v1",
+          "digest": "d6ca7401326207e2cd0736b11ade37dd1316efe279633a1e63a7eff4f4f70c37"
+        },
+        "evaluator": {
+          "version": "synthetic-evaluator-v1",
+          "digest": "f02f0a31d7e4675bc9d26514a157a389edf57ae26b721e92e2d7a9c9d7e9a56a"
+        }
+      }
+    },
+    "custodianRun": {
+      "status": "complete",
+      "oneAttempt": true,
+      "datasetFingerprint": "bffc12702a6eeda900b4b128a9e1fcfde1e3fef7effc55d70b6d52947ab7cbc0",
+      "freezeFingerprint": "838f9afe947411da408b89704f6e0ef65c93a52a03ee3755fd0e14b5015a52f2"
+    }
+  },
+  "limits": "Trusted authority/freeze observations are host assertions; ledger prevents repeats at its configured record, not global identity or untouched-data proof."
+}

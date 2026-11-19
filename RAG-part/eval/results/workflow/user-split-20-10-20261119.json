@@ -1,0 +1,146 @@
+{
+  "schema_version": "wayfarer-user-split-results-v1",
+  "measured_on": "2026-11-19",
+  "classification": "fictional_benchmark",
+  "partition_id": "wayfarer-user-20-10-v1",
+  "primary_metric": "Exact calculated claim entitlement in cents",
+  "training": {
+    "claim_ids": [
+      "C-0901",
+      "C-0905",
+      "C-0906",
+      "C-0907",
+      "C-0908",
+      "C-0909",
+      "C-0911",
+      "C-0912",
+      "C-0916",
+      "C-0917",
+      "C-0918",
+      "C-0919",
+      "C-0920",
+      "C-0921",
+      "C-0922",
+      "C-0924",
+      "C-0927",
+      "C-0928",
+      "C-0929",
+      "C-0930"
+    ],
+    "metrics": {
+      "abstained": 0,
+      "accuracy": 1.0,
+      "correctCount": 20,
+      "duplicateClaims": 0,
+      "duplicatePredictions": 0,
+      "extraClaims": 0,
+      "extraPredictions": 0,
+      "failed": 0,
+      "invalidPredictions": 0,
+      "missing": 0,
+      "observedTargetMet": true,
+      "overpayments": 0,
+      "target": "0.99",
+      "totalExpected": 20,
+      "underpayments": 0
+    },
+    "execution": {
+      "elapsed_ms": 65684.406,
+      "labelsUsedForInference": false,
+      "usage": {
+        "external_calls": 20,
+        "external_provider_spend_usd": null,
+        "model_input_tokens": 16906,
+        "model_output_tokens": 4115,
+        "retries": 0,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0
+      },
+      "weightTrainingPerformed": false
+    }
+  },
+  "test": {
+    "claim_ids": [
+      "C-0902",
+      "C-0903",
+      "C-0904",
+      "C-0910",
+      "C-0913",
+      "C-0914",
+      "C-0915",
+      "C-0923",
+      "C-0925",
+      "C-0926"
+    ],
+    "metrics": {
+      "abstained": 0,
+      "accuracy": 1.0,
+      "correctCount": 10,
+      "duplicateClaims": 0,
+      "duplicatePredictions": 0,
+      "extraClaims": 0,
+      "extraPredictions": 0,
+      "failed": 0,
+      "invalidPredictions": 0,
+      "missing": 0,
+      "observedTargetMet": true,
+      "overpayments": 0,
+      "target": "0.99",
+      "totalExpected": 10,
+      "underpayments": 0
+    },
+    "execution": {
+      "elapsed_ms": 29261.244,
+      "labelsUsedForInference": false,
+      "usage": {
+        "external_calls": 10,
+        "external_provider_spend_usd": null,
+        "model_input_tokens": 8530,
+        "model_output_tokens": 1643,
+        "retries": 0,
+        "unknown_input_token_calls": 0,
+        "unknown_output_token_calls": 0
+      },
+      "weightTrainingPerformed": false
+    },
+    "prior_exposure": true,
+    "independent_holdout": false
+  },
+  "tuning": {
+    "method": "prompt_and_extraction_pipeline",
+    "starting_version": "azure-workflow-sections-v3",
+    "selected_version": "azure-workflow-sections-v3",
+    "prompt_changes_this_run": 0,
+    "normalizer_changes_this_run": 0,
+    "model_weight_training": false,
+    "selection_reason": "Current pipeline met the observed target on training before the frozen test."
+  },
+  "usage": {
+    "external_calls": 30,
+    "external_provider_spend_usd": null,
+    "model_input_tokens": 25436,
+    "model_output_tokens": 5758,
+    "retries": 0,
+    "unknown_input_token_calls": 0,
+    "unknown_output_token_calls": 0
+  },
+  "freeze": {
+    "frozen_at": "2026-11-19T02:01:24.688864+00:00",
+    "code_sha256": "4e85a899b116a1762bfa26f3d44950abf2cd403c259267f50f91d423bf94ebdb",
+    "pipeline_sha256": "9da509062544efb99bb0ce98503c25ae996ab6c15019d0e3e9b28ed72f286e31",
+    "configuration_sha256": "4ba3409a74938f89edae78448d8fe44e52d5b1c4e453589b1be78a6f9404a213",
+    "partition_sha256": "6b6320930cedf7bf71da36fb4c1b546057a060b96a7c684b55a75bc3bd15abef",
+    "source_sha256": "b62703bb595b65fde0042aafbe921d8cfe66ccb6ed50b976ee96c871a9a22718",
+    "training_predictions_sha256": "823d414312ceb3cd779479f7452350eae80342e584402af7cb721fa9ce2972b7"
+  },
+  "freeze_file_sha256": "79e515335a0a742b210863fb61c89448df4d25345b2e704a13b3729a7223c869",
+  "artifact_directory": "poc/output/training/wayfarer-20-10-20261119-r1",
+  "finance_run_id": "azure-split-b62703bb595b65fd",
+  "limitations": [
+    "All thirty claims were used in earlier development; this is a retrospective test, not an unseen holdout.",
+    "With ten test claims, one error changes observed accuracy by ten percentage points.",
+    "These results do not establish 99% reliability on new or real-client claims.",
+    "Only exact calculated entitlement was scored; field accuracy, issue recall and precision require separate independent labels.",
+    "Provider requests and service tokens are measured; dollar billing remains unavailable."
+  ]
+}

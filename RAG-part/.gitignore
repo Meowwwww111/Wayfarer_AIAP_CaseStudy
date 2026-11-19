@@ -1,0 +1,26 @@
+# Secrets — never commit these
+.env
+.env.local
+
+# Local credentials, caches and unapproved/reference data bundles
+.env.*
+!.env.example
+*.zip
+!AI-Processing-part/wayfarer-person-1-ai-bundle-2026-11-17-v4.zip
+!Harness-part/wayfarer-person-2-harness-bundle-2026-11-17-v4.zip
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local workflow state and generated fictional demo artifacts
+poc/output/
+
+# Isolated, laptop-only Gmail OAuth setup environment
+/.venv-gmail/
+
+# React workspace dependencies and generated build/test output
+node_modules/
+poc/wayfarer_ui/dist/
+poc/wayfarer_ui/test-results/
+poc/wayfarer_ui/playwright-report/

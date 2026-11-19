@@ -1,0 +1,25 @@
+{
+  "schemaChecks": {
+    "ExtractionRequestV1": {
+      "matchesRuntimeSchema": true,
+      "sha256": "56a99a243013a28f17c7c20361b5db669a3eb874f15da94376dc92ce5a03c3e3"
+    },
+    "ExtractionCandidateV1": {
+      "matchesRuntimeSchema": true,
+      "sha256": "e71dbdb71070507dda9accc63bf218bff3caca6bc527d8abf091be7d52782f29"
+    },
+    "ExtractionFailureV1": {
+      "matchesRuntimeSchema": true,
+      "sha256": "768c0f8ad9b924e8d1106d7f822efcb80a5a10448145616fcc7a807e7195f4fe"
+    },
+    "SyntheticBundle": {
+      "matchesRuntimeSchema": true,
+      "sha256": "5d078a75e4eb85d207f9728fc24a9a38af4a39221f6cf7a4047df3c690e7da7d"
+    }
+  },
+  "failureCodesMatchRuntime": true,
+  "measuredSourceHashesMatchCurrentFiles": true,
+  "measuredSourceAggregate": "d4015dbe472aac33bd3504dece158dc7ede20f132b9675d9e11ee8529c8eed2a",
+  "existingDocumentLinksResolve": true,
+  "allDocumentLinksResolve": true
+}
