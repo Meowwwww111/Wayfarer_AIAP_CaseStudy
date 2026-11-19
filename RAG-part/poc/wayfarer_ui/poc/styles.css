@@ -145,6 +145,11 @@
   .poc-app .decision-footer .button { font-size: 10px; padding-inline: 7px; }
   .poc-app .decision-context { min-width: 65px; }
 }
+@media(max-width:640px) {
+  .poc-app .engineer-topbar { height: auto; flex-wrap: wrap; row-gap: 0; }
+  .poc-app .engineer-topbar .topbar-actions { min-height: 52px; }
+  .poc-app .engineer-workspace-nav { order: 3; flex-basis: 100%; min-height: 40px; }
+}
 @media(pointer:coarse) { .poc-field input,.dialog-content .field input,.dataset-json { font-size: 16px !important; } }
 
 .benchmark-section { margin-bottom: 30px; }

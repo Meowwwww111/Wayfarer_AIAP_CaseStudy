@@ -137,7 +137,6 @@ interface Props {
   busy: boolean;
   refresh: number;
   homeVersion: number;
-  onAdvanced: () => void;
 }
 const stages: {
   id: Stage;
@@ -212,7 +211,6 @@ export default function MaintenanceWorkspace({
   busy,
   refresh,
   homeVersion,
-  onAdvanced,
 }: Props) {
   const saved = object(preferences.value.panel_context);
   const [stage, setStage] = useState<Stage>(
@@ -366,10 +364,6 @@ export default function MaintenanceWorkspace({
             <h1>AI maintenance</h1>
             <p>Follow a report from source evidence to a checked release.</p>
           </div>
-          <button className="button subtle" onClick={onAdvanced}>
-            Advanced tools
-            <ArrowRight />
-          </button>
         </header>
         <div className="maintenance-scope">
           <Layers3 />

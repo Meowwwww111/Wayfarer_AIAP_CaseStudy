@@ -1184,21 +1184,6 @@
   font-size: 10px;
   line-height: 1.8;
 }
-.advanced-workspace-return {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px clamp(12px, 2vw, 28px);
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10px;
-}
-.advanced-workspace-return .button {
-  font-size: 10px;
-  min-height: 28px;
-  padding: 4px 7px;
-}
 @media (max-width: 1180px) {
   .maintenance-investigation {
     grid-template-columns: minmax(200px, 235px) minmax(0, 1fr);
@@ -1465,8 +1450,5 @@
   }
   .maintenance-activity-row time {
     font-size: 9px;
-  }
-  .advanced-workspace-return > span {
-    display: none;
   }
 }

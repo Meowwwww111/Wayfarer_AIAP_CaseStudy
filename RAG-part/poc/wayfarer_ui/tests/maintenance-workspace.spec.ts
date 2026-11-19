@@ -328,7 +328,8 @@ test("engineer completes the isolated maintenance journey with original evidence
       .click();
     await expect(page.locator(".engineering-tile")).toHaveCount(10);
     await page
-      .getByRole("button", { name: "← Back to Maintenance", exact: true })
+      .getByRole("navigation", { name: "Workspace", exact: true })
+      .getByRole("button", { name: "Maintenance", exact: true })
       .click();
     await expect(
       page.getByRole("heading", { name: "AI maintenance", exact: true }),
