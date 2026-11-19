@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDownLeft,
   ArrowLeft,
@@ -17,8 +17,6 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import {
-  aborted,
-  api,
   date,
   human,
   money,
@@ -29,13 +27,13 @@ import {
   type JsonObject,
 } from "./api";
 import {
-  authFailure,
   useResource,
   type Command,
   type PreferencesController,
 } from "./hooks";
-const OriginalDocument = lazy(() => import("./OriginalDocument"));
+import MaintenanceDocumentViewer from "./MaintenanceDocumentViewer";
 import "./maintenance.css";
+import "./maintenance-compact.css";
 
 type Stage = "flags" | "improve" | "evaluate" | "releases";
 interface Metrics {
@@ -341,8 +339,10 @@ export default function MaintenanceWorkspace({
         ? "Recorded replay loaded. No new model execution was made."
         : "Live evaluation started. Results will update here.",
     );
-    if (result) setJobId(result.job_id);
+    if (result) { setJobId(result.job_id); setNotice(""); }
   }
+  const [evaluationSettingsOpen, setEvaluationSettingsOpen] = useState(true);
+  useEffect(() => { setEvaluationSettingsOpen(!evaluation); }, [evaluation?.job_id]);
   const pass = evaluation?.state === "Completed" && evaluation.passed;
   const evaluationActive = Boolean(
     evaluation &&
@@ -351,7 +351,7 @@ export default function MaintenanceWorkspace({
   );
   return (
     <main
-      className="maintenance-workspace"
+      className={`maintenance-workspace maintenance-stage-${stage}`}
       aria-label="AI maintenance workspace"
     >
       <div className="maintenance-content">
@@ -362,23 +362,14 @@ export default function MaintenanceWorkspace({
               Training demo · 20 cases
             </div>
             <h1>AI maintenance</h1>
-            <p>Follow a report from source evidence to a checked release.</p>
           </div>
-        </header>
-        <div className="maintenance-scope">
-          <Layers3 />
-          <span>
-            A frozen training set with developer-reviewed fictional references.
-            Reports are seeded for this demo; recorded replays show retained
-            results.
-          </span>
           {data && (
             <span className="maintenance-active">
               Active in demo{" "}
               <strong>{releaseLabel(data.release.active_version, data)}</strong>
             </span>
           )}
-        </div>
+        </header>
         <nav className="maintenance-stages" aria-label="Maintenance stages">
           {stages.map((item, index) => (
             <button
@@ -421,6 +412,7 @@ export default function MaintenanceWorkspace({
             <span>{notice}</span>
           </div>
         )}
+        <div className="maintenance-stage-content">
         {!data ? (
           <div className="maintenance-empty" role="status">
             <RefreshCw />
@@ -518,7 +510,7 @@ export default function MaintenanceWorkspace({
                           <div className="maintenance-report-heading">
                             <div>
                               <span className="maintenance-eyebrow">
-                                {report.claim_id} · Seeded report
+                                {report.claim_id} · Seeded report · {human(report.root_cause)}
                               </span>
                               <h2>{report.title}</h2>
                               <p>{human(report.root_cause)}</p>
@@ -527,6 +519,8 @@ export default function MaintenanceWorkspace({
                               {human(report.state)}
                             </span>
                           </div>
+                          <details className="maintenance-note-details">
+                            <summary>Investigation note</summary>
                           <label className="maintenance-field">
                             Investigation note
                             <textarea
@@ -539,6 +533,7 @@ export default function MaintenanceWorkspace({
                               maxLength={1200}
                             />
                           </label>
+                          </details>
                           <div className="maintenance-actions">
                             <button
                               className="button"
@@ -673,6 +668,8 @@ export default function MaintenanceWorkspace({
                         maxLength={2000}
                       />
                     </label>
+                    <details className="maintenance-instructions-details">
+                      <summary>Additional extraction instructions · live evaluation</summary>
                     <label className="maintenance-field">
                       Additional extraction instructions{" "}
                       <span>Optional · requires live evaluation</span>
@@ -685,6 +682,7 @@ export default function MaintenanceWorkspace({
                         placeholder="Leave empty to evaluate the prepared version with a recorded replay."
                       />
                     </label>
+                    </details>
                     {addendum.trim() && (
                       <p className="maintenance-callout">
                         These edited instructions need a live evaluation.
@@ -817,6 +815,12 @@ export default function MaintenanceWorkspace({
                   </div>
                 ) : (
                   <>
+                    <details
+                      className="maintenance-evaluation-settings"
+                      open={evaluationSettingsOpen}
+                      onToggle={event => setEvaluationSettingsOpen(event.currentTarget.open)}
+                    >
+                      <summary>Evaluation setup · {candidate.label} · {mode === "replay" ? "Recorded replay" : "Live evaluation"}</summary>
                     <section className="maintenance-card maintenance-evaluation-controls">
                       <div className="maintenance-candidate-select">
                         <label className="maintenance-field">
@@ -911,6 +915,7 @@ export default function MaintenanceWorkspace({
                         </span>
                       </div>
                     </section>
+                    </details>
                     {evaluation && (
                       <section
                         className="maintenance-evaluation-result"
@@ -959,7 +964,11 @@ export default function MaintenanceWorkspace({
                                 )?.label || "Candidate"
                               }
                             />
-                            <ExecutionMeasurement evaluation={evaluation} />
+                            <div className="maintenance-result-details">
+                            <details className="maintenance-execution-details">
+                              <summary>Usage and cost · {evaluation.mode === "replay" ? "recorded execution" : "live execution"}</summary>
+                              <ExecutionMeasurement evaluation={evaluation} />
+                            </details>
                             <details className="maintenance-reference-details">
                               <summary>
                                 How these measurements are judged
@@ -980,6 +989,7 @@ export default function MaintenanceWorkspace({
                                 )}
                               </p>
                             </details>
+                            </div>
                             <div className="maintenance-case-heading">
                               <div>
                                 <h3>Compare a case with its source</h3>
@@ -1229,11 +1239,7 @@ export default function MaintenanceWorkspace({
                     </p>
                   </div>
                 </div>
-                <section className="maintenance-card maintenance-activity">
-                  <div className="maintenance-card-heading">
-                    <History />
-                    <h3>Demo activity</h3>
-                  </div>
+                <details className="maintenance-card maintenance-activity"><summary>Demo activity</summary>
                   {!data.activity.length ? (
                     <p className="maintenance-body-copy">
                       Seed reports to begin the recorded journey.
@@ -1249,7 +1255,7 @@ export default function MaintenanceWorkspace({
                       </div>
                     ))
                   )}
-                </section>
+                </details>
                 <div className="maintenance-reset">
                   <div>
                     <strong>Rehearse from the beginning</strong>
@@ -1278,6 +1284,7 @@ export default function MaintenanceWorkspace({
             )}
           </>
         )}
+        </div>
       </div>
     </main>
   );
@@ -1418,79 +1425,12 @@ function CaseComparison({
     refresh + retry,
   );
   const candidateVisible = Boolean(resource.data?.job_id);
-  const saved = object(preferences.value.panel_context);
-  const [documentId, setDocumentId] = useState(
-    textValue(saved.maintenance_document_id, ""),
-  );
-  const [view, setView] = useState<"original" | "text">(
-    saved.maintenance_document_view === "text" ? "text" : "original",
-  );
-  const [targetPage, setTargetPage] = useState<number | undefined>();
-  const [quote, setQuote] = useState("");
-  const [pdf, setPdf] = useState<{ id: string; data: Uint8Array } | null>(null);
-  const [pdfError, setPdfError] = useState("");
-  const [pdfLoading, setPdfLoading] = useState(false);
-  const [pdfRetry, setPdfRetry] = useState(0);
-  const documents = resource.data?.documents || [];
-  const selected =
-    documents.find((item) => item.document_id === documentId) || documents[0];
-  const scroll = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    preferences.merge("panel_context", {
-      maintenance_document_id: documentId,
-      maintenance_document_view: view,
-    });
-  }, [documentId, view]);
-  useEffect(() => {
-    setPdf(null);
-    setPdfError("");
-    if (!selected?.original_available || view !== "original") {
-      setPdfLoading(false);
-      return;
-    }
-    const controller = new AbortController();
-    setPdfLoading(true);
-    api
-      .maintenanceDocument(claimId, selected.document_id, controller.signal)
-      .then((data) => {
-        if (!controller.signal.aborted)
-          setPdf({ id: selected.document_id, data });
-      })
-      .catch((failure) => {
-        if (!controller.signal.aborted && !aborted(failure)) {
-          authFailure(failure);
-          setPdfError(safeError(failure));
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setPdfLoading(false);
-      });
-    return () => controller.abort();
-  }, [
-    claimId,
-    selected?.document_id,
-    selected?.original_available,
-    view,
-    pdfRetry,
-  ]);
+  const [citation, setCitation] = useState<{ document: string; page: number; quote: string; sequence: number } | null>(null);
   function showCitation(field: EvidenceField) {
-    if (!field.citation) return;
-    const source = documents.find(
-      (item) =>
-        item.document_id === field.citation?.document ||
-        item.name === field.citation?.document,
-    );
-    if (source) setDocumentId(source.document_id);
-    setTargetPage(field.citation.page);
-    setQuote(field.citation.quote);
-    window.setTimeout(() => {
-      const target = scroll.current?.querySelector<HTMLElement>(
-        `[data-page="${field.citation?.page}"]`,
-      );
-      if (target)
-        target.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }, 100);
+    const target = field.citation;
+    if (target) setCitation(previous => ({ ...target, sequence: (previous?.sequence || 0) + 1 }));
   }
+
   return (
     <section
       className="maintenance-comparison"
@@ -1541,137 +1481,12 @@ function CaseComparison({
             </div>
           </div>
           <div className="maintenance-evidence-grid">
-            <section
-              className="maintenance-source-pane"
-              aria-label="Original evidence"
-            >
-              <div className="maintenance-source-controls">
-                <label className="maintenance-field">
-                  Source document
-                  <select
-                    aria-label="Source document"
-                    value={selected?.document_id || ""}
-                    onChange={(event) => {
-                      setDocumentId(event.target.value);
-                      setTargetPage(undefined);
-                      setQuote("");
-                      if (scroll.current) scroll.current.scrollTop = 0;
-                    }}
-                  >
-                    {documents.map((item) => (
-                      <option key={item.document_id} value={item.document_id}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div
-                  className="maintenance-source-views"
-                  aria-label="Source view"
-                >
-                  <button
-                    aria-pressed={view === "original"}
-                    onClick={() => setView("original")}
-                  >
-                    Original PDF
-                  </button>
-                  <button
-                    aria-pressed={view === "text"}
-                    onClick={() => setView("text")}
-                  >
-                    Extracted text
-                  </button>
-                </div>
-              </div>
-              <div className="maintenance-source-caption">
-                <FileText />
-                <span>
-                  {selected
-                    ? `${human(selected.kind)} · ${selected.name}`
-                    : "No source documents"}
-                </span>
-                {targetPage && <strong>Page {targetPage}</strong>}
-              </div>
-              {quote && (
-                <blockquote className="maintenance-citation-quote">
-                  <strong>Cited source · page {targetPage}</strong>
-                  <p>{quote}</p>
-                </blockquote>
-              )}
-              <div
-                className="maintenance-source-scroll source-scroll"
-                ref={scroll}
-              >
-                {view === "text" ? (
-                  <pre className="maintenance-source-text">
-                    {selected?.text ||
-                      "Extracted text is unavailable for this source."}
-                  </pre>
-                ) : !selected?.original_available ? (
-                  <div className="maintenance-source-unavailable">
-                    <FileText />
-                    <p>The original PDF is unavailable for this source.</p>
-                    <button className="button" onClick={() => setView("text")}>
-                      Read extracted text
-                    </button>
-                  </div>
-                ) : pdfError ? (
-                  <div className="maintenance-source-unavailable" role="alert">
-                    <p>{pdfError}</p>
-                    <button
-                      className="button"
-                      onClick={() => setPdfRetry((value) => value + 1)}
-                    >
-                      Retry original PDF
-                    </button>
-                    <button
-                      className="button subtle"
-                      onClick={() => setView("text")}
-                    >
-                      Read extracted text
-                    </button>
-                  </div>
-                ) : pdf && pdf.id === selected.document_id ? (
-                  <Suspense
-                    fallback={
-                      <div
-                        className="maintenance-source-unavailable"
-                        role="status"
-                      >
-                        Loading original PDF…
-                      </div>
-                    }
-                  >
-                    <OriginalDocument
-                      data={pdf.data}
-                      name={selected.name}
-                      zoom={1}
-                      fit
-                      targetPage={targetPage}
-                      onReady={() => {
-                        const target =
-                          scroll.current?.querySelector<HTMLElement>(
-                            `[data-page="${targetPage}"]`,
-                          );
-                        target?.scrollIntoView({ block: "nearest" });
-                      }}
-                      onError={() =>
-                        setPdfError(
-                          "The original PDF could not be displayed. Retry it or read the extracted text.",
-                        )
-                      }
-                    />
-                  </Suspense>
-                ) : (
-                  <div className="maintenance-source-unavailable" role="status">
-                    <RefreshCw />
-                    <p>
-                      {pdfLoading ? "Loading original PDF…" : "Opening source…"}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </section>
+            <MaintenanceDocumentViewer
+              claimId={claimId}
+              documents={resource.data.documents}
+              preferences={preferences}
+              citation={citation}
+            />
             <section
               className="maintenance-fields"
               aria-label="Field comparison"

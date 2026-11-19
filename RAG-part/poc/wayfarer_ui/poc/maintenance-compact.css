@@ -1,0 +1,151 @@
+/* The stage owns the viewport; documents and longer detail lists own scrolling. */
+.maintenance-heading > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; min-width: 0; }
+.maintenance-heading h1 { order: -1; margin: 0; font-size: 25px; letter-spacing: -.45px; }
+.maintenance-heading .maintenance-eyebrow { font-size: 10px; }
+.maintenance-heading .maintenance-active { max-width: 40%; font-size: 11px; }
+.maintenance-note-details, .maintenance-instructions-details, .maintenance-execution-details { color: var(--muted); font-size: 11px; }
+.maintenance-note-details > summary, .maintenance-instructions-details > summary, .maintenance-execution-details > summary,
+.maintenance-evaluation-settings > summary, .maintenance-activity > summary { cursor: pointer; padding: 7px 0; font-size: 11px; font-weight: 500; color: var(--ink); }
+.maintenance-note-details[open] > .maintenance-field, .maintenance-instructions-details[open] > .maintenance-field { margin-top: 6px; }
+.maintenance-instructions-details { margin-top: 14px; }
+.maintenance-evaluation-settings { flex-shrink: 0; margin-bottom: 8px; }
+.maintenance-evaluation-settings > summary { color: var(--muted); }
+.maintenance-result-details { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 20px; flex-shrink: 0; }
+.maintenance-result-details > details { flex: 1; min-width: 180px; max-height: 145px; overflow: auto; }
+.maintenance-result-details .maintenance-reference-details { margin: 0; border: 0; padding: 0; }
+.maintenance-result-details .maintenance-reference-details summary { padding: 7px 0; }
+.maintenance-result-details .maintenance-measurement-note { margin-top: 4px; padding: 8px; }
+.maintenance-activity[open] { overflow: auto; }
+.maintenance-fields { outline-offset: -3px; }
+
+@media (min-width: 1000px) {
+  .maintenance-workspace { overflow: hidden; scrollbar-gutter: auto; }
+  .maintenance-content { display: flex; flex-direction: column; height: 100%; min-height: 0; max-width: none; margin: 0; padding: 12px 20px; gap: 8px; box-sizing: border-box; overflow: hidden; }
+  .maintenance-heading { min-height: 35px; margin: 0; gap: 12px; flex-shrink: 0; }
+  .maintenance-stages { min-height: 48px; margin: 0; flex-shrink: 0; }
+  .maintenance-stages > button { padding: 7px 12px; gap: 9px; }
+  .maintenance-stages > button em { display: none; }
+  .maintenance-step-number { width: 24px; height: 24px; }
+  .maintenance-alert, .maintenance-notice { margin: 0; padding: 6px 10px; min-height: 30px; flex-shrink: 0; font-size: 11px; }
+  .maintenance-stage-content { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 8px; overflow: hidden; }
+  .maintenance-section-heading { margin: 0; min-height: 28px; gap: 12px; flex-shrink: 0; }
+  .maintenance-section-heading h2 { font-size: 17px; line-height: 1.3; }
+  .maintenance-section-heading p, .maintenance-stage-flags .maintenance-stage-content > .maintenance-section-heading { display: none; }
+  .maintenance-empty { min-height: 0; flex: 1; padding: 24px; }
+  .maintenance-investigation { grid-template-columns: 210px minmax(0, 1fr); flex: 1; min-height: 0; gap: 12px; align-items: stretch; }
+  .maintenance-reports { min-height: 0; overflow: auto; padding-right: 2px; }
+  .maintenance-report { padding: 12px; margin-bottom: 8px; }
+  .maintenance-report h3 { margin: 9px 0 5px; font-size: 12px; }
+  .maintenance-report p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.5; font-size: 11px; }
+  .maintenance-report-bottom, .maintenance-queue-note { display: none; }
+  .maintenance-investigation-detail { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 12px; gap: 7px; }
+  .maintenance-report-heading { flex-shrink: 0; margin: 0; }
+  .maintenance-report-heading h2 { margin: 3px 0 0; font-size: 18px; line-height: 1.3; }
+  .maintenance-report-heading p { display: none; }
+  .maintenance-note-details { flex-shrink: 0; }
+  .maintenance-note-details summary { padding: 3px 0; }
+  .maintenance-note-details textarea { height: 55px; min-height: 55px; max-height: 90px; }
+  .maintenance-investigation-detail > .maintenance-actions { margin: 0; gap: 8px; flex-shrink: 0; }
+  .maintenance-actions .button { min-height: 31px; font-size: 11px; }
+  .maintenance-workspace .maintenance-comparison { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: 0; overflow: hidden; }
+  .maintenance-comparison-title { min-height: 29px; padding: 6px 10px; flex-shrink: 0; gap: 6px; }
+  .maintenance-comparison-title h3 { font-size: 11px; }
+  .maintenance-comparison-title > span { font-size: 10px; }
+  .maintenance-amounts { flex-shrink: 0; }
+  .maintenance-amounts > div { gap: 2px; padding: 6px 10px; }
+  .maintenance-amounts strong { font-size: 14px; line-height: 1.3; }
+  .maintenance-workspace .maintenance-evidence-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .85fr); align-items: stretch; overflow: hidden; }
+  .maintenance-workspace .maintenance-source-pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .maintenance-workspace .maintenance-source-controls { padding: 7px 9px; gap: 6px; }
+  .maintenance-workspace .maintenance-source-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .maintenance-source-controls .maintenance-source-views { align-self: end; }
+  .maintenance-source-controls .maintenance-field { gap: 4px; }
+  .maintenance-source-controls select { min-height: 31px; }
+  .maintenance-workspace .maintenance-source-reading-hint { display: none; }
+  .maintenance-workspace .maintenance-source-caption { display: none; }
+  .maintenance-workspace .maintenance-source-scroll { flex: 1; min-height: 0; height: auto; padding: 6px; overflow: auto; }
+  .maintenance-source-scroll .source-original-document { min-height: 100%; }
+  .maintenance-workspace .maintenance-citation-quote { max-height: 60px; overflow: auto; padding: 5px 9px; margin: 0; flex-shrink: 0; }
+  .maintenance-workspace .maintenance-fields { min-height: 0; max-height: none; overflow: auto; }
+  .maintenance-fields-title { padding: 9px 10px; }
+  .maintenance-fields-title p { display: none; }
+  .maintenance-field-comparison { padding: 10px; }
+  .maintenance-field-title { margin-bottom: 6px; }
+  .maintenance-field-comparison dl { gap: 3px; }
+  .maintenance-field-comparison dl > div { padding: 3px 0; }
+  .maintenance-field-comparison .maintenance-citation { margin-top: 7px; padding: 6px; }
+  .maintenance-citation > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .maintenance-card { padding: 15px; }
+  .maintenance-card-heading { margin-bottom: 12px; gap: 9px; }
+  .maintenance-card-heading p { display: none; }
+  .maintenance-improve-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr); gap: 12px; align-items: stretch; }
+  .maintenance-improve-grid > .maintenance-card { min-height: 0; overflow: auto; }
+  .maintenance-improve-grid > .maintenance-card > .maintenance-body-copy { display: none; }
+  .maintenance-improve-grid > .maintenance-card > .maintenance-field { margin-top: 13px; }
+  .maintenance-improve-grid .maintenance-field textarea { min-height: 74px; max-height: 130px; }
+  .maintenance-improve-grid > .maintenance-card > .maintenance-actions { position: sticky; bottom: -15px; margin-top: 13px; padding: 12px 0; background: var(--surface); }
+  .maintenance-improve-aside { min-height: 0; overflow: auto; gap: 12px; }
+  .maintenance-guidance > p { display: none; }
+  .maintenance-guidance h3 { font-size: 15px; margin-top: 6px; }
+  .maintenance-context-report { padding-block: 9px; }
+  .maintenance-evaluation-settings .maintenance-evaluation-controls { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(270px, 1.6fr) auto; gap: 10px; align-items: end; margin: 0; padding: 11px; }
+  .maintenance-candidate-select { display: block; }
+  .maintenance-candidate-select > p, .maintenance-evaluation-controls > .maintenance-actions .maintenance-fine-print { display: none; }
+  .maintenance-modes { margin: 0; gap: 7px; }
+  .maintenance-modes > button { padding: 8px; min-height: 42px; gap: 7px; }
+  .maintenance-modes small { font-size: 9px; margin-top: 2px; }
+  .maintenance-evaluation-controls > .maintenance-actions { grid-column: 3; grid-row: 1; margin: 0; }
+  .maintenance-evaluation-controls > .maintenance-callout { grid-column: 1 / -1; margin: 0; }
+  .maintenance-evaluation-result { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; gap: 7px; overflow: hidden; }
+  .maintenance-evaluation-result > .maintenance-section-heading { min-height: 36px; }
+  .maintenance-evaluation-result > .maintenance-section-heading > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; }
+  .maintenance-evaluation-result > .maintenance-section-heading .maintenance-eyebrow { order: 1; }
+  .maintenance-evaluation-result > .maintenance-section-heading h2 { margin: 0; }
+  .maintenance-metrics { flex-shrink: 0; }
+  .maintenance-metric-column { display: grid; grid-template-columns: minmax(115px, 1.2fr) minmax(70px, .8fr) minmax(70px, .8fr); align-items: end; padding: 8px 12px; gap: 4px 12px; }
+  .maintenance-metric-column > .maintenance-eyebrow { grid-column: 1 / -1; font-size: 9px; }
+  .maintenance-amount-score { margin: 0; gap: 8px; }
+  .maintenance-amount-score strong { font-size: 25px; line-height: 1; }
+  .maintenance-amount-score > span { font-size: 11px; }
+  .maintenance-metric-column > p { display: none; }
+  .maintenance-metric-column dl { display: contents; }
+  .maintenance-metric-column dd { margin-top: 3px; font-size: 14px; }
+  .maintenance-result-details { gap: 8px; }
+  .maintenance-result-details > details { min-width: 0; }
+  .maintenance-result-details summary { padding: 3px 0 !important; }
+  .maintenance-case-heading { margin: 0; min-height: 35px; gap: 10px; flex-shrink: 0; }
+  .maintenance-case-heading p { display: none; }
+  .maintenance-case-heading h3 { font-size: 12px; }
+  .maintenance-case-heading > label { display: flex; flex-direction: row; align-items: center; gap: 9px; width: auto; white-space: nowrap; }
+  .maintenance-case-heading select { min-height: 30px; height: 30px; width: 130px; padding: 4px 8px; }
+  .maintenance-stage-evaluate .maintenance-comparison-title { display: none; }
+  .maintenance-stage-evaluate .maintenance-stage-content > .maintenance-section-heading { display: none; }
+  .maintenance-stage-evaluate .maintenance-stage-content > details { max-height: 150px; overflow: auto; flex-shrink: 0; }
+  .maintenance-release-grid { gap: 12px; flex-shrink: 0; }
+  .maintenance-active-card > h2, .maintenance-release-candidate > h2 { font-size: 25px; margin-top: 10px; }
+  .maintenance-active-card > p { margin-top: 7px; }
+  .maintenance-release-facts { margin: 12px 0; gap: 8px; }
+  .maintenance-release-score { margin: 12px 0; }
+  .maintenance-release-score strong { font-size: 25px; }
+  .maintenance-demo-boundary { margin: 0; padding: 8px 12px; }
+  .maintenance-demo-boundary strong { display: none; }
+  .maintenance-demo-boundary p { margin: 0; }
+  .maintenance-activity { margin: 0; padding: 5px 12px; max-height: 115px; flex-shrink: 0; }
+  .maintenance-reset { margin-top: auto; padding: 9px 0 0; flex-shrink: 0; }
+  .maintenance-reset p { margin-top: 3px; }
+}
+
+@media (max-width: 999px) {
+  .maintenance-content { padding: 18px 14px 30px; }
+  .maintenance-heading { align-items: flex-start; margin-bottom: 15px; gap: 10px; flex-wrap: wrap; }
+  .maintenance-heading > .maintenance-active { margin-left: 0; max-width: 100%; }
+  .maintenance-stage-content { min-width: 0; }
+  .maintenance-evaluation-settings .maintenance-evaluation-controls { margin-bottom: 16px; }
+  .maintenance-result-details { display: block; }
+  .maintenance-workspace .maintenance-source-pane { display: flex; flex-direction: column; height: clamp(390px, 65dvh, 650px); }
+}
+
+@media (min-width: 1000px) and (max-height: 650px) {
+  .maintenance-workspace { overflow: auto; }
+  .maintenance-content { min-height: 650px; }
+}

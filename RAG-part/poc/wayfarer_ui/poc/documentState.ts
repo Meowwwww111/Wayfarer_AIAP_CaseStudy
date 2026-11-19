@@ -17,7 +17,7 @@ function readingState(value: unknown): DocumentWorkspaceState {
   for (const [key, raw] of retained) {
     const position = record(raw);
     if (typeof position.zoom !== 'number' || !Number.isFinite(position.zoom) || typeof position.scrollTop !== 'number' || !Number.isFinite(position.scrollTop)) continue;
-    documents[key] = { zoom: position.zoom, scrollTop: Math.max(0, position.scrollTop), ...(typeof position.fit === 'boolean' ? { fit: position.fit } : {}) };
+    documents[key] = { zoom: position.zoom, scrollTop: Math.max(0, position.scrollTop), ...(typeof position.scrollLeft === 'number' && Number.isFinite(position.scrollLeft) ? { scrollLeft: Math.max(0, position.scrollLeft) } : {}), ...(typeof position.fit === 'boolean' ? { fit: position.fit } : {}) };
   }
   return { ...(selectedId !== undefined ? { selectedId } : {}), ...(compareId !== undefined ? { compareId } : {}), ...(typeof source.comparison === 'boolean' ? { comparison: source.comparison } : {}), ...(Object.keys(documents).length ? { documents } : {}) };
 }

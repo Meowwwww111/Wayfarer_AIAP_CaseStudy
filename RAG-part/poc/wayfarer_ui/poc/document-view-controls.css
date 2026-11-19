@@ -1,0 +1,13 @@
+.document-pan-enabled { cursor: grab; user-select: none; }
+.document-pan-enabled canvas, .document-pan-enabled img { -webkit-user-drag: none; }
+.document-is-panning, .document-is-panning * { cursor: grabbing; }
+.document-pan-enabled:focus-visible, .source-scroll:focus-visible {
+  outline: 2px solid var(--focus, var(--accent, #797c60));
+  outline-offset: -2px;
+}
+.document-view-controls button:disabled { opacity: .35; cursor: default; }
+.document-view-controls button[aria-pressed="true"] {
+  color: var(--ink, var(--text));
+  background: var(--soft, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--line, var(--border));
+}

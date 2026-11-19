@@ -2,6 +2,10 @@
 
 The engineer home is a guided **Flags → Improve → Evaluate → Releases** workspace over the existing twenty training claims. Its state is isolated from Finance claims and the shared live intake. The ten previous panels remain under **Advanced tools**.
 
+On desktop, Maintenance fits in one screen. The document and field comparison panels scroll independently; investigation notes, optional instructions, evaluation setup, measurement provenance and activity history open on demand. Smaller or unusually short windows retain a scrollable layout so controls stay reachable.
+
+Both Finance and Maintenance document viewers support **50–300% zoom**, **Fit to width**, **Reset view**, and a **Hand tool**. Drag an original document with the left mouse button to pan horizontally or vertically. Touch and trackpad scrolling remain native. Turn Hand off to select extracted text. Reading positions and zoom are retained independently for each document, including Finance's comparison pane.
+
 ## Run
 
 From `RAG-part`:

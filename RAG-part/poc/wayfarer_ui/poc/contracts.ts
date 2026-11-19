@@ -5,7 +5,7 @@ export interface SourceDocument { document_id: string; name: string; digest: str
 export interface DocumentManifest { revision_token: string; documents: SourceDocument[] }
 export interface DocumentContent { document_id: string; digest: string; name: string; kind: string; projection: string; pages: { page: number; blocks: SourceBlock[] }[] }
 export interface SourceTarget { field?: string; documentId?: string; locator?: string }
-export interface DocumentPosition { zoom: number; scrollTop: number; fit?: boolean }
+export interface DocumentPosition { zoom: number; scrollTop: number; scrollLeft?: number; fit?: boolean }
 export interface DocumentWorkspaceState { selectedId?: string; compareId?: string; comparison?: boolean; documents?: Record<string, DocumentPosition> }
 export interface DocumentWorkspaceProps { runId: string; claimId: string; revisionToken: string; state: DocumentWorkspaceState; onStateChange: (state: DocumentWorkspaceState) => void; sourceTarget?: SourceTarget; onContentError?: (message: string) => void }
 export interface ClaimRevision extends Revision { calculation: Calculation | null; changes?: { field: string; before: unknown; after: unknown }[] }

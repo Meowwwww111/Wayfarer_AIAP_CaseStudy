@@ -89,6 +89,25 @@ test("engineer completes the isolated maintenance journey with original evidence
       fileURLToPath(new URL("../../output/poc-checks", import.meta.url)),
       { recursive: true },
     );
+    const oneScreen = async () => {
+      for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }]) {
+        await page.setViewportSize(viewport);
+        const layout = await page.locator(".maintenance-workspace").evaluate(element => {
+          const stage = element.querySelector<HTMLElement>(".maintenance-stage-content")!;
+          const reader = element.querySelector<HTMLElement>(".maintenance-source-scroll");
+          return { outerHeight: element.clientHeight, outerScroll: element.scrollHeight,
+            stageHeight: stage.clientHeight, stageScroll: stage.scrollHeight,
+            reader: reader ? { height: reader.clientHeight, bottom: reader.getBoundingClientRect().bottom } : null };
+        });
+        expect(layout.outerScroll, JSON.stringify(layout)).toBeLessThanOrEqual(layout.outerHeight + 1);
+        expect(layout.stageScroll, JSON.stringify(layout)).toBeLessThanOrEqual(layout.stageHeight + 1);
+        if (layout.reader) {
+          expect(layout.reader.height, JSON.stringify(layout)).toBeGreaterThan(150);
+          expect(layout.reader.bottom, JSON.stringify(layout)).toBeLessThanOrEqual(viewport.height);
+        }
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    };
     const capture = (name: string) =>
       page.screenshot({
         path: fileURLToPath(
@@ -142,6 +161,7 @@ test("engineer completes the isolated maintenance journey with original evidence
     expect(pdfResponse.ok()).toBeTruthy();
     expect(pdfResponse.headers()["content-type"]).toContain("application/pdf");
     expect((await pdfResponse.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    await oneScreen();
     await capture("flags");
     await comparison.scrollIntoViewIfNeeded();
     await capture("source");
@@ -156,6 +176,7 @@ test("engineer completes the isolated maintenance journey with original evidence
       page.getByRole("button", { name: "Mark report verified" }),
     ).toBeDisabled();
     await page.getByRole("button", { name: "Continue to Improve" }).click();
+    await oneScreen();
     await page
       .getByLabel("Candidate label", { exact: true })
       .fill("Evidence reviewed v3");
@@ -198,6 +219,7 @@ test("engineer completes the isolated maintenance journey with original evidence
     await expect(
       measurements.getByText("84.4%", { exact: true }),
     ).toBeVisible();
+    await page.getByText("Usage and cost · recorded execution", { exact: true }).click();
     await expect(page.locator(".maintenance-measurement-note")).toContainText(
       "0 new model calls",
     );
@@ -216,6 +238,8 @@ test("engineer completes the isolated maintenance journey with original evidence
     await expect(
       page.locator(".maintenance-reference-details").first(),
     ).toContainText("do not establish accuracy on unseen claims");
+    await page.getByText("How these measurements are judged", { exact: true }).click();
+    await page.getByText("Usage and cost · recorded execution", { exact: true }).click();
     const checked = page.getByRole("region", {
       name: "Source comparison for C-0911",
     });
@@ -245,6 +269,7 @@ test("engineer completes the isolated maintenance journey with original evidence
       .analyze();
     expect(a11y.violations).toEqual([]);
     await page.locator(".maintenance-metrics").scrollIntoViewIfNeeded();
+    await oneScreen();
     await capture("evaluate");
     await page
       .getByRole("button", { name: "Review release", exact: true })
@@ -255,6 +280,7 @@ test("engineer completes the isolated maintenance journey with original evidence
     await expect(page.locator(".maintenance-active-card h2")).toHaveText(
       "Evidence reviewed v3",
     );
+    await oneScreen();
     await capture("releases");
     await expect(
       page.getByRole("button", { name: "Active in demo", exact: true }),
@@ -341,6 +367,7 @@ test("engineer completes the isolated maintenance journey with original evidence
     await page
       .getByLabel("Candidate label", { exact: true })
       .fill("Edited instructions");
+    await page.getByText("Additional extraction instructions · live evaluation", { exact: true }).click();
     await page
       .getByLabel("Additional extraction instructions", { exact: false })
       .fill("Use an additional source reading instruction.");
